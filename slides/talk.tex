@@ -100,7 +100,7 @@ VLAFlow, FACT (2026) & Action-only training on mixed-quality data is fragile; fa
 \column{0.46\textwidth}
 \textbf{Scale}
 \begin{itemize}\small\setlength\itemsep{0.4em}
-\item 464 fine-tunes planned, each scored on 100 rollouts
+\item 464 fine-tunes, each scored on 100 rollouts
 \item 1.0 h per 20k-step fine-tune on H100 (1.6 h on A100), 7.7 GB peak
 \item A cron ``autopilot'' on the cluster submits, retries and re-analyzes with no manual steps
 \end{itemize}
@@ -119,44 +119,42 @@ SmolVLA predicts 50 actions at a time. The checkpoint default executes all 50 op
 \begin{frame}{Result 1: exploration never helps; it hurts most with few demos}
 \centering
 \includegraphics[width=0.93\textwidth]{c1_main.pdf}\par\vspace{0.3em}
-\small Mean of 10 seeds, 95\% CI. Paired change vs demos only, pooled over demo budgets: random $-12$ / $-9$, ICM $-10$ / $-12$ points (5k / 20k). With 10 demos: $-10$ to $-25$.
+\small Mean of 10 seeds, 95\% CI. Paired change vs demos only, pooled over demo budgets: random $-12$ / $-9$, ICM $-10$ / $-12$, trained ICM $-24$ / $-12$ points (5k / 20k). All 6 intervals exclude 0.
 \end{frame}
 
 % ---------------------------------------------------------------- 7. ICM vs random
 \begin{frame}{Result 2: the exploration source makes no measurable difference}
 \centering
 \includegraphics[width=0.9\textwidth]{c2_replicates.pdf}\par\vspace{0.3em}
-\small ICM $-$ random, paired over 30 seeds: \textbf{+2.3} [$-3$, $+8$] at 5k, \textbf{$-2.3$} [$-8$, $+3$] at 20k. Under the noisier open-loop eval this looked like $+12$ / $-13$. Re-collecting the same method's data moves results as much as switching methods (c = collection).
+\small ICM $-$ random (30 pairs): \textbf{+2.3} [$-4$, $+9$] at 5k, \textbf{$-2.3$} [$-7$, $+2$] at 20k; open-loop eval had shown a fake $+12$ / $-13$. A \emph{trained} ICM is no better ($-3$ at 20k). Three collections of one method (c0--c2) spread by up to 29 points, more than the gap between methods; every collection is below demos only.
 \end{frame}
 
 % ---------------------------------------------------------------- 8. diagnosis
 \begin{frame}{Why: the exploration data has nothing a BC loss can learn}
-\begin{columns}[T]
-\column{0.6\textwidth}\footnotesize
-\begin{tabular}{@{}lrrr@{}}\toprule
- & Demos & Random & ICM \\ \midrule
-Action predictable from state ($R^2$) & 0.42 & $\le$0.01 & $\le$0.01 \\
-Frames within 3 cm of demo paths & 100\% & 13--18\% & 11--18\% \\
-Episodes that move an object & 100\% & 44--58\% & 36--84\% \\
-2 cm voxels visited (20k steps) & -- & 10.2k & 12.8k \\
-Mean $|$action$|$ & 0.16 & 0.50 & 0.63 \\
-PPO updates / policy std & -- & -- & 7 / 1.00 \\ \bottomrule
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & Demos & Random & ICM & ICM (trained) \\ \midrule
+Action predictable from state ($R^2$) & 0.42 & $\le$0.01 & $\le$0.01 & $\le$0.01 \\
+Frames within 3 cm of demo paths & 100\% & 13--18\% & 11--18\% & 10--13\% \\
+Episodes that move an object & 100\% & 44--58\% & 36--84\% & 92--100\% \\
+2 cm voxels visited (20k steps) & -- & 10.2k & 12.8k & 10.0k \\
+Mean $|$action$|$ & 0.16 & 0.50 & 0.63 & 0.68 \\
+PPO updates & -- & -- & 7 & 265 \\ \bottomrule
 \end{tabular}
-\column{0.37\textwidth}\footnotesize
-\begin{itemize}\setlength\itemsep{0.5em}
+\vspace{0.8em}\raggedright
+\begin{itemize}\setlength\itemsep{0.3em}
 \item SmolVLA trains only the action expert; the VLM is frozen. Exploration can only teach \emph{actions}.
 \item Its actions are unpredictable from what the robot sees, so BC learns noise.
-\item The first ICM policy \alert{barely trained}: it differed from random mainly in action scale.
+\item The first ICM barely trained. With a 150k-step warm-up it learns to \alert{push objects in almost every episode}, yet its data is no more useful.
 \end{itemize}
-\end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------- 9. falsification
 \begin{frame}{Falsification tests: dilution, exploration-first, trained curiosity}
 \centering
-\includegraphics[height=0.62\textheight]{c4_paired.pdf}\par\vspace{0.3em}
+\includegraphics[height=0.7\textheight]{c4_paired.pdf}\par\vspace{0.3em}
 \small\raggedright
-Halving demo steps costs nothing, yet mixes sit below demos-only at 10k steps: exploration frames \textbf{actively hurt}; it is not just dilution. Exploring first, then demos, does not help either. \pending{rows with few pairs fill in by Nov 30}
+30 pairs each (seeds 0--9 $\times$ 10/25/40 demos), pooled; 95\% $t$-intervals; shaded band $\pm$5 pts. Halving demo steps costs nothing ($+0.1$), yet every mix is 9--12 pts below demos at 10k steps: exploration frames \textbf{actively hurt}, it is not dilution. Exploring first, then demos, never helps ($-4$ to $-11$).
 \end{frame}
 
 % ---------------------------------------------------------------- 10. ratio
@@ -196,8 +194,8 @@ Replanning every 10 steps still runs faster than LIBERO's 20 Hz control.\\[0.3em
 % ---------------------------------------------------------------- 12. insights
 \begin{frame}{What I learned}
 \begin{itemize}\setlength\itemsep{0.7em}
-\item \textbf{Negative result:} co-training SmolVLA on task-free exploration with a BC loss costs 9--12 points on average and up to 25 with few demos. It actively hurts; it does not just dilute.
-\item \textbf{The source does not matter here:} ICM vs random is within $\pm$3 points, and inside the variation between collections. One collection per method would have told a false story.
+\item \textbf{Negative result:} adding task-free exploration to SmolVLA fine-tuning with a BC loss costs 9--24 points, whether co-trained or used first. It actively hurts; it does not just dilute.
+\item \textbf{The source does not matter here:} ICM vs random is within $\pm$3 points; a trained curiosity explorer that moves objects far more is no better. The data draw matters more than the method, so one collection per method would have told a false story.
 \item \textbf{Check the evaluation first:} open-loop chunk execution hid 20 to 40 points and doubled the noise, which manufactured a fake ICM effect.
 \item \textbf{Next:} use the data through inverse dynamics (as TAP does), unfreeze the VLM, then revisit curiosity and VLM-guided exploration.
 \end{itemize}

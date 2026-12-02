@@ -67,13 +67,16 @@ def replicate_fig(df, out):
     for b in [5000, 20000]:
         for c in ["random", "icm", "icmw"]:
             seeds = sorted(rep[(rep.condition == c) & (rep.explore_steps == b)].explore_seed.unique())
+            k0 = k
             for es in seeds:
                 g = rep[(rep.condition == c) & (rep.explore_steps == b) & (rep.explore_seed == es)].success * 100
                 ax.scatter(np.full(len(g), k) + np.linspace(-.12, .12, len(g)), g, s=9, color=C[c], alpha=.5, lw=0)
                 ax.plot([k - .25, k + .25], [g.mean()] * 2, color=C[c], lw=2.5, solid_capstyle="round")
                 ax.text(k, g.mean() + 3.5, f"{g.mean():.0f}", ha="center", color=INK, fontsize=7)
-                xt.append(k); xl.append(f"{L[c].replace('+ ', '').replace(' (trained)', '-w')}\nc{es}\n{b // 1000}k"); k += 1
+                xt.append(k); xl.append(f"c{es}"); k += 1
             if seeds:
+                ax.text((k0 + k - 1) / 2, -17, f"{L[c].replace('+ ', '')}\n{b // 1000}k", ha="center", va="top",
+                        fontsize=7, color=INK, clip_on=False)
                 k += .5
         k += .8
     d = df[(df.condition == "demos only") & (df.n_demos == 10)].success.mean() * 100
@@ -81,7 +84,7 @@ def replicate_fig(df, out):
     ax.text(k - 1.2, d + 2, f"demos only {d:.0f}%", color=INK, fontsize=7, ha="right")
     ax.set_xticks(xt); ax.set_xticklabels(xl, fontsize=6.5); ax.set_ylim(0, 100)
     ax.set_ylabel("Task success (%), 10 demos/task")
-    fig.tight_layout(); fig.savefig(f"{out}/c2_replicates.pdf"); plt.close(fig)
+    fig.tight_layout(); fig.subplots_adjust(bottom=0.28); fig.savefig(f"{out}/c2_replicates.pdf"); plt.close(fig)
 
 
 def ratio_fig(df, out):
@@ -152,19 +155,19 @@ def paired_fig(paired, out):
             sel.append((lab, r.iloc[0]))
     if not sel:
         return
-    fig, ax = plt.subplots(figsize=(6.6, 0.25 * len(sel) + 0.7))
+    fig, ax = plt.subplots(figsize=(5.0, 0.2 * len(sel) + 0.6))
     for i, (lab, r) in enumerate(sel):
         y = len(sel) - 1 - i
         lo, hi = r.t_ci_lo, r.t_ci_hi   # t interval over all pairs: honest when there are few pairs
         col = C["icm"] if lo > 0 else ("#c2410c" if hi < 0 else MUTED)
         ax.plot([lo * 100, hi * 100], [y, y], color=col, lw=2, solid_capstyle="round")
         ax.plot([r.mean_diff * 100], [y], "o", color=col, ms=4.5, mec=BG, mew=0.8)
-        ax.text(31, y, f"{r.mean_diff * 100:+.1f}  ({int(r.pairs)} pairs)", va="center", fontsize=7, color=INK)
+        ax.text(22, y, f"{r.mean_diff * 100:+.1f}", va="center", fontsize=7.5, color=INK)
     ax.axvline(0, color=MUTED, lw=0.8); ax.axvspan(-5, 5, color=GRID, alpha=0.5, lw=0)
     ax.set_yticks(range(len(sel))); ax.set_yticklabels([s[0] for s in sel][::-1], fontsize=7.5)
-    ax.set_xlim(-40, 45); ax.set_xlabel("Paired difference in success (points), pooled over 10/25/40 demos; shaded: ±5; bars: 95% t-interval")
+    ax.set_xlim(-35, 30); ax.set_xlabel("Paired difference in success (points)")
     ax.grid(axis="x", color=GRID); ax.grid(axis="y", visible=False)
-    fig.tight_layout(); fig.subplots_adjust(left=0.36); fig.savefig(f"{out}/c4_paired.pdf"); plt.close(fig)
+    fig.tight_layout(); fig.subplots_adjust(left=0.45); fig.savefig(f"{out}/c4_paired.pdf"); plt.close(fig)
 
 
 def main():
