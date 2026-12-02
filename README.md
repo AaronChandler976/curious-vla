@@ -2,7 +2,7 @@
 
 **Team:** Aaron Chandler (CMPE 249 Intelligent Autonomous Systems, SJSU, Fall 2026)
 **Track:** Research (VLA / robotics)
-**Report:** [`report/main.tex`](report/main.tex) · **Slides:** [`slides/talk.pdf`](slides/talk.pdf) · **Video:** *link added with the final submission*
+**Report:** [`report/main.pdf`](report/main.pdf) · **Slides:** [`slides/talk.pdf`](slides/talk.pdf) · **Video:** *link added with the final submission*
 
 ## Abstract
 
@@ -14,25 +14,33 @@ Vision-language-action (VLA) models learn manipulation from teleoperated demonst
 
 Exploration is matched by collected environment steps (5k and 20k), training by gradient steps (20k), and every cell has 10 training seeds.
 
-## Results so far
+## Results
 
-239 fine-tunes, each scored on 100 rollouts, replanning every 10 actions (`n_action_steps=10`; see below). Full tables: `runs/analysis_nas10/summary.md`, made by `hpc/analyze_results.py --eval-dir eval_nas10`.
+All 464 fine-tunes are finished. Each is scored on 100 rollouts, replanning every 10 actions (`n_action_steps=10`; see the evaluation note below). Full tables are in `runs/analysis_nas10/summary.md`, made by `hpc/analyze_results.py --eval-dir eval_nas10`, and the paper is [`report/main.pdf`](report/main.pdf).
 
-- **Exploration data never helps when co-trained with demos.** The paired change vs demos only, pooled over demo budgets, is −11.9 (random 5k), −9.3 (random 20k), −9.6 (ICM 5k) and −11.5 (ICM 20k) points. It hurts most with 10 demos per task (−10 to −25).
-- **The exploration source makes no measurable difference.** ICM minus random is +2.3 [−3.2, +7.7] at 5k and −2.3 [−8.0, +3.4] at 20k, and re-collecting the same method's data moves results as much as switching methods.
-- **The evaluation setting mattered more than any method.** Executing each predicted 50-action chunk open loop (the checkpoint default) scored 18 to 38 points lower and doubled the seed noise. The official `smolvla_libero` checkpoint goes from 64% to 82% on these tasks. Under that noisier evaluation, ICM vs random looked like +12 / −13 points, which the closed-loop re-scoring shows was noise.
-- **Why:** SmolVLA fine-tunes only its action expert (the VLM is frozen), and exploration actions are not predictable from observations (held-out R² ≤ 0.01 vs 0.42 for demos; `hpc/exploration_stats.py`). Early falsification runs show that halving the demo gradient steps costs nothing, while the mixes stay below that control, so exploration frames actively hurt rather than just dilute.
-- **Still running:** two-stage (exploration first, then demos), an ICM explorer with a 150k-step warm-up, and 3 independent collections per method. [`docs/research-review.md`](docs/research-review.md) sets out each test and what each outcome would mean.
+- **Every exploration condition lowers success.** Paired change vs demos only, pooled over 10/25/40 demos (30 pairs each), in points:
+
+  | | 5k steps | 20k steps |
+  |---|---:|---:|
+  | random | −11.9 | −9.3 |
+  | ICM | −9.6 | −11.5 |
+  | trained ICM | −23.7 | −12.3 |
+
+  All six 95% intervals exclude zero.
+- **It is active harm, not dilution.** Demos only trained for 10k steps (the demo exposure of a 50% mix) matches 20k steps (+0.1), yet every mix is 9 to 12 points below it.
+- **Exploration first, then demos, doesn't help either:** −4.0 (random), −11.3 (ICM) and −7.5 (trained ICM) vs demos at 10k steps.
+- **The source doesn't matter.** ICM vs random is +2.3 / −2.3. A trained ICM explorer (265 PPO updates) moves objects in 92–100% of episodes, yet its data is no better than random. Independent re-collections of one method differ by up to 29 points.
+- **Why:** SmolVLA fine-tunes only its action expert (the VLM is frozen), and exploration actions are not predictable from observations (held-out R² ≤ 0.01 vs 0.42 for demos; `hpc/exploration_stats.py`).
+- **Evaluation note:** executing each 50-action chunk open loop (the checkpoint default) scored 18 to 38 points lower, doubled the seed noise, and produced a spurious ICM-vs-random effect (+12 / −13). The official `smolvla_libero` checkpoint goes from 64% to 82% on these tasks when replanning every 10 actions.
 
 | Condition (10 seeds each) | 10 demos | 25 demos | 40 demos |
 |---|---:|---:|---:|
 | Demos only | 78.2 | 83.3 | 90.1 |
-| + random 5k | 68.6 | 63.7 | 83.6 |
-| + random 20k | 57.3 | 82.6 | 83.9 |
-| + ICM 5k | 56.0 | 79.1 | 87.6 |
-| + ICM 20k | 53.4 | 79.5 | 84.1 |
+| + random 5k / 20k | 68.6 / 57.3 | 63.7 / 82.6 | 83.6 / 83.9 |
+| + ICM 5k / 20k | 56.0 / 53.4 | 79.1 / 79.5 | 87.6 / 84.1 |
+| + trained ICM 5k / 20k | 41.6 / 54.9 | 60.1 / 78.1 | 78.8 / 81.7 |
 
-Task success (%), replanning every 10 actions. The official `HuggingFaceVLA/smolvla_libero` checkpoint scores 82% on the same two tasks.
+Task success (%), replanning every 10 actions.
 
 ## Repository structure
 
