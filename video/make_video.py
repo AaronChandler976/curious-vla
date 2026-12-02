@@ -129,14 +129,16 @@ def main():
         if good1 and bad1:
             frames += rollout_scene(good1, bad1, ["Demos only", "Demos + curiosity play"], "Second task: the cream cheese", 10)
         frames += figure_card(a.figs / "c1_main.pdf", "Result: adding play never beats demos only",
-                              "Mean of 10 seeds with 95% intervals; play costs up to 19 points", 13, tmp)
-        frames += figure_card(a.figs / "c2_replicates.pdf", "Curiosity vs random flips sign, and the data draw matters as much",
-                              "Each bar is one independent collection of exploration data", 13, tmp)
+                              "Mean of 10 seeds with 95% intervals; every kind of play costs 9 to 24 points", 13, tmp)
+        frames += figure_card(a.figs / "c2_replicates.pdf", "Curiosity is no better than random; the data draw matters more",
+                              "Each bar is one independent collection of play data (10 demos per task)", 13, tmp)
         frames += card(["Why it fails",
+                        "Not dilution: halving the demo training changes nothing.",
                         "SmolVLA only trains its action expert; the vision-language model is frozen.",
-                        "Play actions can't be predicted from what the robot sees (R² ≈ 0 vs 0.42).",
-                        "So imitating them teaches noise. How data is used matters more",
-                        "than which explorer collected it."], 12)
+                        "Play actions can't be predicted from what the robot sees (R² ≈ 0 vs 0.42),",
+                        "so imitating them teaches noise, even from a trained curiosity explorer."], 12)
+        frames += figure_card(a.figs / "c0_eval.pdf", "Lesson: check the evaluation first",
+                              "Replanning every 10 actions instead of 50 added 20 to 40 points to every policy", 9, tmp)
         frames += card(["Takeaway",
                         "Don't mix task-free play into VLA fine-tuning with an imitation loss.",
                         "Next: inverse-dynamics pretraining, trained curiosity, unfrozen VLM.",
