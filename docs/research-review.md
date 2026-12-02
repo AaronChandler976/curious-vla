@@ -55,10 +55,10 @@ about 8 GPUs busy.
 | Ask | Status |
 |---|---|
 | Reproduce SmolVLA fine-tuning on 1-2 LIBERO tasks with a reduced demo budget | Done: LIBERO-Object tasks 0-1, 10/25/40 demos per task, reference eval of the official checkpoint through the same pipeline. |
-| Demos only vs + random vs + ICM under exactly the same exploration-data and training budgets | Done for the 5k and 20k env-step budgets, same 20k training steps, batch 32, base model, normalization stats, eval seeds. Caveat found in review: the ICM explorer made only 7 PPO updates (policy std stayed 1.0), so "ICM" was close to a second random explorer with a different action distribution. Fixed by `icmw` (150k unrecorded warm-up steps, about 230 updates). Its recorded budget is the same, and the extra interaction is reported. |
+| Demos only vs + random vs + ICM under exactly the same exploration-data and training budgets | Done for the 5k and 20k env-step budgets, same 20k training steps, batch 32, base model, normalization stats, eval seeds. Caveat found in review: the ICM explorer made only 7 PPO updates (policy std stayed 1.0), so "ICM" was close to a second random explorer with a different action distribution. Fixed by `icmw` (150k unrecorded warm-up steps, 265 updates). Its recorded budget is the same, and the extra interaction is reported. |
 | Plot success vs number of demos and vs amount of exploration data | Done: `fig_success_vs_demos.pdf`, `fig_success_vs_exploration.pdf`. |
 | VLM-guided curiosity only as a stretch goal | Not started, on purpose. Co-training with any exploration data loses success, and the BC action loss is the only path for that data (the VLM is frozen). Better-labeled curiosity data sent down the same path would not answer anything. The two-stage runs test whether another path can carry value first. |
-| Key question: do inexpensive strategies differ in downstream value per unit of collected data? | Answered per unit of data: the value is negative for both sources when co-trained (Section 4). The ICM-vs-random difference flips sign between 5k and 20k and is within the spread between exploration collections, so the replicate runs test it with the collection as the unit. |
+| Key question: do inexpensive strategies differ in downstream value per unit of collected data? | Answered (Section 4): the value per unit of data is negative for every source and both channels, and the sources do not differ measurably, including a trained curiosity explorer. |
 
 ## 3. The class-wide questions, with criteria
 
@@ -70,14 +70,14 @@ World-Env full text checked; TAP was added on Nov 27.*
 **Q2. What is the strongest baseline that could make the method unnecessary?**
 - *More demos.* The demo-scaling curve gives the exchange rate. Criterion: exploration is
   worth collecting only if a mix beats demos only at the same demo budget, by more than the gain
-  from adding demos. Measured: demos only 46 / 45 / 58% at 10 / 25 / 40 demos.
+  from adding demos. Measured (closed loop): demos only 78 / 83 / 90% at 10 / 25 / 40 demos; no mix beats it.
 - *Random exploration* is the baseline that makes curiosity unnecessary. Criterion: ICM is
   justified only if ICM > random with a 95% CI above 0, pooled over demo budgets, **and** in the
-  same direction on every exploration collection. Status: fails at 20k (−13 pts) and passes at 5k
-  (+12 pts) on one collection. The replicate runs settle it.
+  same direction on every exploration collection. Status: **fails.** ICM vs random is +2.3
+  [−4.4, +8.9] and −2.3 [−7.0, +2.4]; the trained ICM is −11.8 and −3.0 vs random.
 - *Demos only with the same compute.* Every condition has 20k training steps. A 50% mix gives
-  the demos half the gradient steps, so the matched-exposure control (demos only, 10k steps) is
-  now in the plan.
+  the demos half the gradient steps, so the matched-exposure control (demos only, 10k steps) was
+  added. Result: it matches 20k steps (+0.1 [−1.7, +2.0]).
 - *TAP-style inverse dynamics* and *World-Env-style perturbed-policy exploration* would be stronger.
   They are out of scope for the remaining time and are named as future work. The two-stage
   condition is a cheap step toward TAP: exploration first, demos second.
@@ -125,16 +125,26 @@ from R²); (c) state what would change it (an inverse-dynamics channel, a traine
 the VLM). The current result already says something practical: adding task-free exploration data to
 a SmolVLA fine-tune the default way costs up to 19 pts, so don't do it.
 
-## 4. Results so far (224 runs, Nov 26)
+## 4. Final results (464 runs, Dec 1; closed-loop evaluation, paired, pooled over 10/25/40 demos)
 
-- No exploration mix beats demos only at any demo budget. Pooled differences: random 5k −13.7,
-  random 20k −5.7, ICM 5k −1.7, ICM 20k −18.9 pts.
-- ICM vs random: +12.0 pts at 5k, −13.2 pts at 20k (pooled). The sign flips with budget, and the
-  spread between collections is as large, so neither supports a data-source effect yet.
-- At 10% exploration frames the mix is back at the demos-only level (dilution-consistent).
-- Paired tables: `runs/analysis/summary.md` (section "Paired comparisons").
+| Test | Result (points, 95% t-interval, 30 pairs) | Verdict against the criterion |
+|---|---|---|
+| Exploration co-trained vs demos only | random −11.9 / −9.3, ICM −9.6 / −11.5, trained ICM −23.7 / −12.3 (5k / 20k); all exclude 0 | H1 rejected: exploration never helps through BC |
+| Dilution control: demos 10k vs 20k steps | +0.1 [−1.7, +2.0] | Practically zero (inside ±5) |
+| Mixes vs demos 10k (matched exposure) | −9.4 to −12.0, all exclude 0 | Active harm, not dilution |
+| Exploration first, then demos, vs demos 10k | random −4.0 [−9.1, +1.2], ICM −11.3, trained ICM −7.5 | Exploration pretraining through BC does not help |
+| ICM vs random | +2.3 [−4.4, +8.9] / −2.3 [−7.0, +2.4] | H2 rejected: no source effect |
+| Trained ICM vs random | −11.8 [−18.2, −5.4] / −3.0 [−9.1, +3.0] | Trained curiosity is not better |
+| Collection level (5k, 3 collections, seeds 0-2) | random −12.2 ± 6.5, ICM −7.8 ± 3.6, trained ICM −12.9 ± 14.2 vs demos | Method gaps are inside the between-collection spread; 8 of 9 collections below demos |
+| Mixing share 10 / 25 / 50% | no share reaches demos only; 10% is closest | Smaller shares hurt less |
+| Evaluation protocol (n_action_steps 50 vs 10) | +18 to +38 for every policy; seed std halved | The open-loop ICM effect (+12 / −13) was an artifact |
 
-## 5. What was added on Nov 27 (all on HPC3)
+The trained explorer worked as an explorer: its intrinsic reward roughly doubled and it moved an
+object in 92–100% of episodes, against 44–58% for random. Its data was still no more useful, which
+supports the diagnosis: under BC, what matters is whether actions are predictable from
+observations and relevant to the task, not how novel the states are.
+
+## 5. What was added on Nov 27 (all on HPC3, all finished)
 
 | Run family | Runs | Question |
 |---|---:|---|
@@ -143,3 +153,4 @@ a SmolVLA fine-tune the default way costs up to 19 pts, so don't do it.
 | `mix icmw 5000/20000`, `seq icmw` | 90 | Does a trained curiosity explorer change anything? |
 | Collection replicates (random/icm/icmw, e1-e3) | 60 | ICM vs random with the data draw as unit |
 | `05_profile_and_variants` | 1 job | Latency and memory; n_action_steps 10/25 |
+| `06_reeval` | 464 evals | Every run re-scored closed loop |
