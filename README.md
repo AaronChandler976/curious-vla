@@ -2,7 +2,7 @@
 
 **Team:** Aaron Chandler (CMPE 249 Intelligent Autonomous Systems, SJSU, Fall 2026)
 **Track:** Research (VLA / robotics)
-**Report:** [`report/main.pdf`](report/main.pdf) · **Slides:** [`slides/talk.pdf`](slides/talk.pdf) · **Video:** *link added with the final submission*
+**Report:** [`report/main.pdf`](report/main.pdf) · **Slides:** [`slides/talk.pdf`](slides/talk.pdf) · **Video:** [youtu.be/jtddSRc75LY](https://youtu.be/jtddSRc75LY)
 
 ## Abstract
 

@@ -41,10 +41,9 @@ eighth of the paper's sample budget. So part of the gap comes from the public ch
 open loop (the checkpoint default). Replanning every 10 steps, LeRobot's documented LIBERO
 setting, raises the reference to 82% and demos-only (40 demos, seeds 0-2) from 57/48/64% to
 93/85/86%. Every finished run is now re-scored at 10 steps with the same seeds and episodes
-(`runs/<run>/eval_nas10/`, `runs/analysis_nas10/`), and 10 steps is the primary metric. First
-re-scored cells: demos only 78 / 83 / 90% at 10 / 25 / 40 demos (now monotone in demos, with a
-seed std of 4 to 13 pts instead of 15 to 18), and ICM 20k is still below demos only (−12 pts pooled
-on the first 19 runs). The negative result survives the stronger evaluation.
+(`runs/<run>/eval_nas10/`, `runs/analysis_nas10/`), and 10 steps is the primary metric. Demos only is
+78 / 83 / 90% at 10 / 25 / 40 demos under this setting (monotone in demos, seed std 4 to 13 pts
+instead of 15 to 18), and the negative result survives it (Section 4).
 
 **Scope.** It fits a semester and the available compute: one suite, two tasks, a 450M model,
 about 2 GPU-hours per run on A100/H100. 464 runs is affordable because the autopilot keeps up to
