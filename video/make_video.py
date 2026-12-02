@@ -31,9 +31,21 @@ def text_img(img, lines, top=90, size=40, bold_first=True, color=INK, left=80):
     d = ImageDraw.Draw(pil)
     y = top
     for i, ln in enumerate(lines):
-        f = ImageFont.truetype(BOLD if (i == 0 and bold_first) else FONT, size if i == 0 else int(size * 0.7))
-        d.text((left, y), ln, font=f, fill=color[::-1])
-        y += int((size if i == 0 else size * 0.7) * 1.45)
+        sz = size if i == 0 else int(size * 0.8)
+        f = ImageFont.truetype(BOLD if (i == 0 and bold_first) else FONT, sz)
+        # Wrap to the frame width.
+        words, cur, out = ln.split(" "), "", []
+        for w_ in words:
+            t = (cur + " " + w_).strip()
+            if d.textlength(t, font=f) > W - left - 60 and cur:
+                out.append(cur); cur = w_
+            else:
+                cur = t
+        out.append(cur)
+        for piece in out:
+            d.text((left, y), piece, font=f, fill=color[::-1])
+            y += int(sz * 1.35)
+        y += int(sz * 0.15)
     return np.asarray(pil)[:, :, ::-1].copy()
 
 
@@ -122,8 +134,8 @@ def main():
         good, gi = pick_episode(a.runs / a.good, 0, True)
         bad, bi = pick_episode(a.runs / a.bad, 0, False)
         if good and bad:
-            frames += rollout_scene(good, bad, ["Demos only: grasps and places", "Demos + curiosity play: hovers, never grasps"],
-                                    "Same task, same start: put the alphabet soup in the basket", 14)
+            frames += rollout_scene(good, bad, ["Demos only: grasps, places", "+ curiosity play: hovers"],
+                                    "Same start: alphabet soup into the basket", 14)
         good1, _ = pick_episode(a.runs / a.good, 1, True)
         bad1, _ = pick_episode(a.runs / a.bad, 1, False)
         if good1 and bad1:
@@ -141,7 +153,7 @@ def main():
                               "Replanning every 10 actions instead of 50 added 20 to 40 points to every policy", 9, tmp)
         frames += card(["Takeaway",
                         "Don't mix task-free play into VLA fine-tuning with an imitation loss.",
-                        "Next: inverse-dynamics pretraining, trained curiosity, unfrozen VLM.",
+                        "Next: inverse-dynamics pretraining, an unfrozen VLM, more tasks.",
                         "github.com/AaronChandler976/curious-vla"], 8)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     for codec in ("avc1", "mp4v"):
