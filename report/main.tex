@@ -15,7 +15,7 @@ Code: \url{https://github.com/AaronChandler976/curious-vla} \quad Video: \pendin
 \maketitle
 
 \begin{abstract}
-Vision-language-action (VLA) policies learn manipulation from teleoperated demonstrations, which are expensive, while a robot can collect task-free exploration data at almost no cost. Prior work shows that exploration data can help VLA post-training through reinforcement learning or inverse-dynamics pretraining, but not whether the \emph{source} of that data matters when it is added to ordinary behavior-cloning fine-tuning. We fine-tune SmolVLA (450M parameters) on two LIBERO-Object tasks with 10, 25 or 40 demonstrations per task and compare three conditions under matched budgets: demonstrations only, demonstrations plus random exploration, and demonstrations plus curiosity-driven (ICM) exploration, at 5k and 20k exploration steps, with 10 training seeds per cell and \pending{464} fine-tunes in total. No exploration mix beats demonstrations only: pooled over demonstration budgets, mixing in exploration changes success by $-14$ to $-6$ points (random) and $-19$ to $-2$ points (ICM). The ICM-versus-random difference reverses sign between budgets (+12 and $-13$ points) and is as large as the variation between independent collections of the same method. Diagnostics show why: SmolVLA trains only its action expert, and exploration actions cannot be predicted from observations (held-out $R^2\le0.01$ versus 0.42 for demonstrations), so the behavior-cloning loss can only learn noise from them. Falsification tests separate dilution from active harm, test exploration-first training, and test a properly trained curiosity explorer \pending{results}. The practical conclusion is that task-free exploration data should not be co-trained into a VLA with a behavior-cloning loss; how the data is used matters more than which explorer collected it.
+VLA policies learn manipulation from expensive teleoperated demonstrations, while a robot can collect task-free exploration data almost for free. Prior work shows that exploration data can help VLA post-training through reinforcement learning or inverse-dynamics pretraining, but not whether the \emph{source} of that data matters when it is added to ordinary behavior-cloning fine-tuning. We fine-tune SmolVLA (450M parameters) on two LIBERO-Object tasks with 10, 25 or 40 demonstrations per task, and compare demonstrations only with demonstrations plus random, curiosity-driven (ICM) or properly trained ICM exploration at 5k and 20k exploration steps, in 464 fine-tunes with 10 training seeds per cell. Every exploration condition lowers success: paired differences pooled over demonstration budgets range from $-9$ to $-24$ points, and all exclude zero. Falsification tests show the cause is active harm rather than dilution: halving the demonstration training changes nothing ($+0.1$ points), yet every mix stays 9--12 points below that control, and exploring first and fine-tuning on demonstrations afterwards does not help either. The exploration source makes no measurable difference: ICM versus random is $+2.3$ and $-2.3$ points, and a trained curiosity explorer that moves objects in over 90\% of episodes is no better than random. Re-collections of one method differ by up to 29 points. We also find that executing each 50-action chunk open loop, the checkpoint default, costs 20--40 points and had produced a spurious ICM effect. The practical conclusion: task-free exploration data should not be fed to a frozen-backbone VLA through a behavior-cloning loss, and how the data is used matters more than which explorer collected it.
 \end{abstract}
 
 \section{Introduction}
@@ -27,8 +27,8 @@ This project asks: \emph{at the same amount of collected data, does curiosity-dr
 \begin{itemize}
 \item A reproducible, offline HPC pipeline for SmolVLA on LIBERO in which every condition shares one data path and every training frame is verified against its source.
 \item A controlled comparison of demos-only, demos+random and demos+ICM fine-tuning over 3 demonstration budgets, 2 exploration budgets and 10 seeds, with hierarchical-bootstrap and paired statistics.
-\item A negative result with a diagnosis: exploration data mixed into BC fine-tuning never helps, and the apparent ICM-versus-random effect is within the variation between data collections.
-\item Falsification tests that separate dilution from harm, test exploration-first training, and test a trained curiosity explorer.
+\item A negative result with a diagnosis: exploration data used through a BC loss always hurts, by active interference rather than dilution, and the exploration source, including a trained curiosity explorer, makes no measurable difference.
+\item Falsification tests (a matched-exposure control, exploration-first training, a trained explorer, independent data re-collections) and an evaluation-protocol finding: open-loop chunk execution hid 20--40 points and manufactured a spurious method effect.
 \end{itemize}
 
 \section{Related Work}
@@ -68,7 +68,7 @@ Fig.~\ref{fig:arch} shows the pipeline. Explorers act in the same two LIBERO-Obj
 \textbf{Random:} a uniform action in $[-1,1]^6$ plus a random gripper command, held for 5 steps. \textbf{ICM:} a Gaussian MLP policy trained online with PPO on the ICM reward $r_t=\tfrac{\eta}{2}\lVert\hat\phi(s_{t+1})-\phi(s_{t+1})\rVert^2$, where $\phi$ is trained with the inverse loss and the forward model $\hat\phi$ with the forward loss, $\mathcal{L}=(1-\beta)\mathcal{L}_I+\beta\mathcal{L}_F$, $\beta=0.2$. Both read low-dimensional state (robot state and simulator joint positions) and record observations in the demonstration format. \textbf{ICM (warm-up):} the same explorer trained for 150k unrecorded steps (PPO update every 128 decisions) before recording, so the recorded budget is unchanged.
 
 \subsection{Training and evaluation}
-SmolVLA starts from \texttt{lerobot/smolvla\_base} with LIBERO's feature specification, 20k steps, batch 32, AdamW at $10^{-4}$ with cosine decay, the VLM frozen (100M of 450M parameters trainable). A mix holds 50\% exploration frames, with demonstrations repeated to reach the share; normalization statistics come from the full demonstration dataset in every condition. Evaluation runs 50 episodes per task with LeRobot's LIBERO wrapper. The training seed also selects the demonstration subset and the evaluation initial states, so runs with the same seed are paired across conditions.
+SmolVLA starts from \texttt{lerobot/smolvla\_base} with LIBERO's feature specification, 20k steps, batch 32, AdamW at $10^{-4}$ with cosine decay, the VLM frozen (100M of 450M parameters trainable). A mix (co-training) holds 50\% exploration frames, with demonstrations repeated to reach the share; normalization statistics come from the full demonstration dataset in every condition. The \emph{two-stage} condition trains 10k steps on exploration frames alone and then 10k steps on demonstrations alone from those weights. The \emph{dilution control} trains on demonstrations only for 10k steps, the demonstration exposure a 50\% mix receives. Evaluation runs 50 episodes per task with LeRobot's LIBERO wrapper, replanning every 10 actions (\texttt{n\_action\_steps}=10; Section~\ref{sec:evalproto}). The training seed also selects the demonstration subset and the evaluation initial states, so runs with the same seed are paired across conditions.
 
 \textbf{Statistics.} Per cell we report the mean over 10 seeds with a 95\% hierarchical bootstrap interval (resampling seeds, then episodes), and paired differences with $t$ and bootstrap intervals. A difference is called practically zero only if its 95\% interval lies within $\pm5$ points.
 
@@ -76,35 +76,62 @@ SmolVLA starts from \texttt{lerobot/smolvla\_base} with LIBERO's feature specifi
 \subsection{Setup}
 SJSU CoE HPC: NVIDIA A100 40GB and H100 nodes under Slurm, LeRobot 0.7.0, PyTorch 2.9.1, CUDA 12.6, MuJoCo/robosuite with EGL rendering. A cron-driven autopilot submits every planned run, resubmits jobs that land on faulty nodes, and refreshes the analysis.
 
+\subsection{Evaluation protocol}\label{sec:evalproto}
+SmolVLA predicts 50-action chunks. The checkpoint default executes the whole chunk open loop; LeRobot's LIBERO setting replans every 10 actions. Fig.~\ref{fig:eval} compares the two on the same checkpoints and episodes: replanning raises demos-only success from 46/45/58\% to 78/83/90\% at 10/25/40 demonstrations and the public \texttt{smolvla\_libero} checkpoint from 64\% to 82\%, and it halves the seed-to-seed standard deviation. Replanning every 25 actions is in between (reference 59\%, our 40-demo policies 87\% vs 88\% at 10). We found this through the inference ablation after the main grid had finished, re-scored all 464 checkpoints at 10 actions on the same seeds and episodes, and report that setting throughout. Under the noisier open-loop evaluation, ICM minus random appeared as $+12.0$ and $-13.2$ points at 5k and 20k; neither survives re-scoring.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{c0_eval.pdf}
+\caption{The same checkpoints scored with open-loop execution of each 50-action chunk (default) and with replanning every 10 actions (error bars: std over 10 seeds).}
+\label{fig:eval}
+\end{figure}
+
 \subsection{Main comparison}
 \begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{fig_success_vs_demos.pdf}
-\caption{Success versus demonstrations per task (mean of 10 seeds, 95\% CI).}
+\includegraphics[width=\columnwidth]{c1_main.pdf}
+\caption{Success versus demonstrations per task (mean of 10 seeds, 95\% CI), with exploration mixed in at 50\% of frames.}
 \label{fig:main}
 \end{figure}
-Fig.~\ref{fig:main}: demos only reaches 46, 45 and 58\% at 10, 25 and 40 demos (the public \texttt{smolvla\_libero} checkpoint scores 64\% on the same tasks). Pooled over demo budgets, mixing in exploration changes success by $-13.7$ [$-19.2$, $-7.8$] (random, 5k), $-5.7$ [$-11.1$, $-0.1$] (random, 20k), $-1.7$ [$-8.2$, $+5.4$] (ICM, 5k) and $-18.9$ [$-24.4$, $-13.2$] points (ICM, 20k), paired bootstrap 95\% intervals.
+Demonstrations only reach 78.2, 83.3 and 90.1\% at 10, 25 and 40 demonstrations (Fig.~\ref{fig:main}). Every exploration condition is lower. Paired differences pooled over demonstration budgets (30 pairs, 95\% $t$-intervals) are $-11.9$ [$-17.0$, $-6.8$] (random 5k), $-9.3$ [$-14.4$, $-4.2$] (random 20k), $-9.6$ [$-15.8$, $-3.5$] (ICM 5k), $-11.5$ [$-16.8$, $-6.3$] (ICM 20k), $-23.7$ [$-30.2$, $-17.2$] (trained ICM 5k) and $-12.3$ [$-18.4$, $-6.2$] points (trained ICM 20k). The cost is largest with 10 demonstrations ($-10$ to $-37$) and smallest with 40 ($-3$ to $-11$).
 
 \subsection{Source effect and data-collection variance}
-ICM minus random is $+12.0$ [$+7.5$, $+16.8$] points at 5k and $-13.2$ [$-17.3$, $-9.0$] at 20k. Fig.~\ref{fig:rep} shows independent re-collections: with 10 demos and 5k random steps, three collections give 36, 35 and 11\%. Every collection is below demos only. \pending{collection-level test with 3 collections per method, incl.\ ICM warm-up}
+ICM minus random is $+2.3$ [$-4.4$, $+8.9$] points at 5k and $-2.3$ [$-7.0$, $+2.4$] at 20k; the trained ICM minus random is $-11.8$ [$-18.2$, $-5.4$] and $-3.0$ [$-9.1$, $+3.0$], and the trained versus untrained ICM differ by $-0.8$ [$-6.2$, $+4.6$]. These seed-level intervals treat one exploration collection per method as fixed. Fig.~\ref{fig:rep} adds two independent re-collections per method: at 10 demonstrations and 5k steps, the three trained-ICM collections give 42, 70 and 51\%, and the three random collections 69, 59 and 41\%. Using seeds 0--2 at all three demonstration budgets and treating each 5k collection as one unit, the change versus demonstrations only is $-12.2\pm6.5$ (random), $-7.8\pm3.6$ (ICM) and $-12.9\pm14.2$ points (trained ICM; mean $\pm$ s.d.\ over 3 collections). Method differences are inside the between-collection spread, and 8 of 9 collections are below demonstrations only (the ninth is at $+0.2$).
 
 \begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{fig_exploration_replicates.pdf}
-\caption{Each point is a fine-tune; bars are means per exploration collection ($e$ = collection seed).}
+\includegraphics[width=\columnwidth]{c2_replicates.pdf}
+\caption{Success with 10 demonstrations per task for each independent exploration collection (c0--c3). Points are fine-tunes; bars are means.}
 \label{fig:rep}
 \end{figure}
 
-\subsection{Ablations and falsification tests}
-\textbf{Mixing share.} At 10\% exploration frames success returns to the demos-only level; at 25--50\% it is lower (Fig.~\ref{fig:ratio}).
-\textbf{Dilution control.} \pending{demos only at 10k steps vs 50\% mixes}.
-\textbf{Exploration first.} \pending{10k steps on exploration, then 10k on demos, vs demos only 10k}.
-\textbf{Trained curiosity.} \pending{ICM warm-up vs ICM vs random}.
-\textbf{Action-chunk execution.} \pending{n\_action\_steps 10/25/50}.
+\subsection{Falsification tests and ablations}
+Fig.~\ref{fig:paired} collects the paired tests.
+\textbf{Dilution.} A 50\% mix gives the demonstrations half the gradient steps. Demonstrations only at 10k steps match 20k steps ($+0.1$ [$-1.7$, $+2.0$], practically zero), so halving demonstration exposure costs nothing here. Every mix is 9.4 to 12.0 points below this matched-exposure control (all intervals exclude zero): the exploration frames actively interfere.
+\textbf{Exploration first.} Training 10k steps on exploration and then 10k on demonstrations changes success by $-4.0$ [$-9.1$, $+1.2$] (random), $-11.3$ [$-17.1$, $-5.5$] (ICM) and $-7.5$ [$-11.8$, $-3.2$] (trained ICM) against the 10k-step control. Sequential use is less harmful than co-training for random data ($+5.4$) but never helpful.
+\textbf{Trained curiosity.} The warm-up made 265 PPO updates; its intrinsic reward roughly doubled over training, and its data moves an object in 92--100\% of episodes, against 44--58\% for random and 36--84\% for the barely trained ICM (Table~\ref{tab:data}). More interaction did not produce more useful data.
+\textbf{Mixing share.} With 5k steps at 10, 25 and 50\% of frames, no share reaches demonstrations only (Fig.~\ref{fig:ratio}); 10\% is closest (66 and 64\% vs 78\% at 10 demonstrations, 5 seeds).
 
 \begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{fig_mixing_ratio.pdf}
-\caption{Success versus exploration share of training frames (5k exploration steps).}
+\includegraphics[width=\columnwidth]{c4_paired.pdf}
+\caption{Paired differences (30 pairs each: seeds 0--9 $\times$ 10/25/40 demonstrations), 95\% $t$-intervals. Shaded: $\pm5$ points.}
+\label{fig:paired}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{c3_ratio.pdf}
+\caption{Success versus exploration share of training frames (5k exploration steps; 0\% is demonstrations only).}
 \label{fig:ratio}
 \end{figure}
+
+\begin{table}[t]\centering\footnotesize\caption{What is in each exploration dataset (20k steps unless noted)}\label{tab:data}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & Demos & Random & ICM & ICM (tr.) \\ \midrule
+$R^2$ of action from state & 0.42 & $\le$0.01 & $\le$0.01 & $\le$0.01 \\
+Frames $<$3 cm from demos & 100\% & 13--18\% & 11--18\% & 10--13\% \\
+Episodes moving an object & 100\% & 44--58\% & 36--84\% & 92--100\% \\
+2 cm voxels visited & -- & 10.2k & 12.8k & 10.0k \\
+Mean $|a|$ & 0.16 & 0.50 & 0.63 & 0.68 \\
+PPO updates & -- & -- & 7 & 265 \\ \bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Latency and memory}
 \begin{table}[t]\centering\caption{Training and inference cost}\label{tab:cost}
@@ -114,25 +141,33 @@ H100 PCIe & 0.172 & 0.96 h \\
 H100 NVL & 0.183 & 1.02 h \\
 A100 40GB & 0.283 & 1.57 h \\ \midrule
 \multicolumn{3}{@{}l}{Peak training memory 7.75 GB; 100M / 450M params trainable} \\
-\multicolumn{3}{@{}l}{Inference per 50-step chunk: \pending{ms} (\pending{GPU}), \pending{GB}} \\
+\multicolumn{3}{@{}l}{Inference, A100 fp32: 218 ms per 50-action chunk,} \\
+\multicolumn{3}{@{}l}{\quad 22 ms per step replanning every 10, 0.97 GB} \\
+\multicolumn{3}{@{}l}{\quad (\texttt{smolvla\_libero}: 426 ms, 1.28 GB, 605M params)} \\
 \multicolumn{3}{@{}l}{Exploration: 20k steps in 32 min (rendering bound)} \\ \bottomrule
 \end{tabular}
 \end{table}
-Table~\ref{tab:cost} summarizes cost from \pending{N} training logs and the inference profiler.
+Table~\ref{tab:cost} summarizes cost from 322 training logs and the inference profiler (100 timed calls after 10 warm-up calls, batch 1). At 22 ms per control step when replanning every 10 actions, the policy runs faster than LIBERO's 20 Hz control rate on one A100. The whole study used roughly 650 GPU-hours.
 
 \section{Failure Analysis, Negative Results and Limitations}
-\textbf{Why exploration data does not help here.} (1) SmolVLA fine-tunes only its action expert and state projection; the VLM is frozen, so exploration data cannot improve visual features. (2) Exploration actions are not predictable from observations (held-out $R^2\le0.01$, versus 0.42 for demonstrations), so a BC loss can only fit their marginal distribution. (3) Only 11--18\% of exploration frames come within 3\,cm of any demonstrated end-effector position. (4) A 50\% mix halves the demonstration gradient steps \pending{dilution-control result}.
+\textbf{Why exploration data does not help here.} (1) SmolVLA fine-tunes only its action expert and state projection; the VLM is frozen, so exploration data cannot improve visual features. (2) Exploration actions cannot be predicted from observations (held-out $R^2\le0.01$, against 0.42 for demonstrations), so a BC loss can only fit their marginal distribution, an obs-independent action prior. (3) Only 10--18\% of exploration frames come within 3\,cm of any demonstrated end-effector position, so the prior is learned mostly away from where the task happens. (4) The dilution control rules out lost demonstration exposure as the cause. The instruction ``explore the scene'' does not shield the task prompts: the frozen VLM gives both similar features, and the action expert is shared.
 
-\textbf{The first ICM explorer was barely trained.} With one PPO update per 2{,}560 steps it made 7 updates in 20k steps and its action standard deviation stayed at 1.00, so ``ICM'' differed from random mostly in action scale (mean $|a|$ 0.63 versus 0.50) and coverage (12.8k versus 10.2k 2-cm voxels). This is why the warm-up variant was added.
+\textbf{More curiosity is not better data.} The trained explorer interacts with objects far more often, yet its data is as harmful as random data. Under BC, what matters is whether actions are predictable from observations and relevant to the task, not how novel the visited states are.
 
-\textbf{Pseudo-replication.} In the main grid all seeds of a cell share one exploration collection, so seed-level intervals overstate certainty about the data source. Re-collections differ by up to 25 points.
+\textbf{Hypotheses that failed.} (a) Curiosity beats random play: rejected at both budgets, including with a trained explorer. (b) Exploration helps as pretraining: rejected for BC. (c) A small exploration share is harmless: at 10\% it is closest to, but still below, demonstrations only. (d) The early ICM-versus-random effect ($+12$ and $-13$ points): a product of the open-loop evaluation and of one collection per method.
 
-\textbf{Rollout failures.} \pending{categorized failure modes from eval videos: missed grasp, wrong object, drop, timeout}.
+\textbf{Rollout failures.} We inspected 40 recorded rollouts (10 per task) from two 40-demonstration policies, demonstrations only and + ICM 20k (seed 0). Successful rollouts descend to the target object within the first third of the episode, grasp it and carry it to the basket. Every failure we saw follows the same pattern in both policies: the arm moves to a pose near the basket side of the table, hovers above the objects and never descends, until the 280-step limit (Fig.~\ref{fig:roll}). Exploration-trained policies fail this way more often (15 of 20 for + ICM 20k versus 4 of 20 for demonstrations only), which fits an action prior pulled toward the hold-and-wander motion of the exploration data. These videos come from the open-loop evaluation; the closed-loop runs were scored without video.
 
-\textbf{Limitations.} One suite and two tasks; one VLA with a frozen backbone; ICM as the only curiosity method; no inverse-dynamics or RL use of the data; simulation only.
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig_rollouts.jpg}
+\caption{Rollouts over time (left to right) on task 0. Top: demonstrations only, success. Bottom: + ICM 20k, the typical failure: the arm hovers and never grasps.}
+\label{fig:roll}
+\end{figure}
+
+\textbf{Limitations.} One suite and two tasks; one VLA with a frozen backbone; ICM as the only curiosity method; no inverse-dynamics or RL use of the data; simulation only; the 5k budget is the first 5k steps of each 20k collection, and only 3 collections per method.
 
 \section{Conclusion and Future Work}
-Adding task-free exploration data to SmolVLA fine-tuning with a behavior-cloning loss does not help and can cost up to 19 points; differences between exploration sources are within the variation between collections. The channel through which data enters training matters more than the explorer. Next steps: inverse-dynamics pretraining on the same data (as in TAP), unfreezing the VLM, stronger explorers (RND, trained ICM) and VLM-guided curiosity once a channel that carries value is found.
+Feeding task-free exploration data to SmolVLA through a behavior-cloning loss does not help: it costs 9--24 points whether co-trained or used first, through active interference rather than dilution. The exploration source does not matter: random, ICM and a trained ICM explorer are within the variation between independent collections. The way data enters training matters more than the explorer that collected it, and the evaluation protocol mattered more than any method. Next steps: use the same data through an inverse-dynamics objective, as TAP does; unfreeze the VLM so exploration can shape visual features; test RND and VLM-guided curiosity only once a channel that carries value is found; and replicate on more LIBERO suites.
 
 \begin{thebibliography}{10}
 \bibitem{smolvla} M. Shukor et al., ``SmolVLA: A vision-language-action model for affordable and efficient robotics,'' arXiv:2506.01844, 2025.
