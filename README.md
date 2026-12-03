@@ -99,7 +99,9 @@ python hpc/profile_inference.py --policy runs/<run>/checkpoints/last/pretrained_
 - Base model: [`lerobot/smolvla_base`](https://huggingface.co/lerobot/smolvla_base), given LIBERO's feature format by `hpc/make_base_policy.py`
 - Reference checkpoint: [`HuggingFaceVLA/smolvla_libero`](https://huggingface.co/HuggingFaceVLA/smolvla_libero)
 - Demonstrations: [`HuggingFaceVLA/libero`](https://huggingface.co/datasets/HuggingFaceVLA/libero); simulator assets: [`lerobot/libero-assets`](https://huggingface.co/datasets/lerobot/libero-assets)
-- Our fine-tuned checkpoints and exploration datasets live on the SJSU HPC (`runs/`); links will be added here with the final submission.
+- Our checkpoints: [`ac976/curious-vla-smolvla`](https://huggingface.co/ac976/curious-vla-smolvla) (demos only, + random, + ICM and + trained ICM at 40 demos/task, seed 0, with their eval results)
+- Our exploration data: [`ac976/curious-vla-exploration`](https://huggingface.co/datasets/ac976/curious-vla-exploration) (random, ICM and warmed-up ICM, 20k steps each, in the LIBERO demo format)
+- All 464 checkpoints and the full `runs/` tree stay on the SJSU HPC; ask for any other run
 
 ## Compute
 
