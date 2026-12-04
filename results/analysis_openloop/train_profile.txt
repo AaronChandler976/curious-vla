@@ -1,0 +1,3 @@
+# NVIDIA A100-PCIE-40GB: 35 runs, step 0.283 s, 113 samples/s, peak mem 7.71 GB, 20k steps = 1.57 h
+# NVIDIA H100 NVL: 220 runs, step 0.182 s, 175 samples/s, peak mem 7.75 GB, 20k steps = 1.01 h
+# NVIDIA H100 PCIe: 67 runs, step 0.172 s, 186 samples/s, peak mem 7.75 GB, 20k steps = 0.96 h
