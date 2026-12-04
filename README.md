@@ -16,7 +16,7 @@ Exploration is matched by collected environment steps (5k and 20k), training by 
 
 ## Results
 
-All 464 fine-tunes are finished. Each is scored on 100 rollouts, replanning every 10 actions (`n_action_steps=10`; see the evaluation note below). Full tables are in `runs/analysis_nas10/summary.md`, made by `hpc/analyze_results.py --eval-dir eval_nas10`, and the paper is [`report/main.pdf`](report/main.pdf).
+All 464 fine-tunes are finished. Each is scored on 100 rollouts, replanning every 10 actions (`n_action_steps=10`; see the evaluation note below). Full tables are in [`results/analysis_replan10/summary.md`](results/analysis_replan10/summary.md) (a copy of `runs/analysis_nas10/`), made by `hpc/analyze_results.py --eval-dir eval_nas10`, and the paper is [`report/main.pdf`](report/main.pdf).
 
 - **Every exploration condition lowers success.** Paired change vs demos only, pooled over 10/25/40 demos (30 pairs each), in points:
 
@@ -57,7 +57,8 @@ Task success (%), replanning every 10 actions.
 | `literature-survey.md`, `ai-novelty-feasibility-audit.md` | Proposal-stage survey and AI novelty audit |
 | `slides/` | Talk (Beamer); `hpc/talk_figures.py` makes its figures |
 | `report/` | Final report (LaTeX, IEEE conference format) |
-| `runs/` | Logs, checkpoints and results; git-ignored, created on the cluster |
+| `results/` | Experiment logs: per-run eval results for all 464 runs, the analysis tables behind every report figure, training-cost and exploration statistics; see [`results/README.md`](results/README.md) |
+| `runs/` | Checkpoints and raw training logs; git-ignored, created on the cluster |
 
 ## Environment setup
 

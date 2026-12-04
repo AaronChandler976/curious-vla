@@ -1,0 +1,465 @@
+run,condition,mode,train_steps,explore_steps,n_demos,seed,explore_seed,explore_pct,n_success,n_episodes,success,task0_success,task1_success
+demos_libero_object_tasks0-1_n10_s0,demos only,demos,20000,0,10,0,0,0,52,100,0.52,0.62,0.42
+demos_libero_object_tasks0-1_n10_s0_t10000,demos only 10k,demos,10000,0,10,0,0,0,50,100,0.5,0.58,0.42
+demos_libero_object_tasks0-1_n10_s1,demos only,demos,20000,0,10,1,0,0,83,100,0.83,0.74,0.92
+demos_libero_object_tasks0-1_n10_s1_t10000,demos only 10k,demos,10000,0,10,1,0,0,86,100,0.86,0.78,0.94
+demos_libero_object_tasks0-1_n10_s2,demos only,demos,20000,0,10,2,0,0,84,100,0.84,0.84,0.84
+demos_libero_object_tasks0-1_n10_s2_t10000,demos only 10k,demos,10000,0,10,2,0,0,81,100,0.81,0.74,0.88
+demos_libero_object_tasks0-1_n10_s3,demos only,demos,20000,0,10,3,0,0,78,100,0.78,0.72,0.84
+demos_libero_object_tasks0-1_n10_s3_t10000,demos only 10k,demos,10000,0,10,3,0,0,73,100,0.73,0.58,0.88
+demos_libero_object_tasks0-1_n10_s4,demos only,demos,20000,0,10,4,0,0,70,100,0.7,0.48,0.92
+demos_libero_object_tasks0-1_n10_s4_t10000,demos only 10k,demos,10000,0,10,4,0,0,74,100,0.74,0.56,0.92
+demos_libero_object_tasks0-1_n10_s5,demos only,demos,20000,0,10,5,0,0,84,100,0.84,0.9,0.78
+demos_libero_object_tasks0-1_n10_s5_t10000,demos only 10k,demos,10000,0,10,5,0,0,85,100,0.85,0.82,0.88
+demos_libero_object_tasks0-1_n10_s6,demos only,demos,20000,0,10,6,0,0,64,100,0.64,0.64,0.64
+demos_libero_object_tasks0-1_n10_s6_t10000,demos only 10k,demos,10000,0,10,6,0,0,53,100,0.53,0.28,0.78
+demos_libero_object_tasks0-1_n10_s7,demos only,demos,20000,0,10,7,0,0,86,100,0.86,0.86,0.86
+demos_libero_object_tasks0-1_n10_s7_t10000,demos only 10k,demos,10000,0,10,7,0,0,86,100,0.86,0.84,0.88
+demos_libero_object_tasks0-1_n10_s8,demos only,demos,20000,0,10,8,0,0,89,100,0.89,0.94,0.84
+demos_libero_object_tasks0-1_n10_s8_t10000,demos only 10k,demos,10000,0,10,8,0,0,85,100,0.85,0.98,0.72
+demos_libero_object_tasks0-1_n10_s9,demos only,demos,20000,0,10,9,0,0,92,100,0.92,0.94,0.9
+demos_libero_object_tasks0-1_n10_s9_t10000,demos only 10k,demos,10000,0,10,9,0,0,90,100,0.9,0.92,0.88
+demos_libero_object_tasks0-1_n25_s0,demos only,demos,20000,0,25,0,0,0,87,100,0.87,0.8,0.94
+demos_libero_object_tasks0-1_n25_s0_t10000,demos only 10k,demos,10000,0,25,0,0,0,79,100,0.79,0.68,0.9
+demos_libero_object_tasks0-1_n25_s1,demos only,demos,20000,0,25,1,0,0,79,100,0.79,0.9,0.68
+demos_libero_object_tasks0-1_n25_s1_t10000,demos only 10k,demos,10000,0,25,1,0,0,84,100,0.84,0.94,0.74
+demos_libero_object_tasks0-1_n25_s2,demos only,demos,20000,0,25,2,0,0,82,100,0.82,0.8,0.84
+demos_libero_object_tasks0-1_n25_s2_t10000,demos only 10k,demos,10000,0,25,2,0,0,87,100,0.87,0.9,0.84
+demos_libero_object_tasks0-1_n25_s3,demos only,demos,20000,0,25,3,0,0,77,100,0.77,0.82,0.72
+demos_libero_object_tasks0-1_n25_s3_t10000,demos only 10k,demos,10000,0,25,3,0,0,84,100,0.84,0.78,0.9
+demos_libero_object_tasks0-1_n25_s4,demos only,demos,20000,0,25,4,0,0,92,100,0.92,0.96,0.88
+demos_libero_object_tasks0-1_n25_s4_t10000,demos only 10k,demos,10000,0,25,4,0,0,92,100,0.92,0.9,0.94
+demos_libero_object_tasks0-1_n25_s5,demos only,demos,20000,0,25,5,0,0,93,100,0.93,0.94,0.92
+demos_libero_object_tasks0-1_n25_s5_t10000,demos only 10k,demos,10000,0,25,5,0,0,84,100,0.84,0.78,0.9
+demos_libero_object_tasks0-1_n25_s6,demos only,demos,20000,0,25,6,0,0,78,100,0.78,0.86,0.7
+demos_libero_object_tasks0-1_n25_s6_t10000,demos only 10k,demos,10000,0,25,6,0,0,74,100,0.74,0.82,0.66
+demos_libero_object_tasks0-1_n25_s7,demos only,demos,20000,0,25,7,0,0,71,100,0.71,0.9,0.52
+demos_libero_object_tasks0-1_n25_s7_t10000,demos only 10k,demos,10000,0,25,7,0,0,68,100,0.68,0.86,0.5
+demos_libero_object_tasks0-1_n25_s8,demos only,demos,20000,0,25,8,0,0,84,100,0.84,0.98,0.7
+demos_libero_object_tasks0-1_n25_s8_t10000,demos only 10k,demos,10000,0,25,8,0,0,85,100,0.85,0.96,0.74
+demos_libero_object_tasks0-1_n25_s9,demos only,demos,20000,0,25,9,0,0,90,100,0.9,0.82,0.98
+demos_libero_object_tasks0-1_n25_s9_t10000,demos only 10k,demos,10000,0,25,9,0,0,90,100,0.9,0.8,1.0
+demos_libero_object_tasks0-1_n40_s0,demos only,demos,20000,0,40,0,0,0,93,100,0.93,0.94,0.92
+demos_libero_object_tasks0-1_n40_s0_t10000,demos only 10k,demos,10000,0,40,0,0,0,98,100,0.98,0.98,0.98
+demos_libero_object_tasks0-1_n40_s1,demos only,demos,20000,0,40,1,0,0,83,100,0.83,0.96,0.7
+demos_libero_object_tasks0-1_n40_s1_t10000,demos only 10k,demos,10000,0,40,1,0,0,91,100,0.91,0.98,0.84
+demos_libero_object_tasks0-1_n40_s2,demos only,demos,20000,0,40,2,0,0,89,100,0.89,0.98,0.8
+demos_libero_object_tasks0-1_n40_s2_t10000,demos only 10k,demos,10000,0,40,2,0,0,95,100,0.95,0.92,0.98
+demos_libero_object_tasks0-1_n40_s3,demos only,demos,20000,0,40,3,0,0,93,100,0.93,0.98,0.88
+demos_libero_object_tasks0-1_n40_s3_t10000,demos only 10k,demos,10000,0,40,3,0,0,91,100,0.91,0.88,0.94
+demos_libero_object_tasks0-1_n40_s4,demos only,demos,20000,0,40,4,0,0,89,100,0.89,0.98,0.8
+demos_libero_object_tasks0-1_n40_s4_t10000,demos only 10k,demos,10000,0,40,4,0,0,89,100,0.89,0.92,0.86
+demos_libero_object_tasks0-1_n40_s5,demos only,demos,20000,0,40,5,0,0,94,100,0.94,0.96,0.92
+demos_libero_object_tasks0-1_n40_s5_t10000,demos only 10k,demos,10000,0,40,5,0,0,94,100,0.94,0.96,0.92
+demos_libero_object_tasks0-1_n40_s6,demos only,demos,20000,0,40,6,0,0,89,100,0.89,0.92,0.86
+demos_libero_object_tasks0-1_n40_s6_t10000,demos only 10k,demos,10000,0,40,6,0,0,94,100,0.94,0.98,0.9
+demos_libero_object_tasks0-1_n40_s7,demos only,demos,20000,0,40,7,0,0,96,100,0.96,0.98,0.94
+demos_libero_object_tasks0-1_n40_s7_t10000,demos only 10k,demos,10000,0,40,7,0,0,91,100,0.91,0.88,0.94
+demos_libero_object_tasks0-1_n40_s8,demos only,demos,20000,0,40,8,0,0,87,100,0.87,0.92,0.82
+demos_libero_object_tasks0-1_n40_s8_t10000,demos only 10k,demos,10000,0,40,8,0,0,92,100,0.92,0.92,0.92
+demos_libero_object_tasks0-1_n40_s9,demos only,demos,20000,0,40,9,0,0,88,100,0.88,0.96,0.8
+demos_libero_object_tasks0-1_n40_s9_t10000,demos only 10k,demos,10000,0,40,9,0,0,95,100,0.95,0.92,0.98
+mix-icm-20000_libero_object_tasks0-1_n10_s0,icm,mix,20000,20000,10,0,0,50,47,100,0.47,0.64,0.3
+mix-icm-20000_libero_object_tasks0-1_n10_s0_e1,icm,mix,20000,20000,10,0,1,50,55,100,0.55,0.68,0.42
+mix-icm-20000_libero_object_tasks0-1_n10_s0_e2,icm,mix,20000,20000,10,0,2,50,44,100,0.44,0.64,0.24
+mix-icm-20000_libero_object_tasks0-1_n10_s0_f25,icm,mix,20000,20000,10,0,0,25,49,100,0.49,0.62,0.36
+mix-icm-20000_libero_object_tasks0-1_n10_s1,icm,mix,20000,20000,10,1,0,50,65,100,0.65,0.7,0.6
+mix-icm-20000_libero_object_tasks0-1_n10_s1_e1,icm,mix,20000,20000,10,1,1,50,41,100,0.41,0.52,0.3
+mix-icm-20000_libero_object_tasks0-1_n10_s1_e2,icm,mix,20000,20000,10,1,2,50,61,100,0.61,0.62,0.6
+mix-icm-20000_libero_object_tasks0-1_n10_s1_f25,icm,mix,20000,20000,10,1,0,25,66,100,0.66,0.64,0.68
+mix-icm-20000_libero_object_tasks0-1_n10_s2,icm,mix,20000,20000,10,2,0,50,33,100,0.33,0.52,0.14
+mix-icm-20000_libero_object_tasks0-1_n10_s2_e1,icm,mix,20000,20000,10,2,1,50,62,100,0.62,0.48,0.76
+mix-icm-20000_libero_object_tasks0-1_n10_s2_e2,icm,mix,20000,20000,10,2,2,50,59,100,0.59,0.46,0.72
+mix-icm-20000_libero_object_tasks0-1_n10_s2_f25,icm,mix,20000,20000,10,2,0,25,45,100,0.45,0.52,0.38
+mix-icm-20000_libero_object_tasks0-1_n10_s3,icm,mix,20000,20000,10,3,0,50,61,100,0.61,0.52,0.7
+mix-icm-20000_libero_object_tasks0-1_n10_s3_f25,icm,mix,20000,20000,10,3,0,25,76,100,0.76,0.8,0.72
+mix-icm-20000_libero_object_tasks0-1_n10_s4,icm,mix,20000,20000,10,4,0,50,43,100,0.43,0.28,0.58
+mix-icm-20000_libero_object_tasks0-1_n10_s4_f25,icm,mix,20000,20000,10,4,0,25,26,100,0.26,0.14,0.38
+mix-icm-20000_libero_object_tasks0-1_n10_s5,icm,mix,20000,20000,10,5,0,50,65,100,0.65,0.62,0.68
+mix-icm-20000_libero_object_tasks0-1_n10_s6,icm,mix,20000,20000,10,6,0,50,35,100,0.35,0.64,0.06
+mix-icm-20000_libero_object_tasks0-1_n10_s7,icm,mix,20000,20000,10,7,0,50,58,100,0.58,0.68,0.48
+mix-icm-20000_libero_object_tasks0-1_n10_s8,icm,mix,20000,20000,10,8,0,50,63,100,0.63,0.56,0.7
+mix-icm-20000_libero_object_tasks0-1_n10_s9,icm,mix,20000,20000,10,9,0,50,64,100,0.64,0.64,0.64
+mix-icm-20000_libero_object_tasks0-1_n25_s0,icm,mix,20000,20000,25,0,0,50,84,100,0.84,0.94,0.74
+mix-icm-20000_libero_object_tasks0-1_n25_s1,icm,mix,20000,20000,25,1,0,50,82,100,0.82,0.82,0.82
+mix-icm-20000_libero_object_tasks0-1_n25_s2,icm,mix,20000,20000,25,2,0,50,88,100,0.88,0.92,0.84
+mix-icm-20000_libero_object_tasks0-1_n25_s3,icm,mix,20000,20000,25,3,0,50,82,100,0.82,0.86,0.78
+mix-icm-20000_libero_object_tasks0-1_n25_s4,icm,mix,20000,20000,25,4,0,50,68,100,0.68,0.66,0.7
+mix-icm-20000_libero_object_tasks0-1_n25_s5,icm,mix,20000,20000,25,5,0,50,75,100,0.75,0.86,0.64
+mix-icm-20000_libero_object_tasks0-1_n25_s6,icm,mix,20000,20000,25,6,0,50,81,100,0.81,0.86,0.76
+mix-icm-20000_libero_object_tasks0-1_n25_s7,icm,mix,20000,20000,25,7,0,50,88,100,0.88,0.86,0.9
+mix-icm-20000_libero_object_tasks0-1_n25_s8,icm,mix,20000,20000,25,8,0,50,67,100,0.67,0.9,0.44
+mix-icm-20000_libero_object_tasks0-1_n25_s9,icm,mix,20000,20000,25,9,0,50,80,100,0.8,0.8,0.8
+mix-icm-20000_libero_object_tasks0-1_n40_s0,icm,mix,20000,20000,40,0,0,50,84,100,0.84,0.82,0.86
+mix-icm-20000_libero_object_tasks0-1_n40_s1,icm,mix,20000,20000,40,1,0,50,75,100,0.75,0.9,0.6
+mix-icm-20000_libero_object_tasks0-1_n40_s2,icm,mix,20000,20000,40,2,0,50,86,100,0.86,0.94,0.78
+mix-icm-20000_libero_object_tasks0-1_n40_s3,icm,mix,20000,20000,40,3,0,50,85,100,0.85,0.86,0.84
+mix-icm-20000_libero_object_tasks0-1_n40_s4,icm,mix,20000,20000,40,4,0,50,89,100,0.89,0.94,0.84
+mix-icm-20000_libero_object_tasks0-1_n40_s5,icm,mix,20000,20000,40,5,0,50,80,100,0.8,0.84,0.76
+mix-icm-20000_libero_object_tasks0-1_n40_s6,icm,mix,20000,20000,40,6,0,50,87,100,0.87,0.88,0.86
+mix-icm-20000_libero_object_tasks0-1_n40_s7,icm,mix,20000,20000,40,7,0,50,84,100,0.84,0.86,0.82
+mix-icm-20000_libero_object_tasks0-1_n40_s8,icm,mix,20000,20000,40,8,0,50,77,100,0.77,0.9,0.64
+mix-icm-20000_libero_object_tasks0-1_n40_s9,icm,mix,20000,20000,40,9,0,50,94,100,0.94,0.94,0.94
+mix-icm-5000_libero_object_tasks0-1_n10_s0,icm,mix,20000,5000,10,0,0,50,63,100,0.63,0.58,0.68
+mix-icm-5000_libero_object_tasks0-1_n10_s0_e1,icm,mix,20000,5000,10,0,1,50,69,100,0.69,0.68,0.7
+mix-icm-5000_libero_object_tasks0-1_n10_s0_e2,icm,mix,20000,5000,10,0,2,50,34,100,0.34,0.28,0.4
+mix-icm-5000_libero_object_tasks0-1_n10_s0_f10,icm,mix,20000,5000,10,0,0,10,56,100,0.56,0.68,0.44
+mix-icm-5000_libero_object_tasks0-1_n10_s0_f25,icm,mix,20000,5000,10,0,0,25,40,100,0.4,0.38,0.42
+mix-icm-5000_libero_object_tasks0-1_n10_s1,icm,mix,20000,5000,10,1,0,50,63,100,0.63,0.94,0.32
+mix-icm-5000_libero_object_tasks0-1_n10_s1_e1,icm,mix,20000,5000,10,1,1,50,32,100,0.32,0.16,0.48
+mix-icm-5000_libero_object_tasks0-1_n10_s1_e2,icm,mix,20000,5000,10,1,2,50,56,100,0.56,0.74,0.38
+mix-icm-5000_libero_object_tasks0-1_n10_s1_f10,icm,mix,20000,5000,10,1,0,10,70,100,0.7,0.68,0.72
+mix-icm-5000_libero_object_tasks0-1_n10_s1_f25,icm,mix,20000,5000,10,1,0,25,77,100,0.77,0.84,0.7
+mix-icm-5000_libero_object_tasks0-1_n10_s2,icm,mix,20000,5000,10,2,0,50,50,100,0.5,0.5,0.5
+mix-icm-5000_libero_object_tasks0-1_n10_s2_e1,icm,mix,20000,5000,10,2,1,50,80,100,0.8,0.74,0.86
+mix-icm-5000_libero_object_tasks0-1_n10_s2_e2,icm,mix,20000,5000,10,2,2,50,45,100,0.45,0.4,0.5
+mix-icm-5000_libero_object_tasks0-1_n10_s2_f10,icm,mix,20000,5000,10,2,0,10,45,100,0.45,0.36,0.54
+mix-icm-5000_libero_object_tasks0-1_n10_s2_f25,icm,mix,20000,5000,10,2,0,25,52,100,0.52,0.44,0.6
+mix-icm-5000_libero_object_tasks0-1_n10_s3,icm,mix,20000,5000,10,3,0,50,46,100,0.46,0.48,0.44
+mix-icm-5000_libero_object_tasks0-1_n10_s3_f10,icm,mix,20000,5000,10,3,0,10,90,100,0.9,0.9,0.9
+mix-icm-5000_libero_object_tasks0-1_n10_s3_f25,icm,mix,20000,5000,10,3,0,25,62,100,0.62,0.5,0.74
+mix-icm-5000_libero_object_tasks0-1_n10_s4,icm,mix,20000,5000,10,4,0,50,32,100,0.32,0.04,0.6
+mix-icm-5000_libero_object_tasks0-1_n10_s4_f10,icm,mix,20000,5000,10,4,0,10,57,100,0.57,0.4,0.74
+mix-icm-5000_libero_object_tasks0-1_n10_s4_f25,icm,mix,20000,5000,10,4,0,25,44,100,0.44,0.34,0.54
+mix-icm-5000_libero_object_tasks0-1_n10_s5,icm,mix,20000,5000,10,5,0,50,64,100,0.64,0.72,0.56
+mix-icm-5000_libero_object_tasks0-1_n10_s6,icm,mix,20000,5000,10,6,0,50,68,100,0.68,0.66,0.7
+mix-icm-5000_libero_object_tasks0-1_n10_s7,icm,mix,20000,5000,10,7,0,50,63,100,0.63,0.42,0.84
+mix-icm-5000_libero_object_tasks0-1_n10_s8,icm,mix,20000,5000,10,8,0,50,62,100,0.62,0.62,0.62
+mix-icm-5000_libero_object_tasks0-1_n10_s9,icm,mix,20000,5000,10,9,0,50,49,100,0.49,0.7,0.28
+mix-icm-5000_libero_object_tasks0-1_n25_s0,icm,mix,20000,5000,25,0,0,50,89,100,0.89,0.84,0.94
+mix-icm-5000_libero_object_tasks0-1_n25_s0_e1,icm,mix,20000,5000,25,0,1,50,92,100,0.92,0.98,0.86
+mix-icm-5000_libero_object_tasks0-1_n25_s0_e2,icm,mix,20000,5000,25,0,2,50,84,100,0.84,0.9,0.78
+mix-icm-5000_libero_object_tasks0-1_n25_s0_f10,icm,mix,20000,5000,25,0,0,10,67,100,0.67,0.76,0.58
+mix-icm-5000_libero_object_tasks0-1_n25_s0_f25,icm,mix,20000,5000,25,0,0,25,69,100,0.69,0.84,0.54
+mix-icm-5000_libero_object_tasks0-1_n25_s1,icm,mix,20000,5000,25,1,0,50,72,100,0.72,0.62,0.82
+mix-icm-5000_libero_object_tasks0-1_n25_s1_e1,icm,mix,20000,5000,25,1,1,50,62,100,0.62,0.42,0.82
+mix-icm-5000_libero_object_tasks0-1_n25_s1_e2,icm,mix,20000,5000,25,1,2,50,78,100,0.78,0.74,0.82
+mix-icm-5000_libero_object_tasks0-1_n25_s1_f10,icm,mix,20000,5000,25,1,0,10,85,100,0.85,0.8,0.9
+mix-icm-5000_libero_object_tasks0-1_n25_s1_f25,icm,mix,20000,5000,25,1,0,25,80,100,0.8,0.78,0.82
+mix-icm-5000_libero_object_tasks0-1_n25_s2,icm,mix,20000,5000,25,2,0,50,87,100,0.87,0.88,0.86
+mix-icm-5000_libero_object_tasks0-1_n25_s2_e1,icm,mix,20000,5000,25,2,1,50,70,100,0.7,0.52,0.88
+mix-icm-5000_libero_object_tasks0-1_n25_s2_e2,icm,mix,20000,5000,25,2,2,50,84,100,0.84,0.82,0.86
+mix-icm-5000_libero_object_tasks0-1_n25_s2_f10,icm,mix,20000,5000,25,2,0,10,47,100,0.47,0.8,0.14
+mix-icm-5000_libero_object_tasks0-1_n25_s2_f25,icm,mix,20000,5000,25,2,0,25,69,100,0.69,0.74,0.64
+mix-icm-5000_libero_object_tasks0-1_n25_s3,icm,mix,20000,5000,25,3,0,50,87,100,0.87,0.84,0.9
+mix-icm-5000_libero_object_tasks0-1_n25_s3_f10,icm,mix,20000,5000,25,3,0,10,95,100,0.95,0.96,0.94
+mix-icm-5000_libero_object_tasks0-1_n25_s3_f25,icm,mix,20000,5000,25,3,0,25,82,100,0.82,0.9,0.74
+mix-icm-5000_libero_object_tasks0-1_n25_s4,icm,mix,20000,5000,25,4,0,50,81,100,0.81,0.7,0.92
+mix-icm-5000_libero_object_tasks0-1_n25_s4_f10,icm,mix,20000,5000,25,4,0,10,86,100,0.86,0.92,0.8
+mix-icm-5000_libero_object_tasks0-1_n25_s4_f25,icm,mix,20000,5000,25,4,0,25,81,100,0.81,0.76,0.86
+mix-icm-5000_libero_object_tasks0-1_n25_s5,icm,mix,20000,5000,25,5,0,50,56,100,0.56,0.54,0.58
+mix-icm-5000_libero_object_tasks0-1_n25_s6,icm,mix,20000,5000,25,6,0,50,91,100,0.91,0.88,0.94
+mix-icm-5000_libero_object_tasks0-1_n25_s7,icm,mix,20000,5000,25,7,0,50,87,100,0.87,0.84,0.9
+mix-icm-5000_libero_object_tasks0-1_n25_s8,icm,mix,20000,5000,25,8,0,50,66,100,0.66,0.74,0.58
+mix-icm-5000_libero_object_tasks0-1_n25_s9,icm,mix,20000,5000,25,9,0,50,75,100,0.75,0.68,0.82
+mix-icm-5000_libero_object_tasks0-1_n40_s0,icm,mix,20000,5000,40,0,0,50,81,100,0.81,0.86,0.76
+mix-icm-5000_libero_object_tasks0-1_n40_s0_e1,icm,mix,20000,5000,40,0,1,50,87,100,0.87,0.84,0.9
+mix-icm-5000_libero_object_tasks0-1_n40_s0_e2,icm,mix,20000,5000,40,0,2,50,84,100,0.84,0.96,0.72
+mix-icm-5000_libero_object_tasks0-1_n40_s1,icm,mix,20000,5000,40,1,0,50,92,100,0.92,0.92,0.92
+mix-icm-5000_libero_object_tasks0-1_n40_s1_e1,icm,mix,20000,5000,40,1,1,50,88,100,0.88,0.84,0.92
+mix-icm-5000_libero_object_tasks0-1_n40_s1_e2,icm,mix,20000,5000,40,1,2,50,79,100,0.79,0.88,0.7
+mix-icm-5000_libero_object_tasks0-1_n40_s2,icm,mix,20000,5000,40,2,0,50,92,100,0.92,0.96,0.88
+mix-icm-5000_libero_object_tasks0-1_n40_s2_e1,icm,mix,20000,5000,40,2,1,50,91,100,0.91,0.92,0.9
+mix-icm-5000_libero_object_tasks0-1_n40_s2_e2,icm,mix,20000,5000,40,2,2,50,82,100,0.82,0.82,0.82
+mix-icm-5000_libero_object_tasks0-1_n40_s3,icm,mix,20000,5000,40,3,0,50,88,100,0.88,0.8,0.96
+mix-icm-5000_libero_object_tasks0-1_n40_s4,icm,mix,20000,5000,40,4,0,50,83,100,0.83,0.96,0.7
+mix-icm-5000_libero_object_tasks0-1_n40_s5,icm,mix,20000,5000,40,5,0,50,94,100,0.94,0.96,0.92
+mix-icm-5000_libero_object_tasks0-1_n40_s6,icm,mix,20000,5000,40,6,0,50,85,100,0.85,0.92,0.78
+mix-icm-5000_libero_object_tasks0-1_n40_s7,icm,mix,20000,5000,40,7,0,50,87,100,0.87,0.86,0.88
+mix-icm-5000_libero_object_tasks0-1_n40_s8,icm,mix,20000,5000,40,8,0,50,88,100,0.88,0.86,0.9
+mix-icm-5000_libero_object_tasks0-1_n40_s9,icm,mix,20000,5000,40,9,0,50,86,100,0.86,1.0,0.72
+mix-icmw-20000_libero_object_tasks0-1_n10_s0,icmw,mix,20000,20000,10,0,0,50,70,100,0.7,0.7,0.7
+mix-icmw-20000_libero_object_tasks0-1_n10_s0_e1,icmw,mix,20000,20000,10,0,1,50,39,100,0.39,0.38,0.4
+mix-icmw-20000_libero_object_tasks0-1_n10_s0_e2,icmw,mix,20000,20000,10,0,2,50,48,100,0.48,0.56,0.4
+mix-icmw-20000_libero_object_tasks0-1_n10_s1,icmw,mix,20000,20000,10,1,0,50,19,100,0.19,0.22,0.16
+mix-icmw-20000_libero_object_tasks0-1_n10_s1_e1,icmw,mix,20000,20000,10,1,1,50,52,100,0.52,0.5,0.54
+mix-icmw-20000_libero_object_tasks0-1_n10_s1_e2,icmw,mix,20000,20000,10,1,2,50,53,100,0.53,0.8,0.26
+mix-icmw-20000_libero_object_tasks0-1_n10_s2,icmw,mix,20000,20000,10,2,0,50,60,100,0.6,0.56,0.64
+mix-icmw-20000_libero_object_tasks0-1_n10_s2_e1,icmw,mix,20000,20000,10,2,1,50,59,100,0.59,0.54,0.64
+mix-icmw-20000_libero_object_tasks0-1_n10_s2_e2,icmw,mix,20000,20000,10,2,2,50,48,100,0.48,0.86,0.1
+mix-icmw-20000_libero_object_tasks0-1_n10_s3,icmw,mix,20000,20000,10,3,0,50,63,100,0.63,0.7,0.56
+mix-icmw-20000_libero_object_tasks0-1_n10_s4,icmw,mix,20000,20000,10,4,0,50,37,100,0.37,0.14,0.6
+mix-icmw-20000_libero_object_tasks0-1_n10_s5,icmw,mix,20000,20000,10,5,0,50,70,100,0.7,0.8,0.6
+mix-icmw-20000_libero_object_tasks0-1_n10_s6,icmw,mix,20000,20000,10,6,0,50,49,100,0.49,0.34,0.64
+mix-icmw-20000_libero_object_tasks0-1_n10_s7,icmw,mix,20000,20000,10,7,0,50,57,100,0.57,0.2,0.94
+mix-icmw-20000_libero_object_tasks0-1_n10_s8,icmw,mix,20000,20000,10,8,0,50,49,100,0.49,0.54,0.44
+mix-icmw-20000_libero_object_tasks0-1_n10_s9,icmw,mix,20000,20000,10,9,0,50,75,100,0.75,0.66,0.84
+mix-icmw-20000_libero_object_tasks0-1_n25_s0,icmw,mix,20000,20000,25,0,0,50,80,100,0.8,0.9,0.7
+mix-icmw-20000_libero_object_tasks0-1_n25_s0_e1,icmw,mix,20000,20000,25,0,1,50,70,100,0.7,0.82,0.58
+mix-icmw-20000_libero_object_tasks0-1_n25_s0_e2,icmw,mix,20000,20000,25,0,2,50,88,100,0.88,0.9,0.86
+mix-icmw-20000_libero_object_tasks0-1_n25_s1,icmw,mix,20000,20000,25,1,0,50,74,100,0.74,0.6,0.88
+mix-icmw-20000_libero_object_tasks0-1_n25_s1_e1,icmw,mix,20000,20000,25,1,1,50,85,100,0.85,0.7,1.0
+mix-icmw-20000_libero_object_tasks0-1_n25_s1_e2,icmw,mix,20000,20000,25,1,2,50,83,100,0.83,0.74,0.92
+mix-icmw-20000_libero_object_tasks0-1_n25_s2,icmw,mix,20000,20000,25,2,0,50,86,100,0.86,0.9,0.82
+mix-icmw-20000_libero_object_tasks0-1_n25_s2_e1,icmw,mix,20000,20000,25,2,1,50,87,100,0.87,0.9,0.84
+mix-icmw-20000_libero_object_tasks0-1_n25_s2_e2,icmw,mix,20000,20000,25,2,2,50,90,100,0.9,0.84,0.96
+mix-icmw-20000_libero_object_tasks0-1_n25_s3,icmw,mix,20000,20000,25,3,0,50,72,100,0.72,0.52,0.92
+mix-icmw-20000_libero_object_tasks0-1_n25_s4,icmw,mix,20000,20000,25,4,0,50,77,100,0.77,0.6,0.94
+mix-icmw-20000_libero_object_tasks0-1_n25_s5,icmw,mix,20000,20000,25,5,0,50,73,100,0.73,0.86,0.6
+mix-icmw-20000_libero_object_tasks0-1_n25_s6,icmw,mix,20000,20000,25,6,0,50,84,100,0.84,0.82,0.86
+mix-icmw-20000_libero_object_tasks0-1_n25_s7,icmw,mix,20000,20000,25,7,0,50,67,100,0.67,0.66,0.68
+mix-icmw-20000_libero_object_tasks0-1_n25_s8,icmw,mix,20000,20000,25,8,0,50,93,100,0.93,0.94,0.92
+mix-icmw-20000_libero_object_tasks0-1_n25_s9,icmw,mix,20000,20000,25,9,0,50,75,100,0.75,0.82,0.68
+mix-icmw-20000_libero_object_tasks0-1_n40_s0,icmw,mix,20000,20000,40,0,0,50,86,100,0.86,0.8,0.92
+mix-icmw-20000_libero_object_tasks0-1_n40_s0_e1,icmw,mix,20000,20000,40,0,1,50,88,100,0.88,0.9,0.86
+mix-icmw-20000_libero_object_tasks0-1_n40_s0_e2,icmw,mix,20000,20000,40,0,2,50,89,100,0.89,0.88,0.9
+mix-icmw-20000_libero_object_tasks0-1_n40_s1,icmw,mix,20000,20000,40,1,0,50,78,100,0.78,0.82,0.74
+mix-icmw-20000_libero_object_tasks0-1_n40_s1_e1,icmw,mix,20000,20000,40,1,1,50,76,100,0.76,0.7,0.82
+mix-icmw-20000_libero_object_tasks0-1_n40_s1_e2,icmw,mix,20000,20000,40,1,2,50,89,100,0.89,0.92,0.86
+mix-icmw-20000_libero_object_tasks0-1_n40_s2,icmw,mix,20000,20000,40,2,0,50,83,100,0.83,0.76,0.9
+mix-icmw-20000_libero_object_tasks0-1_n40_s2_e1,icmw,mix,20000,20000,40,2,1,50,79,100,0.79,0.76,0.82
+mix-icmw-20000_libero_object_tasks0-1_n40_s2_e2,icmw,mix,20000,20000,40,2,2,50,95,100,0.95,0.94,0.96
+mix-icmw-20000_libero_object_tasks0-1_n40_s3,icmw,mix,20000,20000,40,3,0,50,75,100,0.75,0.72,0.78
+mix-icmw-20000_libero_object_tasks0-1_n40_s4,icmw,mix,20000,20000,40,4,0,50,76,100,0.76,0.72,0.8
+mix-icmw-20000_libero_object_tasks0-1_n40_s5,icmw,mix,20000,20000,40,5,0,50,64,100,0.64,0.42,0.86
+mix-icmw-20000_libero_object_tasks0-1_n40_s6,icmw,mix,20000,20000,40,6,0,50,95,100,0.95,0.94,0.96
+mix-icmw-20000_libero_object_tasks0-1_n40_s7,icmw,mix,20000,20000,40,7,0,50,84,100,0.84,0.82,0.86
+mix-icmw-20000_libero_object_tasks0-1_n40_s8,icmw,mix,20000,20000,40,8,0,50,86,100,0.86,0.82,0.9
+mix-icmw-20000_libero_object_tasks0-1_n40_s9,icmw,mix,20000,20000,40,9,0,50,90,100,0.9,0.9,0.9
+mix-icmw-5000_libero_object_tasks0-1_n10_s0,icmw,mix,20000,5000,10,0,0,50,25,100,0.25,0.14,0.36
+mix-icmw-5000_libero_object_tasks0-1_n10_s0_e1,icmw,mix,20000,5000,10,0,1,50,60,100,0.6,0.68,0.52
+mix-icmw-5000_libero_object_tasks0-1_n10_s0_e2,icmw,mix,20000,5000,10,0,2,50,53,100,0.53,0.46,0.6
+mix-icmw-5000_libero_object_tasks0-1_n10_s1,icmw,mix,20000,5000,10,1,0,50,12,100,0.12,0.04,0.2
+mix-icmw-5000_libero_object_tasks0-1_n10_s1_e1,icmw,mix,20000,5000,10,1,1,50,72,100,0.72,0.6,0.84
+mix-icmw-5000_libero_object_tasks0-1_n10_s1_e2,icmw,mix,20000,5000,10,1,2,50,48,100,0.48,0.54,0.42
+mix-icmw-5000_libero_object_tasks0-1_n10_s2,icmw,mix,20000,5000,10,2,0,50,27,100,0.27,0.12,0.42
+mix-icmw-5000_libero_object_tasks0-1_n10_s2_e1,icmw,mix,20000,5000,10,2,1,50,79,100,0.79,0.76,0.82
+mix-icmw-5000_libero_object_tasks0-1_n10_s2_e2,icmw,mix,20000,5000,10,2,2,50,52,100,0.52,0.66,0.38
+mix-icmw-5000_libero_object_tasks0-1_n10_s3,icmw,mix,20000,5000,10,3,0,50,52,100,0.52,0.94,0.1
+mix-icmw-5000_libero_object_tasks0-1_n10_s4,icmw,mix,20000,5000,10,4,0,50,22,100,0.22,0.14,0.3
+mix-icmw-5000_libero_object_tasks0-1_n10_s5,icmw,mix,20000,5000,10,5,0,50,54,100,0.54,0.72,0.36
+mix-icmw-5000_libero_object_tasks0-1_n10_s6,icmw,mix,20000,5000,10,6,0,50,51,100,0.51,0.54,0.48
+mix-icmw-5000_libero_object_tasks0-1_n10_s7,icmw,mix,20000,5000,10,7,0,50,62,100,0.62,0.54,0.7
+mix-icmw-5000_libero_object_tasks0-1_n10_s8,icmw,mix,20000,5000,10,8,0,50,39,100,0.39,0.46,0.32
+mix-icmw-5000_libero_object_tasks0-1_n10_s9,icmw,mix,20000,5000,10,9,0,50,72,100,0.72,0.72,0.72
+mix-icmw-5000_libero_object_tasks0-1_n25_s0,icmw,mix,20000,5000,25,0,0,50,74,100,0.74,0.76,0.72
+mix-icmw-5000_libero_object_tasks0-1_n25_s0_e1,icmw,mix,20000,5000,25,0,1,50,86,100,0.86,0.94,0.78
+mix-icmw-5000_libero_object_tasks0-1_n25_s0_e2,icmw,mix,20000,5000,25,0,2,50,67,100,0.67,0.54,0.8
+mix-icmw-5000_libero_object_tasks0-1_n25_s1,icmw,mix,20000,5000,25,1,0,50,64,100,0.64,0.74,0.54
+mix-icmw-5000_libero_object_tasks0-1_n25_s1_e1,icmw,mix,20000,5000,25,1,1,50,82,100,0.82,0.7,0.94
+mix-icmw-5000_libero_object_tasks0-1_n25_s1_e2,icmw,mix,20000,5000,25,1,2,50,82,100,0.82,0.78,0.86
+mix-icmw-5000_libero_object_tasks0-1_n25_s2,icmw,mix,20000,5000,25,2,0,50,47,100,0.47,0.54,0.4
+mix-icmw-5000_libero_object_tasks0-1_n25_s2_e1,icmw,mix,20000,5000,25,2,1,50,81,100,0.81,0.74,0.88
+mix-icmw-5000_libero_object_tasks0-1_n25_s2_e2,icmw,mix,20000,5000,25,2,2,50,88,100,0.88,0.86,0.9
+mix-icmw-5000_libero_object_tasks0-1_n25_s3,icmw,mix,20000,5000,25,3,0,50,75,100,0.75,0.66,0.84
+mix-icmw-5000_libero_object_tasks0-1_n25_s4,icmw,mix,20000,5000,25,4,0,50,60,100,0.6,0.36,0.84
+mix-icmw-5000_libero_object_tasks0-1_n25_s5,icmw,mix,20000,5000,25,5,0,50,42,100,0.42,0.62,0.22
+mix-icmw-5000_libero_object_tasks0-1_n25_s6,icmw,mix,20000,5000,25,6,0,50,55,100,0.55,0.44,0.66
+mix-icmw-5000_libero_object_tasks0-1_n25_s7,icmw,mix,20000,5000,25,7,0,50,68,100,0.68,0.76,0.6
+mix-icmw-5000_libero_object_tasks0-1_n25_s8,icmw,mix,20000,5000,25,8,0,50,61,100,0.61,0.6,0.62
+mix-icmw-5000_libero_object_tasks0-1_n25_s9,icmw,mix,20000,5000,25,9,0,50,55,100,0.55,0.58,0.52
+mix-icmw-5000_libero_object_tasks0-1_n40_s0,icmw,mix,20000,5000,40,0,0,50,78,100,0.78,0.82,0.74
+mix-icmw-5000_libero_object_tasks0-1_n40_s0_e1,icmw,mix,20000,5000,40,0,1,50,91,100,0.91,0.92,0.9
+mix-icmw-5000_libero_object_tasks0-1_n40_s0_e2,icmw,mix,20000,5000,40,0,2,50,86,100,0.86,0.84,0.88
+mix-icmw-5000_libero_object_tasks0-1_n40_s1,icmw,mix,20000,5000,40,1,0,50,69,100,0.69,0.88,0.5
+mix-icmw-5000_libero_object_tasks0-1_n40_s1_e1,icmw,mix,20000,5000,40,1,1,50,90,100,0.9,0.9,0.9
+mix-icmw-5000_libero_object_tasks0-1_n40_s1_e2,icmw,mix,20000,5000,40,1,2,50,64,100,0.64,0.52,0.76
+mix-icmw-5000_libero_object_tasks0-1_n40_s2,icmw,mix,20000,5000,40,2,0,50,85,100,0.85,0.88,0.82
+mix-icmw-5000_libero_object_tasks0-1_n40_s2_e1,icmw,mix,20000,5000,40,2,1,50,93,100,0.93,0.92,0.94
+mix-icmw-5000_libero_object_tasks0-1_n40_s2_e2,icmw,mix,20000,5000,40,2,2,50,93,100,0.93,0.92,0.94
+mix-icmw-5000_libero_object_tasks0-1_n40_s3,icmw,mix,20000,5000,40,3,0,50,84,100,0.84,0.72,0.96
+mix-icmw-5000_libero_object_tasks0-1_n40_s4,icmw,mix,20000,5000,40,4,0,50,81,100,0.81,0.78,0.84
+mix-icmw-5000_libero_object_tasks0-1_n40_s5,icmw,mix,20000,5000,40,5,0,50,80,100,0.8,0.74,0.86
+mix-icmw-5000_libero_object_tasks0-1_n40_s6,icmw,mix,20000,5000,40,6,0,50,82,100,0.82,0.86,0.78
+mix-icmw-5000_libero_object_tasks0-1_n40_s7,icmw,mix,20000,5000,40,7,0,50,76,100,0.76,0.86,0.66
+mix-icmw-5000_libero_object_tasks0-1_n40_s8,icmw,mix,20000,5000,40,8,0,50,80,100,0.8,0.84,0.76
+mix-icmw-5000_libero_object_tasks0-1_n40_s9,icmw,mix,20000,5000,40,9,0,50,73,100,0.73,0.94,0.52
+mix-random-20000_libero_object_tasks0-1_n10_s0,random,mix,20000,20000,10,0,0,50,41,100,0.41,0.58,0.24
+mix-random-20000_libero_object_tasks0-1_n10_s0_e1,random,mix,20000,20000,10,0,1,50,43,100,0.43,0.3,0.56
+mix-random-20000_libero_object_tasks0-1_n10_s0_e3,random,mix,20000,20000,10,0,3,50,54,100,0.54,0.36,0.72
+mix-random-20000_libero_object_tasks0-1_n10_s0_f25,random,mix,20000,20000,10,0,0,25,48,100,0.48,0.62,0.34
+mix-random-20000_libero_object_tasks0-1_n10_s1,random,mix,20000,20000,10,1,0,50,63,100,0.63,0.76,0.5
+mix-random-20000_libero_object_tasks0-1_n10_s1_e1,random,mix,20000,20000,10,1,1,50,58,100,0.58,0.44,0.72
+mix-random-20000_libero_object_tasks0-1_n10_s1_e3,random,mix,20000,20000,10,1,3,50,59,100,0.59,0.56,0.62
+mix-random-20000_libero_object_tasks0-1_n10_s1_f25,random,mix,20000,20000,10,1,0,25,59,100,0.59,0.62,0.56
+mix-random-20000_libero_object_tasks0-1_n10_s2,random,mix,20000,20000,10,2,0,50,43,100,0.43,0.38,0.48
+mix-random-20000_libero_object_tasks0-1_n10_s2_e1,random,mix,20000,20000,10,2,1,50,44,100,0.44,0.44,0.44
+mix-random-20000_libero_object_tasks0-1_n10_s2_e3,random,mix,20000,20000,10,2,3,50,53,100,0.53,0.68,0.38
+mix-random-20000_libero_object_tasks0-1_n10_s2_f25,random,mix,20000,20000,10,2,0,25,47,100,0.47,0.4,0.54
+mix-random-20000_libero_object_tasks0-1_n10_s3,random,mix,20000,20000,10,3,0,50,75,100,0.75,0.68,0.82
+mix-random-20000_libero_object_tasks0-1_n10_s3_f25,random,mix,20000,20000,10,3,0,25,67,100,0.67,0.56,0.78
+mix-random-20000_libero_object_tasks0-1_n10_s4,random,mix,20000,20000,10,4,0,50,46,100,0.46,0.16,0.76
+mix-random-20000_libero_object_tasks0-1_n10_s4_f25,random,mix,20000,20000,10,4,0,25,46,100,0.46,0.2,0.72
+mix-random-20000_libero_object_tasks0-1_n10_s5,random,mix,20000,20000,10,5,0,50,39,100,0.39,0.26,0.52
+mix-random-20000_libero_object_tasks0-1_n10_s6,random,mix,20000,20000,10,6,0,50,38,100,0.38,0.58,0.18
+mix-random-20000_libero_object_tasks0-1_n10_s7,random,mix,20000,20000,10,7,0,50,80,100,0.8,0.64,0.96
+mix-random-20000_libero_object_tasks0-1_n10_s8,random,mix,20000,20000,10,8,0,50,60,100,0.6,0.62,0.58
+mix-random-20000_libero_object_tasks0-1_n10_s9,random,mix,20000,20000,10,9,0,50,88,100,0.88,0.88,0.88
+mix-random-20000_libero_object_tasks0-1_n25_s0,random,mix,20000,20000,25,0,0,50,86,100,0.86,0.86,0.86
+mix-random-20000_libero_object_tasks0-1_n25_s1,random,mix,20000,20000,25,1,0,50,81,100,0.81,0.78,0.84
+mix-random-20000_libero_object_tasks0-1_n25_s2,random,mix,20000,20000,25,2,0,50,84,100,0.84,0.8,0.88
+mix-random-20000_libero_object_tasks0-1_n25_s3,random,mix,20000,20000,25,3,0,50,76,100,0.76,0.76,0.76
+mix-random-20000_libero_object_tasks0-1_n25_s4,random,mix,20000,20000,25,4,0,50,84,100,0.84,0.76,0.92
+mix-random-20000_libero_object_tasks0-1_n25_s5,random,mix,20000,20000,25,5,0,50,84,100,0.84,0.86,0.82
+mix-random-20000_libero_object_tasks0-1_n25_s6,random,mix,20000,20000,25,6,0,50,72,100,0.72,0.64,0.8
+mix-random-20000_libero_object_tasks0-1_n25_s7,random,mix,20000,20000,25,7,0,50,83,100,0.83,0.76,0.9
+mix-random-20000_libero_object_tasks0-1_n25_s8,random,mix,20000,20000,25,8,0,50,95,100,0.95,0.92,0.98
+mix-random-20000_libero_object_tasks0-1_n25_s9,random,mix,20000,20000,25,9,0,50,81,100,0.81,0.76,0.86
+mix-random-20000_libero_object_tasks0-1_n40_s0,random,mix,20000,20000,40,0,0,50,90,100,0.9,0.92,0.88
+mix-random-20000_libero_object_tasks0-1_n40_s1,random,mix,20000,20000,40,1,0,50,79,100,0.79,0.72,0.86
+mix-random-20000_libero_object_tasks0-1_n40_s2,random,mix,20000,20000,40,2,0,50,87,100,0.87,0.88,0.86
+mix-random-20000_libero_object_tasks0-1_n40_s3,random,mix,20000,20000,40,3,0,50,96,100,0.96,0.96,0.96
+mix-random-20000_libero_object_tasks0-1_n40_s4,random,mix,20000,20000,40,4,0,50,61,100,0.61,0.32,0.9
+mix-random-20000_libero_object_tasks0-1_n40_s5,random,mix,20000,20000,40,5,0,50,91,100,0.91,0.86,0.96
+mix-random-20000_libero_object_tasks0-1_n40_s6,random,mix,20000,20000,40,6,0,50,74,100,0.74,0.52,0.96
+mix-random-20000_libero_object_tasks0-1_n40_s7,random,mix,20000,20000,40,7,0,50,92,100,0.92,0.94,0.9
+mix-random-20000_libero_object_tasks0-1_n40_s8,random,mix,20000,20000,40,8,0,50,82,100,0.82,0.9,0.74
+mix-random-20000_libero_object_tasks0-1_n40_s9,random,mix,20000,20000,40,9,0,50,87,100,0.87,0.84,0.9
+mix-random-5000_libero_object_tasks0-1_n10_s0,random,mix,20000,5000,10,0,0,50,51,100,0.51,0.4,0.62
+mix-random-5000_libero_object_tasks0-1_n10_s0_e1,random,mix,20000,5000,10,0,1,50,36,100,0.36,0.2,0.52
+mix-random-5000_libero_object_tasks0-1_n10_s0_e3,random,mix,20000,5000,10,0,3,50,41,100,0.41,0.48,0.34
+mix-random-5000_libero_object_tasks0-1_n10_s0_f10,random,mix,20000,5000,10,0,0,10,58,100,0.58,0.74,0.42
+mix-random-5000_libero_object_tasks0-1_n10_s0_f25,random,mix,20000,5000,10,0,0,25,34,100,0.34,0.4,0.28
+mix-random-5000_libero_object_tasks0-1_n10_s1,random,mix,20000,5000,10,1,0,50,74,100,0.74,0.98,0.5
+mix-random-5000_libero_object_tasks0-1_n10_s1_e1,random,mix,20000,5000,10,1,1,50,67,100,0.67,0.58,0.76
+mix-random-5000_libero_object_tasks0-1_n10_s1_e3,random,mix,20000,5000,10,1,3,50,44,100,0.44,0.52,0.36
+mix-random-5000_libero_object_tasks0-1_n10_s1_f10,random,mix,20000,5000,10,1,0,10,67,100,0.67,0.76,0.58
+mix-random-5000_libero_object_tasks0-1_n10_s1_f25,random,mix,20000,5000,10,1,0,25,83,100,0.83,0.86,0.8
+mix-random-5000_libero_object_tasks0-1_n10_s2,random,mix,20000,5000,10,2,0,50,53,100,0.53,0.52,0.54
+mix-random-5000_libero_object_tasks0-1_n10_s2_e1,random,mix,20000,5000,10,2,1,50,73,100,0.73,0.58,0.88
+mix-random-5000_libero_object_tasks0-1_n10_s2_e3,random,mix,20000,5000,10,2,3,50,37,100,0.37,0.6,0.14
+mix-random-5000_libero_object_tasks0-1_n10_s2_f10,random,mix,20000,5000,10,2,0,10,75,100,0.75,0.8,0.7
+mix-random-5000_libero_object_tasks0-1_n10_s2_f25,random,mix,20000,5000,10,2,0,25,61,100,0.61,0.76,0.46
+mix-random-5000_libero_object_tasks0-1_n10_s3,random,mix,20000,5000,10,3,0,50,84,100,0.84,0.82,0.86
+mix-random-5000_libero_object_tasks0-1_n10_s3_f10,random,mix,20000,5000,10,3,0,10,72,100,0.72,0.66,0.78
+mix-random-5000_libero_object_tasks0-1_n10_s3_f25,random,mix,20000,5000,10,3,0,25,48,100,0.48,0.24,0.72
+mix-random-5000_libero_object_tasks0-1_n10_s4,random,mix,20000,5000,10,4,0,50,63,100,0.63,0.48,0.78
+mix-random-5000_libero_object_tasks0-1_n10_s4_f10,random,mix,20000,5000,10,4,0,10,59,100,0.59,0.52,0.66
+mix-random-5000_libero_object_tasks0-1_n10_s4_f25,random,mix,20000,5000,10,4,0,25,62,100,0.62,0.56,0.68
+mix-random-5000_libero_object_tasks0-1_n10_s5,random,mix,20000,5000,10,5,0,50,89,100,0.89,0.98,0.8
+mix-random-5000_libero_object_tasks0-1_n10_s6,random,mix,20000,5000,10,6,0,50,52,100,0.52,0.64,0.4
+mix-random-5000_libero_object_tasks0-1_n10_s7,random,mix,20000,5000,10,7,0,50,76,100,0.76,0.7,0.82
+mix-random-5000_libero_object_tasks0-1_n10_s8,random,mix,20000,5000,10,8,0,50,76,100,0.76,0.86,0.66
+mix-random-5000_libero_object_tasks0-1_n10_s9,random,mix,20000,5000,10,9,0,50,68,100,0.68,0.42,0.94
+mix-random-5000_libero_object_tasks0-1_n25_s0,random,mix,20000,5000,25,0,0,50,71,100,0.71,0.78,0.64
+mix-random-5000_libero_object_tasks0-1_n25_s0_e1,random,mix,20000,5000,25,0,1,50,88,100,0.88,0.82,0.94
+mix-random-5000_libero_object_tasks0-1_n25_s0_e3,random,mix,20000,5000,25,0,3,50,75,100,0.75,0.9,0.6
+mix-random-5000_libero_object_tasks0-1_n25_s0_f10,random,mix,20000,5000,25,0,0,10,74,100,0.74,0.72,0.76
+mix-random-5000_libero_object_tasks0-1_n25_s0_f25,random,mix,20000,5000,25,0,0,25,68,100,0.68,0.84,0.52
+mix-random-5000_libero_object_tasks0-1_n25_s1,random,mix,20000,5000,25,1,0,50,69,100,0.69,0.8,0.58
+mix-random-5000_libero_object_tasks0-1_n25_s1_e1,random,mix,20000,5000,25,1,1,50,72,100,0.72,0.54,0.9
+mix-random-5000_libero_object_tasks0-1_n25_s1_e3,random,mix,20000,5000,25,1,3,50,63,100,0.63,0.42,0.84
+mix-random-5000_libero_object_tasks0-1_n25_s1_f10,random,mix,20000,5000,25,1,0,10,63,100,0.63,0.82,0.44
+mix-random-5000_libero_object_tasks0-1_n25_s1_f25,random,mix,20000,5000,25,1,0,25,69,100,0.69,0.56,0.82
+mix-random-5000_libero_object_tasks0-1_n25_s2,random,mix,20000,5000,25,2,0,50,57,100,0.57,0.38,0.76
+mix-random-5000_libero_object_tasks0-1_n25_s2_e1,random,mix,20000,5000,25,2,1,50,80,100,0.8,0.7,0.9
+mix-random-5000_libero_object_tasks0-1_n25_s2_e3,random,mix,20000,5000,25,2,3,50,68,100,0.68,0.64,0.72
+mix-random-5000_libero_object_tasks0-1_n25_s2_f10,random,mix,20000,5000,25,2,0,10,63,100,0.63,0.54,0.72
+mix-random-5000_libero_object_tasks0-1_n25_s2_f25,random,mix,20000,5000,25,2,0,25,75,100,0.75,0.58,0.92
+mix-random-5000_libero_object_tasks0-1_n25_s3,random,mix,20000,5000,25,3,0,50,84,100,0.84,0.96,0.72
+mix-random-5000_libero_object_tasks0-1_n25_s3_f10,random,mix,20000,5000,25,3,0,10,74,100,0.74,0.8,0.68
+mix-random-5000_libero_object_tasks0-1_n25_s3_f25,random,mix,20000,5000,25,3,0,25,78,100,0.78,0.88,0.68
+mix-random-5000_libero_object_tasks0-1_n25_s4,random,mix,20000,5000,25,4,0,50,58,100,0.58,0.48,0.68
+mix-random-5000_libero_object_tasks0-1_n25_s4_f10,random,mix,20000,5000,25,4,0,10,91,100,0.91,0.98,0.84
+mix-random-5000_libero_object_tasks0-1_n25_s4_f25,random,mix,20000,5000,25,4,0,25,84,100,0.84,0.88,0.8
+mix-random-5000_libero_object_tasks0-1_n25_s5,random,mix,20000,5000,25,5,0,50,62,100,0.62,0.66,0.58
+mix-random-5000_libero_object_tasks0-1_n25_s6,random,mix,20000,5000,25,6,0,50,59,100,0.59,0.5,0.68
+mix-random-5000_libero_object_tasks0-1_n25_s7,random,mix,20000,5000,25,7,0,50,64,100,0.64,0.48,0.8
+mix-random-5000_libero_object_tasks0-1_n25_s8,random,mix,20000,5000,25,8,0,50,54,100,0.54,0.32,0.76
+mix-random-5000_libero_object_tasks0-1_n25_s9,random,mix,20000,5000,25,9,0,50,59,100,0.59,0.32,0.86
+mix-random-5000_libero_object_tasks0-1_n40_s0,random,mix,20000,5000,40,0,0,50,88,100,0.88,0.86,0.9
+mix-random-5000_libero_object_tasks0-1_n40_s0_e1,random,mix,20000,5000,40,0,1,50,88,100,0.88,0.84,0.92
+mix-random-5000_libero_object_tasks0-1_n40_s0_e3,random,mix,20000,5000,40,0,3,50,72,100,0.72,0.64,0.8
+mix-random-5000_libero_object_tasks0-1_n40_s1,random,mix,20000,5000,40,1,0,50,85,100,0.85,0.8,0.9
+mix-random-5000_libero_object_tasks0-1_n40_s1_e1,random,mix,20000,5000,40,1,1,50,71,100,0.71,0.54,0.88
+mix-random-5000_libero_object_tasks0-1_n40_s1_e3,random,mix,20000,5000,40,1,3,50,67,100,0.67,0.88,0.46
+mix-random-5000_libero_object_tasks0-1_n40_s2,random,mix,20000,5000,40,2,0,50,93,100,0.93,0.9,0.96
+mix-random-5000_libero_object_tasks0-1_n40_s2_e1,random,mix,20000,5000,40,2,1,50,94,100,0.94,0.92,0.96
+mix-random-5000_libero_object_tasks0-1_n40_s2_e3,random,mix,20000,5000,40,2,3,50,89,100,0.89,0.92,0.86
+mix-random-5000_libero_object_tasks0-1_n40_s3,random,mix,20000,5000,40,3,0,50,83,100,0.83,0.84,0.82
+mix-random-5000_libero_object_tasks0-1_n40_s4,random,mix,20000,5000,40,4,0,50,84,100,0.84,0.86,0.82
+mix-random-5000_libero_object_tasks0-1_n40_s5,random,mix,20000,5000,40,5,0,50,83,100,0.83,0.78,0.88
+mix-random-5000_libero_object_tasks0-1_n40_s6,random,mix,20000,5000,40,6,0,50,87,100,0.87,0.86,0.88
+mix-random-5000_libero_object_tasks0-1_n40_s7,random,mix,20000,5000,40,7,0,50,54,100,0.54,0.58,0.5
+mix-random-5000_libero_object_tasks0-1_n40_s8,random,mix,20000,5000,40,8,0,50,94,100,0.94,0.96,0.92
+mix-random-5000_libero_object_tasks0-1_n40_s9,random,mix,20000,5000,40,9,0,50,85,100,0.85,0.82,0.88
+seq-icm-20000_libero_object_tasks0-1_n10_s0,seq-icm,seq,20000,20000,10,0,0,50,32,100,0.32,0.42,0.22
+seq-icm-20000_libero_object_tasks0-1_n10_s1,seq-icm,seq,20000,20000,10,1,0,50,82,100,0.82,0.76,0.88
+seq-icm-20000_libero_object_tasks0-1_n10_s2,seq-icm,seq,20000,20000,10,2,0,50,87,100,0.87,0.82,0.92
+seq-icm-20000_libero_object_tasks0-1_n10_s3,seq-icm,seq,20000,20000,10,3,0,50,87,100,0.87,0.96,0.78
+seq-icm-20000_libero_object_tasks0-1_n10_s4,seq-icm,seq,20000,20000,10,4,0,50,61,100,0.61,0.42,0.8
+seq-icm-20000_libero_object_tasks0-1_n10_s5,seq-icm,seq,20000,20000,10,5,0,50,62,100,0.62,0.52,0.72
+seq-icm-20000_libero_object_tasks0-1_n10_s6,seq-icm,seq,20000,20000,10,6,0,50,90,100,0.9,0.96,0.84
+seq-icm-20000_libero_object_tasks0-1_n10_s7,seq-icm,seq,20000,20000,10,7,0,50,88,100,0.88,0.9,0.86
+seq-icm-20000_libero_object_tasks0-1_n10_s8,seq-icm,seq,20000,20000,10,8,0,50,79,100,0.79,0.88,0.7
+seq-icm-20000_libero_object_tasks0-1_n10_s9,seq-icm,seq,20000,20000,10,9,0,50,80,100,0.8,0.82,0.78
+seq-icm-20000_libero_object_tasks0-1_n25_s0,seq-icm,seq,20000,20000,25,0,0,50,76,100,0.76,0.62,0.9
+seq-icm-20000_libero_object_tasks0-1_n25_s1,seq-icm,seq,20000,20000,25,1,0,50,95,100,0.95,0.96,0.94
+seq-icm-20000_libero_object_tasks0-1_n25_s2,seq-icm,seq,20000,20000,25,2,0,50,80,100,0.8,0.72,0.88
+seq-icm-20000_libero_object_tasks0-1_n25_s3,seq-icm,seq,20000,20000,25,3,0,50,71,100,0.71,0.58,0.84
+seq-icm-20000_libero_object_tasks0-1_n25_s4,seq-icm,seq,20000,20000,25,4,0,50,86,100,0.86,0.84,0.88
+seq-icm-20000_libero_object_tasks0-1_n25_s5,seq-icm,seq,20000,20000,25,5,0,50,79,100,0.79,0.92,0.66
+seq-icm-20000_libero_object_tasks0-1_n25_s6,seq-icm,seq,20000,20000,25,6,0,50,49,100,0.49,0.48,0.5
+seq-icm-20000_libero_object_tasks0-1_n25_s7,seq-icm,seq,20000,20000,25,7,0,50,60,100,0.6,0.7,0.5
+seq-icm-20000_libero_object_tasks0-1_n25_s8,seq-icm,seq,20000,20000,25,8,0,50,68,100,0.68,0.48,0.88
+seq-icm-20000_libero_object_tasks0-1_n25_s9,seq-icm,seq,20000,20000,25,9,0,50,61,100,0.61,0.36,0.86
+seq-icm-20000_libero_object_tasks0-1_n40_s0,seq-icm,seq,20000,20000,40,0,0,50,68,100,0.68,0.62,0.74
+seq-icm-20000_libero_object_tasks0-1_n40_s1,seq-icm,seq,20000,20000,40,1,0,50,75,100,0.75,0.64,0.86
+seq-icm-20000_libero_object_tasks0-1_n40_s2,seq-icm,seq,20000,20000,40,2,0,50,78,100,0.78,0.68,0.88
+seq-icm-20000_libero_object_tasks0-1_n40_s3,seq-icm,seq,20000,20000,40,3,0,50,80,100,0.8,0.7,0.9
+seq-icm-20000_libero_object_tasks0-1_n40_s4,seq-icm,seq,20000,20000,40,4,0,50,63,100,0.63,0.58,0.68
+seq-icm-20000_libero_object_tasks0-1_n40_s5,seq-icm,seq,20000,20000,40,5,0,50,64,100,0.64,0.76,0.52
+seq-icm-20000_libero_object_tasks0-1_n40_s6,seq-icm,seq,20000,20000,40,6,0,50,77,100,0.77,0.76,0.78
+seq-icm-20000_libero_object_tasks0-1_n40_s7,seq-icm,seq,20000,20000,40,7,0,50,83,100,0.83,0.82,0.84
+seq-icm-20000_libero_object_tasks0-1_n40_s8,seq-icm,seq,20000,20000,40,8,0,50,61,100,0.61,0.6,0.62
+seq-icm-20000_libero_object_tasks0-1_n40_s9,seq-icm,seq,20000,20000,40,9,0,50,58,100,0.58,0.54,0.62
+seq-icmw-20000_libero_object_tasks0-1_n10_s0,seq-icmw,seq,20000,20000,10,0,0,50,56,100,0.56,0.94,0.18
+seq-icmw-20000_libero_object_tasks0-1_n10_s1,seq-icmw,seq,20000,20000,10,1,0,50,67,100,0.67,0.9,0.44
+seq-icmw-20000_libero_object_tasks0-1_n10_s2,seq-icmw,seq,20000,20000,10,2,0,50,76,100,0.76,0.88,0.64
+seq-icmw-20000_libero_object_tasks0-1_n10_s3,seq-icmw,seq,20000,20000,10,3,0,50,78,100,0.78,0.96,0.6
+seq-icmw-20000_libero_object_tasks0-1_n10_s4,seq-icmw,seq,20000,20000,10,4,0,50,84,100,0.84,0.82,0.86
+seq-icmw-20000_libero_object_tasks0-1_n10_s5,seq-icmw,seq,20000,20000,10,5,0,50,67,100,0.67,0.88,0.46
+seq-icmw-20000_libero_object_tasks0-1_n10_s6,seq-icmw,seq,20000,20000,10,6,0,50,56,100,0.56,0.74,0.38
+seq-icmw-20000_libero_object_tasks0-1_n10_s7,seq-icmw,seq,20000,20000,10,7,0,50,79,100,0.79,0.8,0.78
+seq-icmw-20000_libero_object_tasks0-1_n10_s8,seq-icmw,seq,20000,20000,10,8,0,50,83,100,0.83,0.98,0.68
+seq-icmw-20000_libero_object_tasks0-1_n10_s9,seq-icmw,seq,20000,20000,10,9,0,50,88,100,0.88,0.92,0.84
+seq-icmw-20000_libero_object_tasks0-1_n25_s0,seq-icmw,seq,20000,20000,25,0,0,50,93,100,0.93,0.88,0.98
+seq-icmw-20000_libero_object_tasks0-1_n25_s1,seq-icmw,seq,20000,20000,25,1,0,50,59,100,0.59,0.6,0.58
+seq-icmw-20000_libero_object_tasks0-1_n25_s2,seq-icmw,seq,20000,20000,25,2,0,50,67,100,0.67,0.72,0.62
+seq-icmw-20000_libero_object_tasks0-1_n25_s3,seq-icmw,seq,20000,20000,25,3,0,50,70,100,0.7,0.74,0.66
+seq-icmw-20000_libero_object_tasks0-1_n25_s4,seq-icmw,seq,20000,20000,25,4,0,50,79,100,0.79,0.8,0.78
+seq-icmw-20000_libero_object_tasks0-1_n25_s5,seq-icmw,seq,20000,20000,25,5,0,50,89,100,0.89,0.98,0.8
+seq-icmw-20000_libero_object_tasks0-1_n25_s6,seq-icmw,seq,20000,20000,25,6,0,50,64,100,0.64,0.88,0.4
+seq-icmw-20000_libero_object_tasks0-1_n25_s7,seq-icmw,seq,20000,20000,25,7,0,50,90,100,0.9,0.94,0.86
+seq-icmw-20000_libero_object_tasks0-1_n25_s8,seq-icmw,seq,20000,20000,25,8,0,50,76,100,0.76,0.9,0.62
+seq-icmw-20000_libero_object_tasks0-1_n25_s9,seq-icmw,seq,20000,20000,25,9,0,50,82,100,0.82,0.78,0.86
+seq-icmw-20000_libero_object_tasks0-1_n40_s0,seq-icmw,seq,20000,20000,40,0,0,50,87,100,0.87,0.94,0.8
+seq-icmw-20000_libero_object_tasks0-1_n40_s1,seq-icmw,seq,20000,20000,40,1,0,50,88,100,0.88,0.86,0.9
+seq-icmw-20000_libero_object_tasks0-1_n40_s2,seq-icmw,seq,20000,20000,40,2,0,50,80,100,0.8,0.84,0.76
+seq-icmw-20000_libero_object_tasks0-1_n40_s3,seq-icmw,seq,20000,20000,40,3,0,50,80,100,0.8,0.64,0.96
+seq-icmw-20000_libero_object_tasks0-1_n40_s4,seq-icmw,seq,20000,20000,40,4,0,50,77,100,0.77,0.8,0.74
+seq-icmw-20000_libero_object_tasks0-1_n40_s5,seq-icmw,seq,20000,20000,40,5,0,50,68,100,0.68,0.78,0.58
+seq-icmw-20000_libero_object_tasks0-1_n40_s6,seq-icmw,seq,20000,20000,40,6,0,50,74,100,0.74,0.7,0.78
+seq-icmw-20000_libero_object_tasks0-1_n40_s7,seq-icmw,seq,20000,20000,40,7,0,50,82,100,0.82,0.8,0.84
+seq-icmw-20000_libero_object_tasks0-1_n40_s8,seq-icmw,seq,20000,20000,40,8,0,50,70,100,0.7,0.82,0.58
+seq-icmw-20000_libero_object_tasks0-1_n40_s9,seq-icmw,seq,20000,20000,40,9,0,50,86,100,0.86,0.8,0.92
+seq-random-20000_libero_object_tasks0-1_n10_s0,seq-random,seq,20000,20000,10,0,0,50,60,100,0.6,0.92,0.28
+seq-random-20000_libero_object_tasks0-1_n10_s1,seq-random,seq,20000,20000,10,1,0,50,86,100,0.86,0.92,0.8
+seq-random-20000_libero_object_tasks0-1_n10_s2,seq-random,seq,20000,20000,10,2,0,50,94,100,0.94,1.0,0.88
+seq-random-20000_libero_object_tasks0-1_n10_s3,seq-random,seq,20000,20000,10,3,0,50,84,100,0.84,0.84,0.84
+seq-random-20000_libero_object_tasks0-1_n10_s4,seq-random,seq,20000,20000,10,4,0,50,87,100,0.87,0.86,0.88
+seq-random-20000_libero_object_tasks0-1_n10_s5,seq-random,seq,20000,20000,10,5,0,50,80,100,0.8,0.8,0.8
+seq-random-20000_libero_object_tasks0-1_n10_s6,seq-random,seq,20000,20000,10,6,0,50,86,100,0.86,0.82,0.9
+seq-random-20000_libero_object_tasks0-1_n10_s7,seq-random,seq,20000,20000,10,7,0,50,68,100,0.68,0.52,0.84
+seq-random-20000_libero_object_tasks0-1_n10_s8,seq-random,seq,20000,20000,10,8,0,50,90,100,0.9,0.94,0.86
+seq-random-20000_libero_object_tasks0-1_n10_s9,seq-random,seq,20000,20000,10,9,0,50,95,100,0.95,0.98,0.92
+seq-random-20000_libero_object_tasks0-1_n25_s0,seq-random,seq,20000,20000,25,0,0,50,82,100,0.82,0.88,0.76
+seq-random-20000_libero_object_tasks0-1_n25_s1,seq-random,seq,20000,20000,25,1,0,50,82,100,0.82,0.8,0.84
+seq-random-20000_libero_object_tasks0-1_n25_s2,seq-random,seq,20000,20000,25,2,0,50,74,100,0.74,0.8,0.68
+seq-random-20000_libero_object_tasks0-1_n25_s3,seq-random,seq,20000,20000,25,3,0,50,78,100,0.78,0.98,0.58
+seq-random-20000_libero_object_tasks0-1_n25_s4,seq-random,seq,20000,20000,25,4,0,50,84,100,0.84,0.84,0.84
+seq-random-20000_libero_object_tasks0-1_n25_s5,seq-random,seq,20000,20000,25,5,0,50,53,100,0.53,0.8,0.26
+seq-random-20000_libero_object_tasks0-1_n25_s6,seq-random,seq,20000,20000,25,6,0,50,70,100,0.7,0.68,0.72
+seq-random-20000_libero_object_tasks0-1_n25_s7,seq-random,seq,20000,20000,25,7,0,50,86,100,0.86,0.92,0.8
+seq-random-20000_libero_object_tasks0-1_n25_s8,seq-random,seq,20000,20000,25,8,0,50,76,100,0.76,0.9,0.62
+seq-random-20000_libero_object_tasks0-1_n25_s9,seq-random,seq,20000,20000,25,9,0,50,87,100,0.87,0.78,0.96
+seq-random-20000_libero_object_tasks0-1_n40_s0,seq-random,seq,20000,20000,40,0,0,50,84,100,0.84,0.82,0.86
+seq-random-20000_libero_object_tasks0-1_n40_s1,seq-random,seq,20000,20000,40,1,0,50,79,100,0.79,0.84,0.74
+seq-random-20000_libero_object_tasks0-1_n40_s2,seq-random,seq,20000,20000,40,2,0,50,86,100,0.86,0.88,0.84
+seq-random-20000_libero_object_tasks0-1_n40_s3,seq-random,seq,20000,20000,40,3,0,50,86,100,0.86,0.94,0.78
+seq-random-20000_libero_object_tasks0-1_n40_s4,seq-random,seq,20000,20000,40,4,0,50,78,100,0.78,0.78,0.78
+seq-random-20000_libero_object_tasks0-1_n40_s5,seq-random,seq,20000,20000,40,5,0,50,68,100,0.68,0.6,0.76
+seq-random-20000_libero_object_tasks0-1_n40_s6,seq-random,seq,20000,20000,40,6,0,50,90,100,0.9,0.94,0.86
+seq-random-20000_libero_object_tasks0-1_n40_s7,seq-random,seq,20000,20000,40,7,0,50,83,100,0.83,0.88,0.78
+seq-random-20000_libero_object_tasks0-1_n40_s8,seq-random,seq,20000,20000,40,8,0,50,70,100,0.7,0.62,0.78
+seq-random-20000_libero_object_tasks0-1_n40_s9,seq-random,seq,20000,20000,40,9,0,50,75,100,0.75,0.8,0.7

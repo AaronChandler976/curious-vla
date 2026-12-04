@@ -1,0 +1,445 @@
+run,gpu,last_step_k,step_s,samples_per_s,mem_gb
+demos_libero_object_tasks0-1_n10_s0_t10000,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.63
+demos_libero_object_tasks0-1_n10_s1_t10000,NVIDIA A100-PCIE-40GB,10,0.288,111.0,7.7
+demos_libero_object_tasks0-1_n10_s2_t10000,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.66
+demos_libero_object_tasks0-1_n10_s3,NVIDIA A100-PCIE-40GB,20,0.287,112.0,7.63
+demos_libero_object_tasks0-1_n10_s3_t10000,NVIDIA A100-PCIE-40GB,10,0.284,113.0,7.63
+demos_libero_object_tasks0-1_n10_s4,NVIDIA H100 NVL,20,0.186,172.0,7.7
+demos_libero_object_tasks0-1_n10_s4_t10000,NVIDIA A100-PCIE-40GB,10,0.289,111.0,7.65
+demos_libero_object_tasks0-1_n10_s5,NVIDIA H100 NVL,20,0.189,169.0,7.66
+demos_libero_object_tasks0-1_n10_s5_t10000,NVIDIA H100 NVL,10,0.185,173.0,7.68
+demos_libero_object_tasks0-1_n10_s6,NVIDIA H100 NVL,20,0.185,173.0,7.7
+demos_libero_object_tasks0-1_n10_s6_t10000,NVIDIA A100-PCIE-40GB,10,0.284,113.0,7.65
+demos_libero_object_tasks0-1_n10_s7,NVIDIA H100 NVL,20,0.185,173.0,7.7
+demos_libero_object_tasks0-1_n10_s7_t10000,NVIDIA H100 NVL,10,0.184,174.0,7.7
+demos_libero_object_tasks0-1_n10_s8,NVIDIA H100 NVL,20,0.185,173.0,7.71
+demos_libero_object_tasks0-1_n10_s8_t10000,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.66
+demos_libero_object_tasks0-1_n10_s9,NVIDIA H100 PCIe,20,0.172,186.0,7.7
+demos_libero_object_tasks0-1_n10_s9_t10000,NVIDIA H100 NVL,10,0.186,172.0,7.7
+demos_libero_object_tasks0-1_n25_s0_t10000,NVIDIA A100-PCIE-40GB,10,0.282,114.0,7.69
+demos_libero_object_tasks0-1_n25_s1_t10000,NVIDIA A100-PCIE-40GB,10,0.282,114.0,7.69
+demos_libero_object_tasks0-1_n25_s2_t10000,NVIDIA H100 NVL,10,0.182,176.0,7.74
+demos_libero_object_tasks0-1_n25_s3,NVIDIA H100 NVL,20,0.183,175.0,7.71
+demos_libero_object_tasks0-1_n25_s3_t10000,NVIDIA H100 NVL,10,0.184,174.0,7.72
+demos_libero_object_tasks0-1_n25_s4,NVIDIA H100 NVL,20,0.184,174.0,7.72
+demos_libero_object_tasks0-1_n25_s4_t10000,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.68
+demos_libero_object_tasks0-1_n25_s5,NVIDIA H100 NVL,20,0.183,175.0,7.72
+demos_libero_object_tasks0-1_n25_s5_t10000,NVIDIA H100 PCIe,10,0.172,186.0,7.73
+demos_libero_object_tasks0-1_n25_s6,NVIDIA H100 NVL,20,0.185,173.0,7.72
+demos_libero_object_tasks0-1_n25_s6_t10000,NVIDIA A100-PCIE-40GB,10,0.283,113.0,7.69
+demos_libero_object_tasks0-1_n25_s7,NVIDIA H100 NVL,20,0.182,176.0,7.71
+demos_libero_object_tasks0-1_n25_s7_t10000,NVIDIA H100 PCIe,10,0.172,186.0,7.71
+demos_libero_object_tasks0-1_n25_s8,NVIDIA H100 NVL,20,0.183,175.0,7.72
+demos_libero_object_tasks0-1_n25_s8_t10000,NVIDIA A100-PCIE-40GB,10,0.286,112.0,7.67
+demos_libero_object_tasks0-1_n25_s9,NVIDIA H100 NVL,20,0.183,175.0,7.72
+demos_libero_object_tasks0-1_n25_s9_t10000,NVIDIA H100 NVL,10,0.182,176.0,7.72
+demos_libero_object_tasks0-1_n40_s0_t10000,NVIDIA A100-PCIE-40GB,10,0.282,113.0,7.69
+demos_libero_object_tasks0-1_n40_s1,NVIDIA A100-PCIE-40GB,20,0.285,112.0,7.66
+demos_libero_object_tasks0-1_n40_s1_t10000,NVIDIA A100-PCIE-40GB,10,0.282,114.0,7.66
+demos_libero_object_tasks0-1_n40_s2,NVIDIA H100 NVL,20,0.186,172.0,7.71
+demos_libero_object_tasks0-1_n40_s2_t10000,NVIDIA H100 NVL,10,0.181,176.0,7.74
+demos_libero_object_tasks0-1_n40_s3,NVIDIA H100 NVL,20,0.183,174.0,7.73
+demos_libero_object_tasks0-1_n40_s3_t10000,NVIDIA A100-PCIE-40GB,10,0.283,113.0,7.69
+demos_libero_object_tasks0-1_n40_s4,NVIDIA H100 NVL,20,0.182,176.0,7.74
+demos_libero_object_tasks0-1_n40_s4_t10000,NVIDIA H100 NVL,10,0.181,177.0,7.74
+demos_libero_object_tasks0-1_n40_s5,NVIDIA H100 PCIe,20,0.23,139.0,7.72
+demos_libero_object_tasks0-1_n40_s5_t10000,NVIDIA H100 PCIe,10,0.171,187.0,7.74
+demos_libero_object_tasks0-1_n40_s6,NVIDIA H100 NVL,20,0.183,175.0,7.72
+demos_libero_object_tasks0-1_n40_s6_t10000,NVIDIA H100 NVL,10,0.183,175.0,7.73
+demos_libero_object_tasks0-1_n40_s7,NVIDIA H100 NVL,20,0.18,178.0,7.75
+demos_libero_object_tasks0-1_n40_s7_t10000,NVIDIA H100 NVL,10,0.186,172.0,7.75
+demos_libero_object_tasks0-1_n40_s8,NVIDIA H100 PCIe,20,0.17,188.0,7.74
+demos_libero_object_tasks0-1_n40_s8_t10000,NVIDIA H100 PCIe,10,0.172,186.0,7.74
+demos_libero_object_tasks0-1_n40_s9,NVIDIA H100 NVL,20,0.184,174.0,7.72
+demos_libero_object_tasks0-1_n40_s9_t10000,NVIDIA H100 NVL,10,0.18,178.0,7.73
+mix-icm-20000_libero_object_tasks0-1_n10_s0_e1,NVIDIA H100 NVL,20,0.183,175.0,7.75
+mix-icm-20000_libero_object_tasks0-1_n10_s0_e2,NVIDIA H100 PCIe,20,0.172,187.0,7.75
+mix-icm-20000_libero_object_tasks0-1_n10_s0_f25,NVIDIA H100 NVL,20,0.182,175.0,7.73
+mix-icm-20000_libero_object_tasks0-1_n10_s1_e1,NVIDIA A100-PCIE-40GB,20,0.28,114.0,7.69
+mix-icm-20000_libero_object_tasks0-1_n10_s1_e2,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n10_s1_f25,NVIDIA H100 NVL,20,0.181,176.0,7.73
+mix-icm-20000_libero_object_tasks0-1_n10_s2_e1,NVIDIA H100 NVL,20,0.182,176.0,7.73
+mix-icm-20000_libero_object_tasks0-1_n10_s2_e2,NVIDIA H100 NVL,20,0.18,178.0,7.73
+mix-icm-20000_libero_object_tasks0-1_n10_s2_f25,NVIDIA H100 NVL,20,0.181,177.0,7.72
+mix-icm-20000_libero_object_tasks0-1_n10_s3,NVIDIA H100 NVL,20,0.183,174.0,7.73
+mix-icm-20000_libero_object_tasks0-1_n10_s3_f25,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n10_s4,NVIDIA H100 NVL,20,0.181,176.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n10_s4_f25,NVIDIA H100 NVL,20,0.184,174.0,7.72
+mix-icm-20000_libero_object_tasks0-1_n10_s5,NVIDIA H100 NVL,20,0.181,177.0,7.73
+mix-icm-20000_libero_object_tasks0-1_n10_s6,NVIDIA H100 PCIe,20,0.171,187.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n10_s7,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n10_s8,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n10_s9,NVIDIA H100 NVL,20,0.18,178.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n25_s1,NVIDIA H100 NVL,20,0.183,175.0,7.71
+mix-icm-20000_libero_object_tasks0-1_n25_s2,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n25_s3,NVIDIA A100-PCIE-40GB,20,0.283,113.0,7.68
+mix-icm-20000_libero_object_tasks0-1_n25_s4,NVIDIA H100 NVL,20,0.185,173.0,7.71
+mix-icm-20000_libero_object_tasks0-1_n25_s5,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n25_s6,NVIDIA H100 NVL,20,0.184,174.0,7.71
+mix-icm-20000_libero_object_tasks0-1_n25_s7,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n25_s8,NVIDIA H100 NVL,20,0.18,178.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n25_s9,NVIDIA H100 NVL,20,0.185,173.0,7.72
+mix-icm-20000_libero_object_tasks0-1_n40_s0,NVIDIA H100 NVL,20,0.183,174.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n40_s1,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n40_s2,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n40_s3,NVIDIA A100-PCIE-40GB,20,0.279,115.0,7.69
+mix-icm-20000_libero_object_tasks0-1_n40_s4,NVIDIA H100 PCIe,20,0.171,187.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n40_s5,NVIDIA H100 NVL,20,0.329,97.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n40_s6,NVIDIA H100 NVL,20,0.183,175.0,7.73
+mix-icm-20000_libero_object_tasks0-1_n40_s7,NVIDIA H100 NVL,20,0.182,176.0,7.72
+mix-icm-20000_libero_object_tasks0-1_n40_s8,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icm-20000_libero_object_tasks0-1_n40_s9,NVIDIA H100 NVL,20,0.181,177.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n10_s0_e1,NVIDIA H100 NVL,20,0.18,178.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n10_s0_e2,NVIDIA H100 NVL,20,0.182,176.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n10_s0_f10,NVIDIA H100 PCIe,20,0.171,187.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n10_s0_f25,NVIDIA H100 NVL,20,0.183,174.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n10_s1_e1,NVIDIA H100 NVL,20,0.18,178.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n10_s1_e2,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n10_s1_f10,NVIDIA H100 NVL,20,0.183,175.0,7.72
+mix-icm-5000_libero_object_tasks0-1_n10_s1_f25,NVIDIA H100 PCIe,20,0.171,187.0,7.75
+mix-icm-5000_libero_object_tasks0-1_n10_s2_e1,NVIDIA H100 PCIe,20,0.172,186.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n10_s2_e2,NVIDIA H100 PCIe,20,0.228,141.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n10_s2_f10,NVIDIA H100 PCIe,20,0.171,187.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n10_s2_f25,NVIDIA H100 NVL,20,0.184,174.0,7.72
+mix-icm-5000_libero_object_tasks0-1_n10_s3,NVIDIA H100 NVL,20,0.182,175.0,7.75
+mix-icm-5000_libero_object_tasks0-1_n10_s3_f10,NVIDIA H100 NVL,20,0.184,174.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n10_s3_f25,NVIDIA H100 NVL,20,0.181,177.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n10_s4,NVIDIA H100 NVL,20,0.185,173.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n10_s4_f10,NVIDIA H100 NVL,20,0.181,176.0,7.72
+mix-icm-5000_libero_object_tasks0-1_n10_s4_f25,NVIDIA H100 NVL,20,0.181,176.0,7.71
+mix-icm-5000_libero_object_tasks0-1_n10_s5,NVIDIA H100 NVL,20,0.181,177.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n10_s6,NVIDIA H100 NVL,20,0.182,176.0,7.72
+mix-icm-5000_libero_object_tasks0-1_n10_s7,NVIDIA H100 NVL,20,0.181,177.0,7.75
+mix-icm-5000_libero_object_tasks0-1_n10_s8,NVIDIA H100 NVL,20,0.183,175.0,7.72
+mix-icm-5000_libero_object_tasks0-1_n10_s9,NVIDIA H100 NVL,20,0.183,175.0,7.75
+mix-icm-5000_libero_object_tasks0-1_n25_s0_e1,NVIDIA A100-PCIE-40GB,20,0.284,113.0,7.68
+mix-icm-5000_libero_object_tasks0-1_n25_s0_e2,NVIDIA H100 NVL,20,0.184,174.0,7.72
+mix-icm-5000_libero_object_tasks0-1_n25_s0_f10,NVIDIA H100 NVL,20,0.182,176.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n25_s0_f25,NVIDIA H100 PCIe,20,0.172,186.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n25_s1,NVIDIA H100 NVL,20,0.183,175.0,7.72
+mix-icm-5000_libero_object_tasks0-1_n25_s1_e1,NVIDIA A100-PCIE-40GB,20,0.287,112.0,7.67
+mix-icm-5000_libero_object_tasks0-1_n25_s1_e2,NVIDIA H100 NVL,20,0.183,175.0,7.72
+mix-icm-5000_libero_object_tasks0-1_n25_s1_f10,NVIDIA H100 NVL,20,0.182,176.0,7.72
+mix-icm-5000_libero_object_tasks0-1_n25_s1_f25,NVIDIA H100 NVL,20,0.183,175.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n25_s2,NVIDIA H100 NVL,20,0.184,174.0,7.71
+mix-icm-5000_libero_object_tasks0-1_n25_s2_e1,NVIDIA H100 NVL,20,0.184,174.0,7.71
+mix-icm-5000_libero_object_tasks0-1_n25_s2_e2,NVIDIA H100 NVL,20,0.182,176.0,7.71
+mix-icm-5000_libero_object_tasks0-1_n25_s2_f10,NVIDIA H100 PCIe,20,0.234,137.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n25_s2_f25,NVIDIA H100 NVL,20,0.183,174.0,7.71
+mix-icm-5000_libero_object_tasks0-1_n25_s3,NVIDIA H100 NVL,20,0.182,175.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n25_s3_f10,NVIDIA A100-PCIE-40GB,20,0.283,113.0,7.68
+mix-icm-5000_libero_object_tasks0-1_n25_s3_f25,NVIDIA H100 NVL,20,0.184,174.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n25_s4,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n25_s4_f10,NVIDIA A100-PCIE-40GB,20,0.28,114.0,7.69
+mix-icm-5000_libero_object_tasks0-1_n25_s4_f25,NVIDIA H100 NVL,20,0.184,174.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n25_s5,NVIDIA H100 NVL,20,0.181,177.0,7.72
+mix-icm-5000_libero_object_tasks0-1_n25_s6,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n25_s7,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n25_s8,NVIDIA H100 PCIe,20,0.171,188.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n25_s9,NVIDIA H100 NVL,20,0.184,174.0,7.72
+mix-icm-5000_libero_object_tasks0-1_n40_s0,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n40_s0_e1,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n40_s0_e2,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n40_s1,NVIDIA H100 NVL,20,0.185,173.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n40_s1_e1,NVIDIA H100 PCIe,20,0.172,187.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n40_s1_e2,NVIDIA H100 PCIe,20,0.172,186.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n40_s2,NVIDIA A100-PCIE-40GB,20,0.28,114.0,7.7
+mix-icm-5000_libero_object_tasks0-1_n40_s2_e1,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n40_s2_e2,NVIDIA H100 NVL,20,0.18,178.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n40_s3,NVIDIA A100-PCIE-40GB,20,0.283,113.0,7.68
+mix-icm-5000_libero_object_tasks0-1_n40_s4,NVIDIA H100 PCIe,20,0.244,131.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n40_s5,NVIDIA H100 PCIe,20,0.172,187.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n40_s6,NVIDIA H100 PCIe,20,0.223,143.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n40_s7,NVIDIA H100 NVL,20,0.18,177.0,7.73
+mix-icm-5000_libero_object_tasks0-1_n40_s8,NVIDIA H100 PCIe,20,0.17,189.0,7.74
+mix-icm-5000_libero_object_tasks0-1_n40_s9,NVIDIA H100 PCIe,20,0.171,188.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n10_s0,NVIDIA H100 NVL,20,0.181,177.0,7.75
+mix-icmw-20000_libero_object_tasks0-1_n10_s0_e1,NVIDIA H100 NVL,20,0.183,175.0,7.75
+mix-icmw-20000_libero_object_tasks0-1_n10_s0_e2,NVIDIA H100 PCIe,20,0.224,143.0,7.75
+mix-icmw-20000_libero_object_tasks0-1_n10_s1,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n10_s1_e1,NVIDIA H100 PCIe,20,0.172,186.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n10_s1_e2,NVIDIA H100 PCIe,20,0.172,186.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n10_s2,NVIDIA H100 NVL,20,0.18,178.0,7.72
+mix-icmw-20000_libero_object_tasks0-1_n10_s2_e1,NVIDIA H100 PCIe,20,0.171,187.0,7.73
+mix-icmw-20000_libero_object_tasks0-1_n10_s2_e2,NVIDIA H100 PCIe,20,0.171,188.0,7.73
+mix-icmw-20000_libero_object_tasks0-1_n10_s3,NVIDIA H100 NVL,20,0.182,176.0,7.73
+mix-icmw-20000_libero_object_tasks0-1_n10_s4,NVIDIA H100 PCIe,20,0.17,188.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n10_s5,NVIDIA H100 NVL,20,0.179,179.0,7.73
+mix-icmw-20000_libero_object_tasks0-1_n10_s6,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n10_s7,NVIDIA H100 NVL,20,0.182,176.0,7.73
+mix-icmw-20000_libero_object_tasks0-1_n10_s8,NVIDIA H100 NVL,20,0.183,175.0,7.73
+mix-icmw-20000_libero_object_tasks0-1_n10_s9,NVIDIA H100 NVL,20,0.18,177.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n25_s0,NVIDIA H100 NVL,20,0.183,174.0,7.72
+mix-icmw-20000_libero_object_tasks0-1_n25_s0_e1,NVIDIA H100 PCIe,20,0.238,134.0,7.72
+mix-icmw-20000_libero_object_tasks0-1_n25_s0_e2,NVIDIA H100 NVL,20,0.187,171.0,7.72
+mix-icmw-20000_libero_object_tasks0-1_n25_s1,NVIDIA H100 NVL,20,0.182,176.0,7.72
+mix-icmw-20000_libero_object_tasks0-1_n25_s1_e1,NVIDIA H100 NVL,20,0.183,175.0,7.71
+mix-icmw-20000_libero_object_tasks0-1_n25_s1_e2,NVIDIA H100 PCIe,20,0.172,186.0,7.71
+mix-icmw-20000_libero_object_tasks0-1_n25_s2,NVIDIA H100 NVL,20,0.184,174.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n25_s2_e1,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n25_s2_e2,NVIDIA H100 NVL,20,0.187,171.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n25_s3,NVIDIA H100 PCIe,20,0.171,187.0,7.72
+mix-icmw-20000_libero_object_tasks0-1_n25_s4,NVIDIA H100 NVL,20,0.182,176.0,7.71
+mix-icmw-20000_libero_object_tasks0-1_n25_s5,NVIDIA A100-PCIE-40GB,20,0.283,113.0,7.69
+mix-icmw-20000_libero_object_tasks0-1_n25_s6,NVIDIA H100 NVL,20,0.183,175.0,7.71
+mix-icmw-20000_libero_object_tasks0-1_n25_s7,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n25_s8,NVIDIA H100 NVL,20,0.18,178.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n25_s9,NVIDIA H100 NVL,20,0.184,174.0,7.72
+mix-icmw-20000_libero_object_tasks0-1_n40_s0,NVIDIA A100-PCIE-40GB,20,0.281,114.0,7.69
+mix-icmw-20000_libero_object_tasks0-1_n40_s0_e1,NVIDIA H100 PCIe,20,0.17,188.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n40_s0_e2,NVIDIA H100 PCIe,20,0.247,130.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n40_s1,NVIDIA H100 NVL,20,0.181,176.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n40_s1_e1,NVIDIA H100 PCIe,20,0.171,187.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n40_s1_e2,NVIDIA H100 NVL,20,0.184,174.0,7.73
+mix-icmw-20000_libero_object_tasks0-1_n40_s2,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n40_s2_e1,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n40_s2_e2,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n40_s3,NVIDIA H100 NVL,20,0.182,176.0,7.73
+mix-icmw-20000_libero_object_tasks0-1_n40_s4,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-icmw-20000_libero_object_tasks0-1_n40_s5,NVIDIA A100-PCIE-40GB,20,0.283,113.0,7.69
+mix-icmw-20000_libero_object_tasks0-1_n40_s6,NVIDIA A100-PCIE-40GB,20,0.283,113.0,7.68
+mix-icmw-20000_libero_object_tasks0-1_n40_s7,NVIDIA A100-PCIE-40GB,20,0.281,114.0,7.68
+mix-icmw-20000_libero_object_tasks0-1_n40_s8,NVIDIA A100-PCIE-40GB,20,0.28,114.0,7.69
+mix-icmw-20000_libero_object_tasks0-1_n40_s9,NVIDIA A100-PCIE-40GB,20,0.282,113.0,7.68
+mix-icmw-5000_libero_object_tasks0-1_n10_s0,NVIDIA H100 NVL,20,0.181,177.0,7.73
+mix-icmw-5000_libero_object_tasks0-1_n10_s0_e1,NVIDIA H100 PCIe,20,0.17,188.0,7.73
+mix-icmw-5000_libero_object_tasks0-1_n10_s0_e2,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n10_s1,NVIDIA A100-PCIE-40GB,20,0.284,113.0,7.69
+mix-icmw-5000_libero_object_tasks0-1_n10_s1_e1,NVIDIA H100 PCIe,20,0.224,143.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n10_s1_e2,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n10_s2,NVIDIA A100-PCIE-40GB,20,0.283,113.0,7.68
+mix-icmw-5000_libero_object_tasks0-1_n10_s2_e1,NVIDIA H100 PCIe,20,0.23,139.0,7.72
+mix-icmw-5000_libero_object_tasks0-1_n10_s2_e2,NVIDIA H100 NVL,20,0.183,175.0,7.73
+mix-icmw-5000_libero_object_tasks0-1_n10_s3,NVIDIA H100 NVL,20,0.184,174.0,7.75
+mix-icmw-5000_libero_object_tasks0-1_n10_s4,NVIDIA H100 NVL,20,0.184,174.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n10_s5,NVIDIA H100 NVL,20,0.18,178.0,7.73
+mix-icmw-5000_libero_object_tasks0-1_n10_s6,NVIDIA H100 NVL,20,0.183,175.0,7.72
+mix-icmw-5000_libero_object_tasks0-1_n10_s7,NVIDIA A100-PCIE-40GB,20,0.283,113.0,7.7
+mix-icmw-5000_libero_object_tasks0-1_n10_s8,NVIDIA H100 NVL,20,0.184,174.0,7.72
+mix-icmw-5000_libero_object_tasks0-1_n10_s9,NVIDIA A100-PCIE-40GB,20,0.281,114.0,7.71
+mix-icmw-5000_libero_object_tasks0-1_n25_s0,NVIDIA A100-PCIE-40GB,20,0.288,111.0,7.67
+mix-icmw-5000_libero_object_tasks0-1_n25_s0_e1,NVIDIA H100 NVL,20,0.183,174.0,7.72
+mix-icmw-5000_libero_object_tasks0-1_n25_s0_e2,NVIDIA H100 PCIe,20,0.242,132.0,7.72
+mix-icmw-5000_libero_object_tasks0-1_n25_s1,NVIDIA H100 NVL,20,0.183,175.0,7.72
+mix-icmw-5000_libero_object_tasks0-1_n25_s1_e1,NVIDIA H100 PCIe,20,0.172,186.0,7.72
+mix-icmw-5000_libero_object_tasks0-1_n25_s1_e2,NVIDIA H100 NVL,20,0.185,173.0,7.72
+mix-icmw-5000_libero_object_tasks0-1_n25_s2,NVIDIA H100 NVL,20,0.185,173.0,7.71
+mix-icmw-5000_libero_object_tasks0-1_n25_s2_e1,NVIDIA H100 NVL,20,0.183,175.0,7.71
+mix-icmw-5000_libero_object_tasks0-1_n25_s2_e2,NVIDIA H100 PCIe,20,0.228,140.0,7.71
+mix-icmw-5000_libero_object_tasks0-1_n25_s3,NVIDIA H100 NVL,20,0.181,176.0,7.72
+mix-icmw-5000_libero_object_tasks0-1_n25_s4,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n25_s5,NVIDIA A100-PCIE-40GB,20,0.284,113.0,7.68
+mix-icmw-5000_libero_object_tasks0-1_n25_s6,NVIDIA H100 NVL,20,0.184,174.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n25_s7,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n25_s8,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n25_s9,NVIDIA A100-PCIE-40GB,20,0.283,113.0,7.68
+mix-icmw-5000_libero_object_tasks0-1_n40_s0,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n40_s0_e1,NVIDIA H100 NVL,20,0.18,178.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n40_s0_e2,NVIDIA H100 PCIe,20,0.171,187.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n40_s1,NVIDIA H100 NVL,20,0.184,174.0,7.73
+mix-icmw-5000_libero_object_tasks0-1_n40_s1_e1,NVIDIA H100 NVL,20,0.184,174.0,7.73
+mix-icmw-5000_libero_object_tasks0-1_n40_s1_e2,NVIDIA H100 PCIe,20,0.172,186.0,7.73
+mix-icmw-5000_libero_object_tasks0-1_n40_s2,NVIDIA H100 PCIe,20,0.224,143.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n40_s2_e1,NVIDIA H100 PCIe,20,0.226,141.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n40_s2_e2,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-icmw-5000_libero_object_tasks0-1_n40_s3,NVIDIA H100 NVL,20,0.183,174.0,7.73
+mix-icmw-5000_libero_object_tasks0-1_n40_s4,NVIDIA H100 PCIe,20,0.17,189.0,7.73
+mix-icmw-5000_libero_object_tasks0-1_n40_s5,NVIDIA A100-PCIE-40GB,20,0.282,114.0,7.69
+mix-icmw-5000_libero_object_tasks0-1_n40_s6,NVIDIA A100-PCIE-40GB,20,0.282,114.0,7.69
+mix-icmw-5000_libero_object_tasks0-1_n40_s7,NVIDIA H100 NVL,20,0.179,179.0,7.73
+mix-icmw-5000_libero_object_tasks0-1_n40_s8,NVIDIA H100 NVL,20,0.181,177.0,7.73
+mix-icmw-5000_libero_object_tasks0-1_n40_s9,NVIDIA H100 NVL,20,0.184,174.0,7.74
+mix-random-20000_libero_object_tasks0-1_n10_s0_e1,NVIDIA H100 NVL,20,0.181,177.0,7.75
+mix-random-20000_libero_object_tasks0-1_n10_s0_e3,NVIDIA H100 NVL,20,0.182,176.0,7.75
+mix-random-20000_libero_object_tasks0-1_n10_s0_f25,NVIDIA H100 NVL,20,0.185,173.0,7.74
+mix-random-20000_libero_object_tasks0-1_n10_s1_e1,NVIDIA H100 PCIe,20,0.173,185.0,7.74
+mix-random-20000_libero_object_tasks0-1_n10_s1_e3,NVIDIA H100 PCIe,20,0.172,186.0,7.74
+mix-random-20000_libero_object_tasks0-1_n10_s1_f25,NVIDIA H100 NVL,20,0.18,178.0,7.73
+mix-random-20000_libero_object_tasks0-1_n10_s2_e1,NVIDIA H100 PCIe,20,0.235,136.0,7.72
+mix-random-20000_libero_object_tasks0-1_n10_s2_e3,NVIDIA H100 PCIe,20,0.225,142.0,7.72
+mix-random-20000_libero_object_tasks0-1_n10_s2_f25,NVIDIA H100 NVL,20,0.184,174.0,7.72
+mix-random-20000_libero_object_tasks0-1_n10_s3,NVIDIA H100 NVL,20,0.18,178.0,7.73
+mix-random-20000_libero_object_tasks0-1_n10_s3_f25,NVIDIA H100 PCIe,20,0.172,186.0,7.74
+mix-random-20000_libero_object_tasks0-1_n10_s4,NVIDIA H100 NVL,20,0.184,174.0,7.74
+mix-random-20000_libero_object_tasks0-1_n10_s4_f25,NVIDIA H100 PCIe,20,0.172,186.0,7.72
+mix-random-20000_libero_object_tasks0-1_n10_s5,NVIDIA H100 NVL,20,0.181,177.0,7.73
+mix-random-20000_libero_object_tasks0-1_n10_s6,NVIDIA H100 NVL,20,0.18,178.0,7.74
+mix-random-20000_libero_object_tasks0-1_n10_s7,NVIDIA H100 PCIe,20,0.171,187.0,7.73
+mix-random-20000_libero_object_tasks0-1_n10_s8,NVIDIA H100 NVL,20,0.183,175.0,7.73
+mix-random-20000_libero_object_tasks0-1_n10_s9,NVIDIA H100 NVL,20,0.18,178.0,7.74
+mix-random-20000_libero_object_tasks0-1_n25_s1,NVIDIA H100 NVL,20,0.183,175.0,7.71
+mix-random-20000_libero_object_tasks0-1_n25_s2,NVIDIA H100 NVL,20,0.184,174.0,7.74
+mix-random-20000_libero_object_tasks0-1_n25_s3,NVIDIA H100 NVL,20,0.184,174.0,7.72
+mix-random-20000_libero_object_tasks0-1_n25_s4,NVIDIA H100 NVL,20,0.183,175.0,7.71
+mix-random-20000_libero_object_tasks0-1_n25_s5,NVIDIA H100 NVL,20,0.183,175.0,7.73
+mix-random-20000_libero_object_tasks0-1_n25_s6,NVIDIA H100 NVL,20,0.184,174.0,7.71
+mix-random-20000_libero_object_tasks0-1_n25_s7,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-random-20000_libero_object_tasks0-1_n25_s8,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-random-20000_libero_object_tasks0-1_n25_s9,NVIDIA H100 NVL,20,0.185,173.0,7.72
+mix-random-20000_libero_object_tasks0-1_n40_s0,NVIDIA H100 NVL,20,0.179,178.0,7.74
+mix-random-20000_libero_object_tasks0-1_n40_s1,NVIDIA H100 NVL,20,0.184,174.0,7.74
+mix-random-20000_libero_object_tasks0-1_n40_s2,NVIDIA H100 PCIe,20,0.171,187.0,7.74
+mix-random-20000_libero_object_tasks0-1_n40_s3,NVIDIA A100-PCIE-40GB,20,0.282,113.0,7.69
+mix-random-20000_libero_object_tasks0-1_n40_s4,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-random-20000_libero_object_tasks0-1_n40_s5,NVIDIA H100 NVL,20,0.179,179.0,7.74
+mix-random-20000_libero_object_tasks0-1_n40_s6,NVIDIA H100 NVL,20,0.179,178.0,7.73
+mix-random-20000_libero_object_tasks0-1_n40_s7,NVIDIA H100 NVL,20,0.181,177.0,7.73
+mix-random-20000_libero_object_tasks0-1_n40_s8,NVIDIA H100 PCIe,20,0.169,189.0,7.73
+mix-random-20000_libero_object_tasks0-1_n40_s9,NVIDIA H100 PCIe,20,0.171,188.0,7.73
+mix-random-5000_libero_object_tasks0-1_n10_s0_e1,NVIDIA H100 NVL,20,0.182,176.0,7.73
+mix-random-5000_libero_object_tasks0-1_n10_s0_e3,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-random-5000_libero_object_tasks0-1_n10_s0_f10,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-random-5000_libero_object_tasks0-1_n10_s0_f25,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-random-5000_libero_object_tasks0-1_n10_s1,NVIDIA H100 NVL,20,0.181,177.0,7.73
+mix-random-5000_libero_object_tasks0-1_n10_s1_e1,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-random-5000_libero_object_tasks0-1_n10_s1_e3,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-random-5000_libero_object_tasks0-1_n10_s1_f10,NVIDIA H100 NVL,20,0.183,175.0,7.72
+mix-random-5000_libero_object_tasks0-1_n10_s1_f25,NVIDIA H100 PCIe,20,0.225,142.0,7.75
+mix-random-5000_libero_object_tasks0-1_n10_s2_e1,NVIDIA H100 NVL,20,0.186,172.0,7.72
+mix-random-5000_libero_object_tasks0-1_n10_s2_e3,NVIDIA H100 NVL,20,0.184,174.0,7.73
+mix-random-5000_libero_object_tasks0-1_n10_s2_f10,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-random-5000_libero_object_tasks0-1_n10_s2_f25,NVIDIA H100 PCIe,20,0.172,186.0,7.72
+mix-random-5000_libero_object_tasks0-1_n10_s3,NVIDIA A100-PCIE-40GB,20,0.286,112.0,7.7
+mix-random-5000_libero_object_tasks0-1_n10_s3_f10,NVIDIA H100 PCIe,20,0.172,187.0,7.73
+mix-random-5000_libero_object_tasks0-1_n10_s3_f25,NVIDIA A100-PCIE-40GB,20,0.283,113.0,7.69
+mix-random-5000_libero_object_tasks0-1_n10_s4,NVIDIA H100 NVL,20,0.184,174.0,7.74
+mix-random-5000_libero_object_tasks0-1_n10_s4_f10,NVIDIA A100-PCIE-40GB,20,0.285,112.0,7.68
+mix-random-5000_libero_object_tasks0-1_n10_s4_f25,NVIDIA A100-PCIE-40GB,20,0.284,113.0,7.66
+mix-random-5000_libero_object_tasks0-1_n10_s5,NVIDIA H100 NVL,20,0.182,176.0,7.73
+mix-random-5000_libero_object_tasks0-1_n10_s6,NVIDIA H100 NVL,2,0.181,177.0,7.72
+mix-random-5000_libero_object_tasks0-1_n10_s6,NVIDIA H100 NVL,20,0.183,175.0,7.72
+mix-random-5000_libero_object_tasks0-1_n10_s7,NVIDIA H100 NVL,20,0.181,177.0,7.75
+mix-random-5000_libero_object_tasks0-1_n10_s8,NVIDIA H100 NVL,3,0.186,172.0,7.72
+mix-random-5000_libero_object_tasks0-1_n10_s8,NVIDIA H100 NVL,20,0.182,176.0,7.73
+mix-random-5000_libero_object_tasks0-1_n10_s9,NVIDIA H100 PCIe,20,0.17,188.0,7.75
+mix-random-5000_libero_object_tasks0-1_n25_s0_e1,NVIDIA H100 NVL,20,0.182,176.0,7.72
+mix-random-5000_libero_object_tasks0-1_n25_s0_e3,NVIDIA H100 NVL,20,0.182,175.0,7.72
+mix-random-5000_libero_object_tasks0-1_n25_s0_f10,NVIDIA H100 PCIe,20,0.22,145.0,7.72
+mix-random-5000_libero_object_tasks0-1_n25_s0_f25,NVIDIA H100 NVL,20,0.185,173.0,7.73
+mix-random-5000_libero_object_tasks0-1_n25_s1,NVIDIA H100 NVL,20,0.183,175.0,7.72
+mix-random-5000_libero_object_tasks0-1_n25_s1_e1,NVIDIA A100-PCIE-40GB,20,0.282,113.0,7.68
+mix-random-5000_libero_object_tasks0-1_n25_s1_e3,NVIDIA H100 PCIe,20,0.228,140.0,7.72
+mix-random-5000_libero_object_tasks0-1_n25_s1_f10,NVIDIA H100 NVL,20,0.181,177.0,7.73
+mix-random-5000_libero_object_tasks0-1_n25_s1_f25,NVIDIA H100 NVL,20,0.185,173.0,7.73
+mix-random-5000_libero_object_tasks0-1_n25_s2,NVIDIA H100 PCIe,20,0.172,186.0,7.71
+mix-random-5000_libero_object_tasks0-1_n25_s2_e1,NVIDIA H100 NVL,20,0.182,176.0,7.71
+mix-random-5000_libero_object_tasks0-1_n25_s2_e3,NVIDIA H100 PCIe,20,0.172,186.0,7.71
+mix-random-5000_libero_object_tasks0-1_n25_s2_f10,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-random-5000_libero_object_tasks0-1_n25_s2_f25,NVIDIA H100 NVL,20,0.184,174.0,7.71
+mix-random-5000_libero_object_tasks0-1_n25_s3,NVIDIA H100 NVL,20,0.182,176.0,7.73
+mix-random-5000_libero_object_tasks0-1_n25_s3_f10,NVIDIA A100-PCIE-40GB,20,0.28,114.0,7.68
+mix-random-5000_libero_object_tasks0-1_n25_s3_f25,NVIDIA H100 NVL,20,0.183,175.0,7.73
+mix-random-5000_libero_object_tasks0-1_n25_s4,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-random-5000_libero_object_tasks0-1_n25_s4_f10,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-random-5000_libero_object_tasks0-1_n25_s4_f25,NVIDIA H100 NVL,20,0.183,175.0,7.73
+mix-random-5000_libero_object_tasks0-1_n25_s5,NVIDIA H100 PCIe,20,0.171,187.0,7.72
+mix-random-5000_libero_object_tasks0-1_n25_s6,NVIDIA H100 PCIe,20,0.227,141.0,7.74
+mix-random-5000_libero_object_tasks0-1_n25_s7,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-random-5000_libero_object_tasks0-1_n25_s8,NVIDIA H100 NVL,20,0.182,176.0,7.74
+mix-random-5000_libero_object_tasks0-1_n25_s9,NVIDIA H100 PCIe,20,0.17,188.0,7.72
+mix-random-5000_libero_object_tasks0-1_n40_s0,NVIDIA H100 NVL,20,0.183,175.0,7.74
+mix-random-5000_libero_object_tasks0-1_n40_s0_e1,NVIDIA H100 NVL,20,0.18,178.0,7.74
+mix-random-5000_libero_object_tasks0-1_n40_s0_e3,NVIDIA H100 NVL,20,0.18,177.0,7.74
+mix-random-5000_libero_object_tasks0-1_n40_s1,NVIDIA H100 NVL,20,0.184,174.0,7.73
+mix-random-5000_libero_object_tasks0-1_n40_s1_e1,NVIDIA H100 PCIe,20,0.171,187.0,7.73
+mix-random-5000_libero_object_tasks0-1_n40_s1_e3,NVIDIA H100 NVL,20,0.182,175.0,7.73
+mix-random-5000_libero_object_tasks0-1_n40_s2,NVIDIA A100-PCIE-40GB,20,0.283,113.0,7.69
+mix-random-5000_libero_object_tasks0-1_n40_s2_e1,NVIDIA H100 NVL,20,0.18,178.0,7.74
+mix-random-5000_libero_object_tasks0-1_n40_s2_e3,NVIDIA H100 NVL,20,0.18,177.0,7.74
+mix-random-5000_libero_object_tasks0-1_n40_s3,NVIDIA H100 NVL,20,0.182,176.0,7.73
+mix-random-5000_libero_object_tasks0-1_n40_s4,NVIDIA H100 NVL,20,0.185,173.0,7.74
+mix-random-5000_libero_object_tasks0-1_n40_s5,NVIDIA H100 NVL,20,0.181,177.0,7.74
+mix-random-5000_libero_object_tasks0-1_n40_s6,NVIDIA H100 PCIe,20,0.172,187.0,7.74
+mix-random-5000_libero_object_tasks0-1_n40_s7,NVIDIA H100 NVL,20,0.18,177.0,7.73
+mix-random-5000_libero_object_tasks0-1_n40_s8,NVIDIA H100 NVL,20,0.182,176.0,7.73
+mix-random-5000_libero_object_tasks0-1_n40_s9,NVIDIA H100 NVL,20,0.18,178.0,7.74
+seq-icm-20000_libero_object_tasks0-1_n10_s0,NVIDIA A100-PCIE-40GB,10,0.282,113.0,7.63
+seq-icm-20000_libero_object_tasks0-1_n10_s1,NVIDIA A100-PCIE-40GB,10,0.291,110.0,7.7
+seq-icm-20000_libero_object_tasks0-1_n10_s2,NVIDIA A100-PCIE-40GB,10,0.289,111.0,7.67
+seq-icm-20000_libero_object_tasks0-1_n10_s3,NVIDIA A100-PCIE-40GB,10,0.289,111.0,7.63
+seq-icm-20000_libero_object_tasks0-1_n10_s4,NVIDIA H100 NVL,10,0.185,173.0,7.69
+seq-icm-20000_libero_object_tasks0-1_n10_s5,NVIDIA H100 NVL,10,0.182,176.0,7.68
+seq-icm-20000_libero_object_tasks0-1_n10_s6,NVIDIA H100 NVL,10,0.183,175.0,7.69
+seq-icm-20000_libero_object_tasks0-1_n10_s7,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.66
+seq-icm-20000_libero_object_tasks0-1_n10_s8,NVIDIA H100 NVL,10,0.185,173.0,7.71
+seq-icm-20000_libero_object_tasks0-1_n10_s9,NVIDIA H100 NVL,10,0.187,171.0,7.7
+seq-icm-20000_libero_object_tasks0-1_n25_s0,NVIDIA A100-PCIE-40GB,10,0.287,111.0,7.69
+seq-icm-20000_libero_object_tasks0-1_n25_s1,NVIDIA H100 NVL,10,0.181,177.0,7.73
+seq-icm-20000_libero_object_tasks0-1_n25_s2,NVIDIA A100-PCIE-40GB,10,0.283,113.0,7.69
+seq-icm-20000_libero_object_tasks0-1_n25_s3,NVIDIA A100-PCIE-40GB,10,0.283,113.0,7.67
+seq-icm-20000_libero_object_tasks0-1_n25_s4,NVIDIA A100-PCIE-40GB,10,0.288,111.0,7.68
+seq-icm-20000_libero_object_tasks0-1_n25_s5,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.68
+seq-icm-20000_libero_object_tasks0-1_n25_s6,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.69
+seq-icm-20000_libero_object_tasks0-1_n25_s7,NVIDIA H100 NVL,10,0.183,175.0,7.71
+seq-icm-20000_libero_object_tasks0-1_n25_s8,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.67
+seq-icm-20000_libero_object_tasks0-1_n25_s9,NVIDIA H100 NVL,10,0.185,173.0,7.72
+seq-icm-20000_libero_object_tasks0-1_n40_s0,NVIDIA H100 NVL,10,0.183,175.0,7.74
+seq-icm-20000_libero_object_tasks0-1_n40_s1,NVIDIA A100-PCIE-40GB,10,0.284,113.0,7.66
+seq-icm-20000_libero_object_tasks0-1_n40_s2,NVIDIA A100-PCIE-40GB,10,0.282,113.0,7.69
+seq-icm-20000_libero_object_tasks0-1_n40_s3,NVIDIA A100-PCIE-40GB,10,0.283,113.0,7.69
+seq-icm-20000_libero_object_tasks0-1_n40_s4,NVIDIA A100-PCIE-40GB,10,0.282,113.0,7.69
+seq-icm-20000_libero_object_tasks0-1_n40_s5,NVIDIA H100 NVL,10,0.184,174.0,7.74
+seq-icm-20000_libero_object_tasks0-1_n40_s6,NVIDIA A100-PCIE-40GB,10,0.282,113.0,7.68
+seq-icm-20000_libero_object_tasks0-1_n40_s7,NVIDIA A100-PCIE-40GB,10,0.284,113.0,7.7
+seq-icm-20000_libero_object_tasks0-1_n40_s8,NVIDIA A100-PCIE-40GB,10,0.282,113.0,7.69
+seq-icm-20000_libero_object_tasks0-1_n40_s9,NVIDIA H100 NVL,10,0.182,176.0,7.73
+seq-icmw-20000_libero_object_tasks0-1_n10_s0,NVIDIA A100-PCIE-40GB,10,0.282,114.0,7.63
+seq-icmw-20000_libero_object_tasks0-1_n10_s1,NVIDIA A100-PCIE-40GB,10,0.29,110.0,7.7
+seq-icmw-20000_libero_object_tasks0-1_n10_s2,NVIDIA H100 NVL,10,0.185,173.0,7.71
+seq-icmw-20000_libero_object_tasks0-1_n10_s3,NVIDIA H100 NVL,10,0.182,175.0,7.68
+seq-icmw-20000_libero_object_tasks0-1_n10_s4,NVIDIA H100 NVL,10,0.189,169.0,7.7
+seq-icmw-20000_libero_object_tasks0-1_n10_s5,NVIDIA H100 NVL,10,0.186,172.0,7.69
+seq-icmw-20000_libero_object_tasks0-1_n10_s6,NVIDIA H100 NVL,10,0.186,172.0,7.7
+seq-icmw-20000_libero_object_tasks0-1_n10_s7,NVIDIA H100 NVL,10,0.186,172.0,7.7
+seq-icmw-20000_libero_object_tasks0-1_n10_s8,NVIDIA A100-PCIE-40GB,10,0.286,112.0,7.66
+seq-icmw-20000_libero_object_tasks0-1_n10_s9,NVIDIA H100 NVL,10,0.188,170.0,7.7
+seq-icmw-20000_libero_object_tasks0-1_n25_s0,NVIDIA H100 NVL,10,0.179,179.0,7.73
+seq-icmw-20000_libero_object_tasks0-1_n25_s1,NVIDIA H100 NVL,10,0.181,177.0,7.74
+seq-icmw-20000_libero_object_tasks0-1_n25_s2,NVIDIA H100 NVL,10,0.179,179.0,7.74
+seq-icmw-20000_libero_object_tasks0-1_n25_s3,NVIDIA H100 NVL,10,0.184,174.0,7.71
+seq-icmw-20000_libero_object_tasks0-1_n25_s4,NVIDIA H100 NVL,10,0.184,173.0,7.72
+seq-icmw-20000_libero_object_tasks0-1_n25_s5,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.68
+seq-icmw-20000_libero_object_tasks0-1_n25_s6,NVIDIA H100 NVL,10,0.183,175.0,7.73
+seq-icmw-20000_libero_object_tasks0-1_n25_s7,NVIDIA H100 NVL,10,0.187,171.0,7.72
+seq-icmw-20000_libero_object_tasks0-1_n25_s8,NVIDIA H100 NVL,10,0.182,176.0,7.71
+seq-icmw-20000_libero_object_tasks0-1_n25_s9,NVIDIA H100 NVL,10,0.182,176.0,7.72
+seq-icmw-20000_libero_object_tasks0-1_n40_s0,NVIDIA A100-PCIE-40GB,10,0.284,113.0,7.69
+seq-icmw-20000_libero_object_tasks0-1_n40_s1,NVIDIA A100-PCIE-40GB,10,0.283,113.0,7.66
+seq-icmw-20000_libero_object_tasks0-1_n40_s2,NVIDIA H100 NVL,10,0.181,177.0,7.74
+seq-icmw-20000_libero_object_tasks0-1_n40_s3,NVIDIA H100 NVL,10,0.18,177.0,7.74
+seq-icmw-20000_libero_object_tasks0-1_n40_s4,NVIDIA H100 NVL,10,0.182,176.0,7.74
+seq-icmw-20000_libero_object_tasks0-1_n40_s5,NVIDIA H100 NVL,10,0.18,178.0,7.74
+seq-icmw-20000_libero_object_tasks0-1_n40_s6,NVIDIA A100-PCIE-40GB,10,0.284,112.0,7.68
+seq-icmw-20000_libero_object_tasks0-1_n40_s7,NVIDIA A100-PCIE-40GB,10,0.284,113.0,7.7
+seq-icmw-20000_libero_object_tasks0-1_n40_s8,NVIDIA H100 NVL,10,0.181,177.0,7.74
+seq-icmw-20000_libero_object_tasks0-1_n40_s9,NVIDIA A100-PCIE-40GB,10,0.284,113.0,7.68
+seq-random-20000_libero_object_tasks0-1_n10_s0,NVIDIA A100-PCIE-40GB,10,0.288,111.0,7.63
+seq-random-20000_libero_object_tasks0-1_n10_s1,NVIDIA A100-PCIE-40GB,10,0.283,113.0,7.7
+seq-random-20000_libero_object_tasks0-1_n10_s2,NVIDIA A100-PCIE-40GB,10,0.286,112.0,7.66
+seq-random-20000_libero_object_tasks0-1_n10_s3,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.63
+seq-random-20000_libero_object_tasks0-1_n10_s4,NVIDIA A100-PCIE-40GB,10,0.283,113.0,7.65
+seq-random-20000_libero_object_tasks0-1_n10_s5,NVIDIA H100 PCIe,10,0.173,184.0,7.69
+seq-random-20000_libero_object_tasks0-1_n10_s6,NVIDIA H100 NVL,10,0.185,173.0,7.7
+seq-random-20000_libero_object_tasks0-1_n10_s7,NVIDIA H100 NVL,10,0.186,172.0,7.71
+seq-random-20000_libero_object_tasks0-1_n10_s8,NVIDIA H100 NVL,10,0.185,173.0,7.71
+seq-random-20000_libero_object_tasks0-1_n10_s9,NVIDIA H100 NVL,10,0.188,170.0,7.7
+seq-random-20000_libero_object_tasks0-1_n25_s0,NVIDIA A100-PCIE-40GB,10,0.282,114.0,7.69
+seq-random-20000_libero_object_tasks0-1_n25_s1,NVIDIA H100 NVL,10,0.181,177.0,7.73
+seq-random-20000_libero_object_tasks0-1_n25_s2,NVIDIA A100-PCIE-40GB,10,0.279,115.0,7.69
+seq-random-20000_libero_object_tasks0-1_n25_s3,NVIDIA A100-PCIE-40GB,10,0.283,113.0,7.67
+seq-random-20000_libero_object_tasks0-1_n25_s4,NVIDIA A100-PCIE-40GB,10,0.282,113.0,7.68
+seq-random-20000_libero_object_tasks0-1_n25_s5,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.69
+seq-random-20000_libero_object_tasks0-1_n25_s6,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.69
+seq-random-20000_libero_object_tasks0-1_n25_s7,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.67
+seq-random-20000_libero_object_tasks0-1_n25_s8,NVIDIA A100-PCIE-40GB,10,0.285,112.0,7.67
+seq-random-20000_libero_object_tasks0-1_n25_s9,NVIDIA A100-PCIE-40GB,10,0.282,114.0,7.68
+seq-random-20000_libero_object_tasks0-1_n40_s0,NVIDIA H100 NVL,10,0.182,175.0,7.74
+seq-random-20000_libero_object_tasks0-1_n40_s1,NVIDIA A100-PCIE-40GB,10,0.282,113.0,7.66
+seq-random-20000_libero_object_tasks0-1_n40_s2,NVIDIA H100 NVL,10,0.179,178.0,7.74
+seq-random-20000_libero_object_tasks0-1_n40_s3,NVIDIA A100-PCIE-40GB,10,0.283,113.0,7.69
+seq-random-20000_libero_object_tasks0-1_n40_s4,NVIDIA H100 NVL,10,0.181,177.0,7.74
+seq-random-20000_libero_object_tasks0-1_n40_s5,NVIDIA H100 NVL,10,0.179,178.0,7.74
+seq-random-20000_libero_object_tasks0-1_n40_s6,NVIDIA A100-PCIE-40GB,10,0.288,111.0,7.68
+seq-random-20000_libero_object_tasks0-1_n40_s7,NVIDIA H100 NVL,10,0.183,175.0,7.75
+seq-random-20000_libero_object_tasks0-1_n40_s8,NVIDIA A100-PCIE-40GB,10,0.287,112.0,7.69
+seq-random-20000_libero_object_tasks0-1_n40_s9,NVIDIA H100 NVL,10,0.181,177.0,7.73
