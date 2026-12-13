@@ -88,7 +88,7 @@ H1 is "exploration data adds value to SmolVLA fine-tuning". Planned falsifiers a
    - mix < demos-10k: exploration frames actively hurt (negative transfer).
    - mix > demos-10k: they carry some value that dilution hides.
 2. *Dose-response* (mixing-ratio ablation, done): if harm grows with the exploration share, that
-   supports dilution or harm. Seen: at 10% exploration, results return to the demos-only level.
+   supports dilution or harm. Seen: smaller shares hurt less, but even 10% stays below demos only (66 and 64% vs 78% at 10 demos).
 3. *Action predictability* (`exploration_stats.py`): if the actions cannot be predicted from the
    observation (held-out R² ≤ 0), the BC loss cannot extract an observation-to-action mapping
    from them. Measured: R² ≤ 0.01 for every random and ICM collection, against +0.42 for the demos. Only 11 to 18% of exploration frames come within 3 cm of anywhere the demos go.
@@ -128,12 +128,12 @@ a SmolVLA fine-tune the default way costs up to 19 pts, so don't do it.
 
 | Test | Result (points, 95% t-interval, 30 pairs) | Verdict against the criterion |
 |---|---|---|
-| Exploration co-trained vs demos only | random −11.9 / −9.3, ICM −9.6 / −11.5, trained ICM −23.7 / −12.3 (5k / 20k); all exclude 0 | H1 rejected: exploration never helps through BC |
+| Exploration co-trained vs demos only | random −11.9 / −9.3, ICM −9.6 / −11.5, trained ICM −23.7 / −12.3 (5k / 20k); all pooled intervals exclude 0, per cell 11 of 18 (all 6 at 10 demos) | H1 rejected: exploration never helps through BC |
 | Dilution control: demos 10k vs 20k steps | +0.1 [−1.7, +2.0] | Practically zero (inside ±5) |
 | Mixes vs demos 10k (matched exposure) | −9.4 to −12.0, all exclude 0 | Active harm, not dilution |
 | Exploration first, then demos, vs demos 10k | random −4.0 [−9.1, +1.2], ICM −11.3, trained ICM −7.5 | Exploration pretraining through BC does not help |
-| ICM vs random | +2.3 [−4.4, +8.9] / −2.3 [−7.0, +2.4] | H2 rejected: no source effect |
-| Trained ICM vs random | −11.8 [−18.2, −5.4] / −3.0 [−9.1, +3.0] | Trained curiosity is not better |
+| ICM vs random | +2.3 [−4.4, +8.9] / −2.3 [−7.0, +2.4] | H2 not supported; equivalence not shown (intervals exceed ±5) |
+| Trained ICM vs random | −11.8 [−18.2, −5.4] / −3.0 [−9.1, +3.0] | Trained curiosity is not better, and is worse at 5k |
 | Collection level (5k, 3 collections, seeds 0-2) | random −12.2 ± 6.5, ICM −7.8 ± 3.6, trained ICM −12.9 ± 14.2 vs demos | Method gaps are inside the between-collection spread; 8 of 9 collections below demos |
 | Mixing share 10 / 25 / 50% | no share reaches demos only; 10% is closest | Smaller shares hurt less |
 | Evaluation protocol (n_action_steps 50 vs 10) | +18 to +38 for every policy; seed std halved | The open-loop ICM effect (+12 / −13) was an artifact |

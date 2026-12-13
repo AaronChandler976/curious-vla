@@ -26,10 +26,11 @@ All 464 fine-tunes are finished. Each is scored on 100 rollouts, replanning ever
   | ICM | −9.6 | −11.5 |
   | trained ICM | −23.7 | −12.3 |
 
-  All six 95% intervals exclude zero.
+  All six pooled 95% intervals exclude zero. The harm is concentrated at 10 demos (all six cells exclude zero); at 25 and 40 demos only 5 of 12 do.
+- **Value per unit of data:** every mix is worth fewer demos than it contains. At 40 demos/task, + 5k random steps performs like about 26 demos of demos-only training, + 5k trained-ICM steps like about 12 (demonstration-equivalent table in the report).
 - **It is active harm, not dilution.** Demos only trained for 10k steps (the demo exposure of a 50% mix) matches 20k steps (+0.1), yet every mix is 9 to 12 points below it.
 - **Exploration first, then demos, doesn't help either:** −4.0 (random), −11.3 (ICM) and −7.5 (trained ICM) vs demos at 10k steps.
-- **The source doesn't matter.** ICM vs random is +2.3 / −2.3. A trained ICM explorer (265 PPO updates) moves objects in 92–100% of episodes, yet its data is no better than random. Independent re-collections of one method differ by up to 29 points.
+- **No curiosity explorer beat random.** ICM vs random is +2.3 [−4.4, +8.9] / −2.3 [−7.0, +2.4]: inconclusive by the ±5-point equivalence rule, not a proven null. A trained ICM explorer (265 PPO updates) moves objects in 92–100% of episodes, yet its data is no better than random, and at 5k steps it is worse (−11.8). Independent re-collections of one method differ by up to 29 points.
 - **Why:** SmolVLA fine-tunes only its action expert (the VLM is frozen), and exploration actions are not predictable from observations (held-out R² ≤ 0.01 vs 0.42 for demos; `hpc/exploration_stats.py`).
 - **Evaluation note:** executing each 50-action chunk open loop (the checkpoint default) scored 18 to 38 points lower, doubled the seed noise, and produced a spurious ICM-vs-random effect (+12 / −13). The official `smolvla_libero` checkpoint goes from 64% to 82% on these tasks when replanning every 10 actions.
 
