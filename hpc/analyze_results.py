@@ -56,6 +56,8 @@ def load(runs: Path, eval_dir: str = "eval") -> tuple[pd.DataFrame, float | None
         m = NAME.match(p.parent.parent.name)
         if not m:
             continue
+        if m["method"] and m["method"] not in ("random", "icm", "icmw"):
+            continue   # December controls (pnoise, rsmall, otherdemos, _v variants): hpc/analyze_controls.py
         d = json.loads(p.read_text())
         per_task = {t["task_id"]: (t["n_success"], t["n_episodes"]) for t in d.get("per_task", [])}
         o = d["overall"]

@@ -138,6 +138,8 @@ python3 hpc/summarize_results.py "$RUNS_DIR" > /dev/null 2>&1
 if [[ -x "$PACKED_ENV_DIR/bin/python" ]]; then
   "$PACKED_ENV_DIR/bin/python" hpc/analyze_results.py "$RUNS_DIR" > /dev/null 2>&1 || echo "analysis failed"
   "$PACKED_ENV_DIR/bin/python" hpc/analyze_results.py "$RUNS_DIR" --eval-dir eval_nas10 --out "$RUNS_DIR/analysis_nas10" > /dev/null 2>&1 || echo "analysis (nas10) failed"
+  # December controls; desktop runs' eval folders are copied into runs/desktop/ by the desktop.
+  "$PACKED_ENV_DIR/bin/python" hpc/analyze_controls.py "$RUNS_DIR" "$RUNS_DIR/desktop" --out "$RUNS_DIR/analysis_controls" > /dev/null 2>&1 || echo "analysis (controls) failed"
 fi
 total=$(grep -cvE '^\s*(#|$)' "$PLAN")
 running=$(squeue -u "$USER" -h -t R | wc -l)
