@@ -565,3 +565,19 @@ mix pnoise 5000 25 1 1
 mix rsmall 5000 25 1 1
 mix pnoise 5000 25 2 2
 mix rsmall 5000 25 2 2
+# Added Dec 14 morning (cluster free, deadline allows): three more seeds for the borderline controls.
+mix otherdemos 5 10 6 0
+mix pnoise 5000 10 6 0
+mix rsmall 5000 10 6 0
+mix otherdemos 5 10 7 1
+mix pnoise 5000 10 7 1
+mix rsmall 5000 10 7 1
+mix otherdemos 5 10 8 2
+mix pnoise 5000 10 8 2
+mix rsmall 5000 10 8 2
+mix random 5000 10 3 0 50 noprompt
+mix random 5000 10 3 0 50 ascale
+mix random 5000 10 4 0 50 noprompt
+mix random 5000 10 4 0 50 ascale
+mix random 5000 10 5 0 50 noprompt
+mix random 5000 10 5 0 50 ascale
