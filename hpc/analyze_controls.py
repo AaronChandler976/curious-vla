@@ -59,8 +59,9 @@ def load(dirs: list[Path]) -> pd.DataFrame:
                          "explore_seed": int(m["eseed"] or 0), "success": 100 * o["n_success"] / o["n_episodes"],
                          "source_dir": str(d)})
     df = pd.DataFrame(rows)
+    var = [v if isinstance(v, str) else None for v in df.variant]
     df["label"] = [LABEL.get((m, v), f"{m} {v or ''}".strip()) if m != "demos" else "demos only"
-                   for m, v in zip(df.method, df.variant)]
+                   for m, v in zip(df.method, var)]
     return df
 
 
@@ -167,6 +168,28 @@ def main() -> None:
                          f"equivalence within +-{EQ:.0f} points: TOST p = {p_tost:.3f} "
                          f"({'equivalent' if p_tost < 0.05 else 'not shown'}).")
     (args.out / "summary.md").write_text("\n".join(lines) + "\n")
+
+    # LaTeX rows for the report's controls table (10 demos per task), every number from the runs.
+    def tex_row(name, cell):
+        d = paired(df, cell, demos)
+        lo, hi = ci_t(d)
+        fmt = lambda v: f"${v:+.1f}$".replace("+-", "-")
+        return (f"{name} & {len(cell)} & {cell.success.mean():.1f} & {fmt(d.mean())} "
+                f"[{fmt(lo)}, {fmt(hi)}] \\\\")
+    t = df[df.n_demos == 10]
+    src = lambda m: t[(t.method == m) & t.variant.isna() & (t.explore_steps.isin([5000, 5]))]
+    var = lambda m, v: t[(t.method == m) & (t.variant == v)]
+    tex = [tex_row(f"random, {src('random').explore_seed.nunique()} collections", src("random")),
+           tex_row(f"ICM, {src('icm').explore_seed.nunique()} collections", src("icm")),
+           tex_row("random, small actions", src("rsmall")),
+           tex_row("perturbed demos-only policy", src("pnoise")),
+           tex_row("other-task demos", src("otherdemos")),
+           "\\midrule",
+           tex_row("random, empty instruction", var("random", "noprompt")),
+           tex_row("random, labels $\\times0.25$", var("random", "ascale")),
+           tex_row("random, task instruction", var("random", "taskprompt")),
+           tex_row("other-task demos, ``explore'' label", var("otherdemos", "explprompt"))]
+    (args.out / "controls_table.tex").write_text("\n".join(tex) + "\n")
     print("\n".join(lines))
 
 
