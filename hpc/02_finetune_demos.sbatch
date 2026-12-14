@@ -65,7 +65,14 @@ OUT="$RUNS_DIR/$RUN"
 # Hugging Face datasets caches an Arrow copy of every dataset it loads (~3.5 GB per run); 464 runs
 # left 1.6 TB in ~/.cache/huggingface/datasets and filled the home quota. Keep this run's cache
 # in its own folder and delete it at the end.
-export HF_DATASETS_CACHE="$RUNS_DIR/hfcache/$RUN"
+# Since Dec 13 2026 the home quota is ~500 GB, so per-job scratch (this cache and the built
+# training dataset, ~7 GB together) goes to node-local /tmp when it has room.
+SCRATCH="$RUNS_DIR/scratch/$RUN"
+TMP_FREE_KB=$(df -Pk /tmp 2>/dev/null | awk 'NR==2{print $4}')
+if (( ${TMP_FREE_KB:-0} > 40000000 )); then SCRATCH="/tmp/cvla-$USER-${SLURM_JOB_ID:-$$}"; fi
+mkdir -p "$SCRATCH"
+echo "Scratch: $SCRATCH"
+export HF_DATASETS_CACHE="$SCRATCH/hf_datasets"
 
 DATA_ROOT=$(dataset_root)
 # smolvla_base with LIBERO's features in its config (see make_base_policy.py).
@@ -104,7 +111,7 @@ case "$VARIANT" in
   ascale) BUILD_ARGS+=(--explore-action-scale 0.25) ;;
   *) echo "ERROR: unknown VARIANT $VARIANT" >&2; exit 1 ;;
 esac
-TRAIN_DATA="$RUNS_DIR/traindata/$RUN"
+TRAIN_DATA="$SCRATCH/traindata"
 if [[ ! -f "$TRAIN_DATA/verified" ]]; then
   python hpc/build_dataset.py --demo-root "$DATA_ROOT" --selection "$SELECTION" "${BUILD_ARGS[@]}" --out "$TRAIN_DATA"
   python hpc/verify_training_data.py --root "$TRAIN_DATA" --selection "$SELECTION" --policy-dir "$BASE_DIR"
@@ -120,7 +127,7 @@ if [[ "$TRAIN_MODE" == seq ]]; then
   [[ -n "$EXPLORE_METHOD" ]] || { echo "ERROR: TRAIN_MODE=seq needs EXPLORE_METHOD" >&2; exit 1; }
   EXPLORE_ROOT="$RUNS_DIR/exploration/${EXPLORE_METHOD}_${LIBERO_SUITE}_tasks${LIBERO_TASK_IDS//,/-}${ESUFFIX}"
   [[ -f "$EXPLORE_ROOT/exploration_log.json" ]] || { echo "ERROR: no exploration data at $EXPLORE_ROOT" >&2; exit 1; }
-  PRE_DATA="$RUNS_DIR/traindata/${RUN}_stage1"
+  PRE_DATA="$SCRATCH/traindata_stage1"
   PRE_OUT="$RUNS_DIR/${RUN}_stage1"
   if [[ ! -f "$PRE_DATA/verified" ]]; then
     python hpc/build_dataset.py --demo-root "$DATA_ROOT" --selection "$SELECTION" --explore-root "$EXPLORE_ROOT" \
@@ -163,7 +170,7 @@ run_gpu "$SELF" lerobot-train \
   "${DATA_ARGS[@]}" \
   --batch_size="$BATCH_SIZE" \
   --steps="$TRAIN_STEPS" \
-  --save_freq=5000 \
+  --save_freq="${SAVE_FREQ:-5000}" \
   --env_eval_freq=0 \
   --seed="$SEED" \
   --output_dir="$OUT" \
@@ -202,8 +209,7 @@ fi
 
 # /home is nearly full: keep only the final weights (and the 10k-step weights, for an
 # overfitting check), and drop optimizer states and the training dataset.
-bash hpc/cleanup_run.sh "$OUT"
+KEEP_10K="${KEEP_10K:-1}" bash hpc/cleanup_run.sh "$OUT"
 [[ "$TRAIN_MODE" == seq ]] && bash hpc/cleanup_run.sh "$PRE_OUT"
-rm -rf "$TRAIN_DATA" "$HF_DATASETS_CACHE"
-[[ "$TRAIN_MODE" == seq ]] && rm -rf "$PRE_DATA"
+rm -rf "$SCRATCH"
 echo "Done: $OUT"

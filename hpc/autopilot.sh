@@ -45,7 +45,7 @@ n_fails() {
   echo "$n"
 }
 
-submitted=0; done_n=0; queued=0; stuck=()
+submitted=0; done_n=0; queued=0; desk=0; stuck=()
 declare -A COLLECT_DEP
 CID=""
 ensure_collect() {  # ensure_collect METHOD ESEED: sets CID to the collection job to wait for ("" if the data exists)
@@ -71,8 +71,10 @@ ensure_collect() {  # ensure_collect METHOD ESEED: sets CID to the collection jo
   CID=$c
 }
 
+lineno=0
 while read -r kind a b c d e f g <&3; do
   [[ -z "$kind" || "$kind" == \#* ]] && continue
+  lineno=$((lineno + 1))
   dep=()
   if [[ "$kind" == demos ]]; then
     n=$a; s=$b; st=${c:-20000}; tsuf=""; [[ "$st" != 20000 ]] && tsuf="_t$st"
@@ -90,6 +92,8 @@ while read -r kind a b c d e f g <&3; do
     echo "unknown plan line: $kind $a $b $c $d $e $f $g" >&2; continue
   fi
   if [[ -f "$RUNS_DIR/$run/eval/eval_info.json" ]]; then done_n=$((done_n + 1)); continue; fi
+  # Lines also in hpc/plan_desktop.txt are trained on the desktop and copied into runs/ later.
+  if grep -qxF "$kind $a $b $c $d${e:+ $e}${f:+ $f}${g:+ $g}" hpc/plan_desktop.txt 2>/dev/null; then desk=$((desk + 1)); continue; fi
   if [[ -n "$(queued_id "$run")" ]]; then queued=$((queued + 1)); continue; fi
   if (( $(n_fails "$run") >= MAX_FAILS )); then stuck+=("$run"); continue; fi
   if [[ ( "$kind" == mix || "$kind" == seq ) && "$m" != otherdemos ]]; then
@@ -99,6 +103,8 @@ while read -r kind a b c d e f g <&3; do
   if [[ -d "$RUNS_DIR/$run" && ! -d "$RUNS_DIR/$run/checkpoints/last" ]]; then
     mv "$RUNS_DIR/$run" "$RUNS_DIR/$run.failed-$(date +%Y%m%d-%H%M%S)"
   fi
+  # December runs (plan lines after the original 464): only the final checkpoint is written and kept.
+  (( lineno > 464 )) && vars+=(SAVE_FREQ=20000 KEEP_10K=0)
   j=$(env "${vars[@]}" sbatch --parsable --job-name="$run" "${GPU[@]}" ${dep[@]+"${dep[@]}"} hpc/02_finetune_demos.sbatch) &&
     { echo "$(date '+%F %T') submitted $run as $j"; submitted=$((submitted + 1)); }
 done 3< "$PLAN"
@@ -135,7 +141,7 @@ if [[ -x "$PACKED_ENV_DIR/bin/python" ]]; then
 fi
 total=$(grep -cvE '^\s*(#|$)' "$PLAN")
 running=$(squeue -u "$USER" -h -t R | wc -l)
-line="$(date '+%F %T') plan $total: done $done_n, queued $queued (running $running), submitted $submitted, needs a look ${#stuck[@]}"
+line="$(date '+%F %T') plan $total: done $done_n, queued $queued (running $running), submitted $submitted, on desktop $desk, needs a look ${#stuck[@]}"
 echo "$line" | tee -a runs/logs/autopilot.log
 for x in "${stuck[@]+"${stuck[@]}"}"; do echo "  needs a look: $x" | tee -a runs/logs/autopilot.log; done
 [[ $done_n -eq $total ]] && echo "$(date '+%F %T') PLAN COMPLETE" | tee -a runs/logs/autopilot.log

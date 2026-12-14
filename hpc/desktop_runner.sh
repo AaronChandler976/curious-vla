@@ -26,8 +26,11 @@ while true; do
   IFS='|' read -r run m bud n s es pct var <<<"$next"
   echo "$(date '+%F %T') start $run"
   mkdir -p "$RUNS_DIR/logs"
+  # Run a copy of the job script, as Slurm does: bash reads a script while it runs, so editing
+  # hpc/02_finetune_demos.sbatch during a run would otherwise change the running job.
+  job="$RUNS_DIR/logs/$run-desktop.sbatch"; cp hpc/02_finetune_demos.sbatch "$job"
   if env EXPLORE_METHOD=$m EXPLORE_STEPS=$bud N_DEMOS=$n SEED=$s EXPLORE_SEED=$es EXPLORE_PCT=$pct VARIANT=$var \
-       bash hpc/02_finetune_demos.sbatch > "$RUNS_DIR/logs/$run-desktop.out" 2>&1 &&
+       bash "$job" > "$RUNS_DIR/logs/$run-desktop.out" 2>&1 &&
      [[ -f "$RUNS_DIR/$run/eval_nas10/eval_info.json" ]]; then
     echo "$(date '+%F %T') done $run"
   else

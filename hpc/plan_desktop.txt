@@ -3,3 +3,6 @@ mix otherdemos 5 10 0 0
 mix pnoise 5000 10 0 0
 mix otherdemos 5 10 1 1
 mix pnoise 5000 10 1 1
+mix random 5000 10 0 0 50 taskprompt
+mix random 5000 10 0 0 50 noprompt
+mix rsmall 5000 10 0 0
