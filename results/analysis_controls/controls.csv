@@ -1,0 +1,11 @@
+condition,n_demos,runs,collections,mean,std,demos_mean_same_seeds,diff_vs_demos,ci95_t,ci95_boot,p_paired_t,diff_vs_plain_random,ci95_vs_random
+other-task demos (positive control),10,10,3,81.1,6.0,78.2,2.9,-6.0 to +11.8,-4.0 to +10.4,0.482,,
+other-task demos (positive control),25,3,3,85.0,2.6,82.7,2.3,-7.7 to +12.4,+0.0 to +7.0,0.423,,
+"other-task demos, labelled 'explore the scene'",10,3,3,74.0,19.7,73.0,1.0,-16.4 to +18.4,-6.0 to +8.0,0.828,,
+perturbed demos-only policy,10,10,3,72.0,12.8,78.2,-6.2,-15.9 to +3.5,-14.6 to +1.2,0.181,,
+perturbed demos-only policy,25,3,3,69.0,14.2,82.7,-13.7,-58.8 to +31.5,-34.0 to +1.0,0.323,,
+"random, actions rescaled x0.25",10,6,1,74.0,8.3,75.2,-1.2,-13.8 to +11.5,-10.3 to +7.3,0.822,5.0,-6.4 to +16.4
+"random, empty instruction",10,6,1,56.3,10.7,75.2,-18.8,-27.3 to -10.3,-25.3 to -13.8,0.002,-12.7,-21.8 to -3.5
+"random, labelled with the task instruction",10,3,1,0.0,0.0,73.0,-73.0,-118.2 to -27.8,-84.0 to -52.0,0.02,-59.3,-91.0 to -27.7
+"random, small actions (x0.25)",10,9,3,75.2,4.8,76.7,-1.4,-9.8 to +6.9,-7.4 to +5.8,0.7,,
+"random, small actions (x0.25)",25,3,3,86.7,6.4,82.7,4.0,-17.2 to +25.2,-5.0 to +12.0,0.503,,
