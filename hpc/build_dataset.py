@@ -15,6 +15,14 @@ output's metadata is consistent by construction.
   fraction f of all frames at every budget (half by default); k = 1 with no exploration. Each demo's instruction must match the LIBERO language in --selection.
 - Exploration: the episodes from the start of the run up to --budget env steps (the 5k
   condition is the first 5k steps of the same run as the 20k condition).
+- --other-selection: real demos of other tasks (a selection file from select_episodes.py) take the
+  place of the exploration episodes, with their own instructions: the positive control for the
+  mixing channel. Same demo repetition rule, so they are also a fraction f of the frames.
+- --explore-task TEXT: write every exploration frame with this instruction instead of its own
+  (instruction ablation: "" or "explore the scene"); --explore-task-from-scene writes each
+  exploration episode with the instruction of the task whose scene it was collected in.
+- --explore-action-scale S: multiply the six arm dimensions of every exploration action by S
+  (action-magnitude control; the gripper dimension is left alone).
 - --explore-only: only the exploration episodes (stage 1 of the two-stage "seq" condition).
 - Normalization: meta/stats.json is replaced by the full demo dataset's stats, which is what
   training on the demo dataset directly would use, so every condition normalizes identically.
@@ -98,6 +106,13 @@ def main() -> None:
     p.add_argument("--budget", type=int, default=0, help="exploration env steps to use")
     p.add_argument("--explore-frac", type=float, default=0.5,
                    help="target fraction of exploration frames in the mix (demos are repeated to reach it)")
+    p.add_argument("--other-selection", type=Path, default=None,
+                   help="selection of other-task demos to use in place of exploration data (positive control)")
+    p.add_argument("--explore-task", default=None, help="instruction for every exploration frame (default: its own)")
+    p.add_argument("--explore-task-from-scene", action="store_true",
+                   help="label each exploration episode with the instruction of its scene's task")
+    p.add_argument("--explore-action-scale", type=float, default=1.0,
+                   help="scale of the six arm dimensions of exploration actions")
     p.add_argument("--explore-only", action="store_true",
                    help="write only the exploration episodes (stage 1 of the two-stage condition); demo stats still used")
     p.add_argument("--out", type=Path, required=True)
@@ -137,6 +152,29 @@ def main() -> None:
                 raise SystemExit(f"exploration feature {k} = {ev} does not match the demos' {v}")
         explore_tasks = read_tasks(args.explore_root)
         explore_rows = read_episodes(args.explore_root, explore_eps, columns)
+    explore_src = args.explore_root
+    if args.other_selection is not None:
+        if args.explore_root is not None:
+            raise SystemExit("--other-selection replaces --explore-root; give one of them")
+        osel = json.loads(args.other_selection.read_text())
+        oexp = {int(e): t["language"] for t in osel["tasks"].values() for e in t["episodes"]}
+        if set(oexp) & set(expected):
+            raise SystemExit("--other-selection overlaps the task demos")
+        explore_eps = sorted(oexp)
+        explore_tasks = demo_tasks
+        explore_rows = read_episodes(args.demo_root, explore_eps, columns)
+        for e in explore_eps:
+            got = {demo_tasks[int(i)] for i in explore_rows[e]["task_index"]}
+            if {norm(t) for t in got} != {norm(oexp[e])}:
+                raise SystemExit(f"other-task demo {e}: instruction {got}, expected '{oexp[e]}'")
+        explore_src = args.demo_root
+        log = {"method": "otherdemos", "episodes_log": []}
+    scene_task = {}
+    if args.explore_task_from_scene:
+        if log is None or not log.get("episodes_log"):
+            raise SystemExit("--explore-task-from-scene needs exploration data with an episodes_log")
+        lang = {int(t): v["language"] for t, v in sel["tasks"].items()}
+        scene_task = {e["episode"]: lang[int(e["task_id"])] for e in log["episodes_log"]}
 
     D = sum(len(demo_rows[e]["frame_index"]) for e in demo_eps)
     E = sum(len(explore_rows[e]["frame_index"]) for e in explore_eps)
@@ -156,22 +194,28 @@ def main() -> None:
                                 image_writer_threads=args.writer_threads)
     sources = []
 
-    def write(rows: dict, tasks: dict, src_root: Path, src_ep: int, kind: str) -> None:
+    def write(rows: dict, tasks: dict, src_root: Path, src_ep: int, kind: str,
+              task: str | None = None, ascale: float = 1.0) -> None:
         n = len(rows["frame_index"])
         for i in range(n):
             frame = {key: to_array(rows[key][i], features[key]) for key in data_keys}
-            frame["task"] = tasks[int(rows["task_index"][i])]
+            if ascale != 1.0:
+                frame["action"] = frame["action"].copy()
+                frame["action"][:6] *= ascale
+            frame["task"] = tasks[int(rows["task_index"][i])] if task is None else task
             out.add_frame(frame)
         out.save_episode()
         sources.append({"kind": kind, "root": str(src_root), "episode": int(src_ep), "length": n,
-                        "task": tasks[int(rows["task_index"][0])]})
+                        "task": tasks[int(rows["task_index"][0])] if task is None else task,
+                        "task_override": task is not None, "action_scale": ascale})
 
     for rep in range(k):
         for e in demo_eps:
             write(demo_rows[e], demo_tasks, args.demo_root, e, "demo")
         print(f"demos written {rep + 1}/{k}", file=sys.stderr, flush=True)
     for e in explore_eps:
-        write(explore_rows[e], explore_tasks, args.explore_root, e, "explore")
+        task = scene_task.get(e) if args.explore_task_from_scene else args.explore_task
+        write(explore_rows[e], explore_tasks, explore_src, e, "explore", task=task, ascale=args.explore_action_scale)
     out.finalize()
 
     demo_stats = json.loads((args.demo_root / "meta" / "stats.json").read_text())
@@ -188,6 +232,9 @@ def main() -> None:
                 "explore_episodes": len(explore_eps), "explore_frames": E,
                 "explore_frac_target": f if log else 0,
                 "explore_only": args.explore_only,
+                "explore_task": ("<scene task>" if args.explore_task_from_scene else args.explore_task),
+                "explore_action_scale": args.explore_action_scale,
+                "other_selection": str(args.other_selection) if args.other_selection else None,
                 "demo_fraction_of_frames": round(k * D / (k * D + E), 3),
                 "total_frames": k * D + E, "total_episodes": len(sources)}
     (args.out / "mix_info.json").write_text(json.dumps(info_out, indent=2))

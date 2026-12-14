@@ -1,0 +1,5 @@
+# Runs trained on the desktop RTX 5070 Ti (hpc/desktop_runner.sh), same line format as plan.txt.
+mix otherdemos 5 10 0 0
+mix pnoise 5000 10 0 0
+mix otherdemos 5 10 1 1
+mix pnoise 5000 10 1 1

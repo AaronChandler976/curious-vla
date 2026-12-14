@@ -124,7 +124,8 @@ def main() -> None:
         pad = pad.numpy() if pad is not None else np.zeros(chunk, bool)
         for j in range(chunk):
             if fi + j < n:
-                want = to_array(src["action"][fi + j], meta.features["action"])
+                want = to_array(src["action"][fi + j], meta.features["action"]).copy()
+                want[:6] *= s.get("action_scale", 1.0)
                 if pad[j] or not np.allclose(act[j], want, atol=1e-6):
                     problems.append(f"{where}: action chunk step {j} differs from source frame {fi + j}")
                     break
@@ -142,11 +143,12 @@ def main() -> None:
                 problems.append(f"{where}: {k} differs from the source image")
         task = item["task"]
         src_task = raw_tasks[s["root"]][int(src["task_index"][fi])]
-        if norm(task) != norm(src_task):
-            problems.append(f"{where}: instruction '{task}' but source has '{src_task}'")
+        want_task = s["task"] if s.get("task_override") else src_task
+        if norm(task) != norm(want_task):
+            problems.append(f"{where}: instruction '{task}' but expected '{want_task}'")
         if s["kind"] == "demo" and norm(task) != norm(language.get(s["episode"], "")):
             problems.append(f"{where}: instruction '{task}', selected for '{language.get(s['episode'])}'")
-        if s["kind"] == "explore" and norm(task) != norm("explore the scene"):
+        if s["kind"] == "explore" and not s.get("task_override") and norm(task) != norm(s.get("task", src_task)):
             problems.append(f"{where}: exploration frame has instruction '{task}'")
 
     kinds = {}

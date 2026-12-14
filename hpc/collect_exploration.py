@@ -14,7 +14,16 @@ Two exploration sources, run under the same environment-step budget:
            recorded budget is the same as for random and icm; the warm-up's extra env steps are
            reported separately (exploration_log.json: warmup_steps).
 
-Both read the same low-dimensional observation (the 8-D robot state plus the simulator's joint
+  rsmall : random play with small actions: the same as random, but the six arm dimensions are scaled
+           by --action-scale (default 0.25), so action magnitudes are close to the demos' (mean |a|
+           0.16 vs 0.50-0.68 for random and ICM). Tests whether the action-scale mismatch matters.
+  pnoise : a perturbed demos-only policy (a World-Env/DART-style near-task source): a fine-tuned
+           demos-only SmolVLA checkpoint (--policy-path) acts in the task scenes, replanning every
+           --n-action-steps, with Gaussian noise (--noise-std, env units) added to the six arm
+           dimensions of every executed action. Frames are labelled with the task instruction and
+           the executed (noisy) action; an episode ends at task success or --episode-len.
+
+random, icm and icmw read the same low-dimensional observation (the 8-D robot state plus the simulator's joint
 positions, which include every object's pose). Neither sees images or task rewards.
 
 Every env step is recorded with the observation the policy would see in evaluation: LeRobot's
@@ -142,11 +151,56 @@ class RandomExplorer:
 
     def act(self, obs):
         a = self.rng.uniform(-1, 1, self.act_dim)
+        a[:-1] *= getattr(self, "scale", 1.0)
         a[-1] = self.rng.choice([-1.0, 1.0])
         return a, {}
 
     def observe(self, obs, action, next_obs, done, extra):
         return 0.0
+
+
+class PolicyExplorer:
+    """A fine-tuned SmolVLA checkpoint plus Gaussian action noise (method pnoise)."""
+
+    def __init__(self, policy_path, suite, task_ids, noise_std, n_action_steps, rng, device="cuda"):
+        from lerobot.envs.configs import LiberoEnvConfig
+        from lerobot.envs.utils import prepare_canonical_observation
+        from lerobot.policies import make_pre_post_processors
+        from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy
+        from lerobot.processor.converters import policy_output_to_transition, transition_to_policy_action
+
+        self.policy = SmolVLAPolicy.from_pretrained(policy_path)
+        self.policy.config.n_action_steps = n_action_steps
+        self.policy.to(device).eval()
+        self.pre, self.post = make_pre_post_processors(
+            policy_cfg=self.policy.config, pretrained_path=policy_path,
+            preprocessor_overrides={"device_processor": {"device": device}})
+        env_cfg = LiberoEnvConfig(task=suite, task_ids=[int(t) for t in task_ids])
+        self.env_pre, self.env_post = env_cfg.get_env_processors()
+        self._prep, self._to_t, self._to_a = (prepare_canonical_observation, policy_output_to_transition,
+                                              transition_to_policy_action)
+        self.rng, self.noise_std = rng, noise_std
+        self.stats = []
+
+    def reset(self):
+        self.policy.reset(); self.pre.reset(); self.post.reset()
+
+    def act_frame(self, frame, task):
+        batch = {k: np.asarray(v)[None] for k, v in frame.items() if k.startswith("observation.")}
+        obs = self._prep(batch)
+        obs["task"] = [task]
+        obs = self.pre(self.env_pre(obs))
+        with torch.inference_mode():
+            a = self._to_a(self._to_t(self.policy.select_action(obs)))
+        a = self.env_post({"action": self.post(a)})["action"]
+        a = a.to("cpu").numpy()[0].astype(np.float64)
+        # Like the demos: arm dimensions in [-1, 1], gripper exactly -1 or +1 (the policy's gripper
+        # output is continuous, about +-1.05). The recorded action is the one executed.
+        a[:6] = np.clip(a[:6], -1, 1)
+        a[-1] = 1.0 if a[-1] > 0 else -1.0
+        clean = a.copy()
+        a[:6] = np.clip(a[:6] + self.rng.normal(0.0, self.noise_std, 6), -1, 1)
+        return a, clean
 
 
 class ICMExplorer:
@@ -246,7 +300,7 @@ class ICMExplorer:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--method", choices=["random", "icm", "icmw"], required=True)
+    p.add_argument("--method", choices=["random", "icm", "icmw", "rsmall", "pnoise"], required=True)
     p.add_argument("--suite", required=True)
     p.add_argument("--task-ids", required=True)
     p.add_argument("--steps", type=int, required=True, help="total env steps over all tasks")
@@ -256,6 +310,10 @@ def main() -> None:
     p.add_argument("--warmup-steps", type=int, default=None,
                    help="icmw: unrecorded env steps of explorer training before recording (default 150000)")
     p.add_argument("--ent-coef", type=float, default=0.0, help="ICM: PPO entropy bonus")
+    p.add_argument("--action-scale", type=float, default=0.25, help="rsmall: scale of the six arm dimensions")
+    p.add_argument("--policy-path", default=None, help="pnoise: fine-tuned SmolVLA checkpoint dir")
+    p.add_argument("--noise-std", type=float, default=0.1, help="pnoise: Gaussian noise std on the arm dims")
+    p.add_argument("--n-action-steps", type=int, default=10, help="pnoise: actions executed per chunk")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--demo-root", required=True, help="local demo dataset; features and fps are copied from it")
     p.add_argument("--out", type=Path, required=True)
@@ -289,15 +347,53 @@ def main() -> None:
 
     explorer = None
     log, steps, ep, t0 = [], 0, 0, time.time()
+    if args.method == "pnoise":
+        if not args.policy_path:
+            raise SystemExit("--method pnoise needs --policy-path")
+        torch.manual_seed(args.seed)
+        explorer = PolicyExplorer(args.policy_path, args.suite, task_ids, args.noise_std, args.n_action_steps, rng,
+                                  device="cuda" if torch.cuda.is_available() else "cpu")
+        noise_abs = []
+        while steps < args.steps:
+            scene = scenes[ep % len(scenes)]
+            task = scene.env.task_description
+            frame, qpos = scene.reset()
+            explorer.reset()
+            q0 = qpos.copy()
+            ep_len_max = min(args.episode_len, args.steps - steps)
+            max_obj_move, success, n = 0.0, False, 0
+            for t in range(ep_len_max):
+                action, clean = explorer.act_frame(frame, task)
+                noise_abs.append(float(np.abs(action[:6] - clean[:6]).mean()))
+                ds.add_frame({**{k: frame[k] for k in features if k != "action"},
+                              "action": action.astype(np.float32), "task": task})
+                frame, qpos, success = scene.step(action)
+                n += 1
+                max_obj_move = max(max_obj_move, float(np.abs(qpos[9:] - q0[9:]).max()) if len(qpos) > 9 else 0.0)
+                if success:
+                    break
+            ds.save_episode()
+            steps += n
+            log.append({"episode": ep, "task_id": task_ids[ep % len(task_ids)], "length": n,
+                        "env_steps_after": steps, "intrinsic_reward": 0.0,
+                        "max_object_qpos_change": max_obj_move, "task_success_steps": int(success),
+                        "success": bool(success)})
+            ep += 1
+            print(f"[pnoise] episode {ep} task {log[-1]['task_id']} len {n} success {success} steps "
+                  f"{steps}/{args.steps} obj_move {max_obj_move:.3f} ({steps / (time.time() - t0):.1f} steps/s)", flush=True)
+        explorer.stats = [{"mean_abs_noise": float(np.mean(noise_abs)),
+                           "success_rate": float(np.mean([e["success"] for e in log]))}]
     wsteps, wep, wlog = 0, 0, []   # warm-up (icmw): env steps that are not recorded
-    while steps < args.steps:
+    while steps < args.steps:  # random, rsmall, icm, icmw (pnoise has filled the budget above)
         warm = wsteps < warmup
         scene = scenes[(wep if warm else ep) % len(scenes)]
         frame, qpos = scene.reset()
         if explorer is None:
             obs_dim = len(frame["observation.state"]) + len(qpos)
-            cls = RandomExplorer if args.method == "random" else ICMExplorer
+            cls = RandomExplorer if args.method in ("random", "rsmall") else ICMExplorer
             explorer = cls(obs_dim, act_dim, rng, rollout=args.rollout, seed=args.seed, ent_coef=args.ent_coef)
+            if args.method == "rsmall":
+                explorer.scale = args.action_scale
         q0 = qpos.copy()
         obs = np.concatenate([frame["observation.state"], qpos])
         if warm:
@@ -353,6 +449,8 @@ def main() -> None:
                "episodes": ep, "hold": args.hold, "episode_len": args.episode_len, "seed": args.seed,
                "seconds": round(time.time() - t0), "warmup_steps": wsteps, "warmup_log": wlog,
                "ent_coef": args.ent_coef, "rollout": args.rollout, "episodes_log": log,
+               "action_scale": args.action_scale if args.method == "rsmall" else 1.0,
+               "policy_path": args.policy_path, "noise_std": args.noise_std if args.method == "pnoise" else None,
                "icm_updates": getattr(explorer, "stats", [])}
     (args.out / "exploration_log.json").write_text(json.dumps(summary, indent=1))
     print(f"wrote {ep} episodes, {steps} steps to {args.out}")
