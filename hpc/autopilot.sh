@@ -45,7 +45,7 @@ n_fails() {
   echo "$n"
 }
 
-submitted=0; done_n=0; queued=0; stuck=()
+submitted=0; done_n=0; queued=0; desk=0; stuck=()
 declare -A COLLECT_DEP
 CID=""
 ensure_collect() {  # ensure_collect METHOD ESEED: sets CID to the collection job to wait for ("" if the data exists)
@@ -59,7 +59,11 @@ ensure_collect() {  # ensure_collect METHOD ESEED: sets CID to the collection jo
   if [[ -z "$c" ]]; then
     if (( $(n_fails "collect-$key") >= MAX_FAILS )); then stuck+=("collect-$key"); return 1; fi
     local tl=(); [[ "$m" == icmw ]] && tl=(--time=12:00:00)   # 150k-step warm-up first
-    c=$(EXPLORE_METHOD=$m EXPLORE_SEED=$es COLLECT_STEPS=20000 sbatch --parsable --job-name="collect-$key" \
+    # Collections added in December (pnoise, rsmall, and the extra random/icm replicates e4+) are
+    # only used at the 5k budget, so they stop at 5000 steps (the first 5k steps are the same).
+    local cs=20000; [[ "$m" == pnoise || "$m" == rsmall ]] || (( es >= 4 )) && cs=5000
+    [[ "$m" == icmw ]] && cs=20000
+    c=$(EXPLORE_METHOD=$m EXPLORE_SEED=$es COLLECT_STEPS=$cs sbatch --parsable --job-name="collect-$key" \
         "${CGPU[@]}" ${tl[@]+"${tl[@]}"} hpc/03_collect.sbatch) || return 1
     echo "$(date '+%F %T') submitted collect-$key as $c"
   fi
@@ -67,8 +71,10 @@ ensure_collect() {  # ensure_collect METHOD ESEED: sets CID to the collection jo
   CID=$c
 }
 
-while read -r kind a b c d e f <&3; do
+lineno=0
+while read -r kind a b c d e f g <&3; do
   [[ -z "$kind" || "$kind" == \#* ]] && continue
+  lineno=$((lineno + 1))
   dep=()
   if [[ "$kind" == demos ]]; then
     n=$a; s=$b; st=${c:-20000}; tsuf=""; [[ "$st" != 20000 ]] && tsuf="_t$st"
@@ -78,23 +84,27 @@ while read -r kind a b c d e f <&3; do
     run="seq-$m-${bud}_${suffix}_n${n}_s${s}${esuf}"
     vars=(TRAIN_MODE=seq EXPLORE_METHOD=$m EXPLORE_STEPS=$bud EXPLORE_SEED=$es N_DEMOS=$n SEED=$s)
   elif [[ "$kind" == mix ]]; then
-    m=$a; bud=$b; n=$c; s=$d; es=${e:-0}; pct=${f:-50}; esuf=""; fsuf=""
-    (( es > 0 )) && esuf="_e$es"; [[ "$pct" != 50 ]] && fsuf="_f$pct"
-    run="mix-$m-${bud}_${suffix}_n${n}_s${s}${esuf}${fsuf}"
-    vars=(EXPLORE_METHOD=$m EXPLORE_STEPS=$bud EXPLORE_SEED=$es EXPLORE_PCT=$pct N_DEMOS=$n SEED=$s)
+    m=$a; bud=$b; n=$c; s=$d; es=${e:-0}; pct=${f:-50}; var=${g:--}; esuf=""; fsuf=""; vsuf=""
+    (( es > 0 )) && esuf="_e$es"; [[ "$pct" != 50 ]] && fsuf="_f$pct"; [[ "$var" != - ]] && vsuf="_v$var"
+    run="mix-$m-${bud}_${suffix}_n${n}_s${s}${esuf}${fsuf}${vsuf}"
+    vars=(EXPLORE_METHOD=$m EXPLORE_STEPS=$bud EXPLORE_SEED=$es EXPLORE_PCT=$pct VARIANT=$var N_DEMOS=$n SEED=$s)
   else
-    echo "unknown plan line: $kind $a $b $c $d $e $f" >&2; continue
+    echo "unknown plan line: $kind $a $b $c $d $e $f $g" >&2; continue
   fi
   if [[ -f "$RUNS_DIR/$run/eval/eval_info.json" ]]; then done_n=$((done_n + 1)); continue; fi
+  # Lines also in hpc/plan_desktop.txt are trained on the desktop and copied into runs/ later.
+  if grep -qxF "$kind $a $b $c $d${e:+ $e}${f:+ $f}${g:+ $g}" hpc/plan_desktop.txt 2>/dev/null; then desk=$((desk + 1)); continue; fi
   if [[ -n "$(queued_id "$run")" ]]; then queued=$((queued + 1)); continue; fi
   if (( $(n_fails "$run") >= MAX_FAILS )); then stuck+=("$run"); continue; fi
-  if [[ "$kind" == mix || "$kind" == seq ]]; then
+  if [[ ( "$kind" == mix || "$kind" == seq ) && "$m" != otherdemos ]]; then
     ensure_collect "$m" "$es" || { stuck+=("$run (no exploration data)"); continue; }
     [[ -n "$CID" ]] && dep=(--dependency=afterok:$CID)
   fi
   if [[ -d "$RUNS_DIR/$run" && ! -d "$RUNS_DIR/$run/checkpoints/last" ]]; then
     mv "$RUNS_DIR/$run" "$RUNS_DIR/$run.failed-$(date +%Y%m%d-%H%M%S)"
   fi
+  # December runs (plan lines after the original 464): only the final checkpoint is written and kept.
+  (( lineno > 464 )) && vars+=(SAVE_FREQ=20000 KEEP_10K=0)
   j=$(env "${vars[@]}" sbatch --parsable --job-name="$run" "${GPU[@]}" ${dep[@]+"${dep[@]}"} hpc/02_finetune_demos.sbatch) &&
     { echo "$(date '+%F %T') submitted $run as $j"; submitted=$((submitted + 1)); }
 done 3< "$PLAN"
@@ -128,10 +138,12 @@ python3 hpc/summarize_results.py "$RUNS_DIR" > /dev/null 2>&1
 if [[ -x "$PACKED_ENV_DIR/bin/python" ]]; then
   "$PACKED_ENV_DIR/bin/python" hpc/analyze_results.py "$RUNS_DIR" > /dev/null 2>&1 || echo "analysis failed"
   "$PACKED_ENV_DIR/bin/python" hpc/analyze_results.py "$RUNS_DIR" --eval-dir eval_nas10 --out "$RUNS_DIR/analysis_nas10" > /dev/null 2>&1 || echo "analysis (nas10) failed"
+  # December controls; desktop runs' eval folders are copied into runs/desktop/ by the desktop.
+  "$PACKED_ENV_DIR/bin/python" hpc/analyze_controls.py "$RUNS_DIR" "$RUNS_DIR/desktop" --out "$RUNS_DIR/analysis_controls" > /dev/null 2>&1 || echo "analysis (controls) failed"
 fi
 total=$(grep -cvE '^\s*(#|$)' "$PLAN")
 running=$(squeue -u "$USER" -h -t R | wc -l)
-line="$(date '+%F %T') plan $total: done $done_n, queued $queued (running $running), submitted $submitted, needs a look ${#stuck[@]}"
+line="$(date '+%F %T') plan $total: done $done_n, queued $queued (running $running), submitted $submitted, on desktop $desk, needs a look ${#stuck[@]}"
 echo "$line" | tee -a runs/logs/autopilot.log
 for x in "${stuck[@]+"${stuck[@]}"}"; do echo "  needs a look: $x" | tee -a runs/logs/autopilot.log; done
 [[ $done_n -eq $total ]] && echo "$(date '+%F %T') PLAN COMPLETE" | tee -a runs/logs/autopilot.log

@@ -1,0 +1,207 @@
+run,method,variant,explore_steps,n_demos,seed,explore_seed,success,source_dir,label
+mix-icm-5000_libero_object_tasks0-1_n10_s0,icm,,5000,10,0,0,63.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s1,icm,,5000,10,1,0,63.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s2,icm,,5000,10,2,0,50.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s3,icm,,5000,10,3,0,46.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s4,icm,,5000,10,4,0,32.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s5,icm,,5000,10,5,0,64.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s6,icm,,5000,10,6,0,68.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s7,icm,,5000,10,7,0,63.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s8,icm,,5000,10,8,0,62.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s9,icm,,5000,10,9,0,49.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s0_e1,icm,,5000,10,0,1,69.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s1_e1,icm,,5000,10,1,1,32.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s2_e1,icm,,5000,10,2,1,80.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s0_e2,icm,,5000,10,0,2,34.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s1_e2,icm,,5000,10,1,2,56.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s2_e2,icm,,5000,10,2,2,45.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s0_e4,icm,,5000,10,0,4,52.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s1_e4,icm,,5000,10,1,4,54.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s0_e5,icm,,5000,10,0,5,47.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s1_e5,icm,,5000,10,1,5,57.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s0_e6,icm,,5000,10,0,6,58.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s1_e6,icm,,5000,10,1,6,43.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s0_e7,icm,,5000,10,0,7,51.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s1_e7,icm,,5000,10,1,7,36.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s0_e8,icm,,5000,10,0,8,58.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s1_e8,icm,,5000,10,1,8,44.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s0_e9,icm,,5000,10,0,9,46.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n10_s1_e9,icm,,5000,10,1,9,31.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s0,icm,,5000,25,0,0,89.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s1,icm,,5000,25,1,0,72.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s2,icm,,5000,25,2,0,87.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s3,icm,,5000,25,3,0,87.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s4,icm,,5000,25,4,0,81.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s5,icm,,5000,25,5,0,56.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s6,icm,,5000,25,6,0,91.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s7,icm,,5000,25,7,0,87.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s8,icm,,5000,25,8,0,66.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s9,icm,,5000,25,9,0,75.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s0_e1,icm,,5000,25,0,1,92.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s1_e1,icm,,5000,25,1,1,62.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s2_e1,icm,,5000,25,2,1,70.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s0_e2,icm,,5000,25,0,2,84.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s1_e2,icm,,5000,25,1,2,78.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n25_s2_e2,icm,,5000,25,2,2,84.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s0,icm,,5000,40,0,0,81.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s1,icm,,5000,40,1,0,92.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s2,icm,,5000,40,2,0,92.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s3,icm,,5000,40,3,0,88.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s4,icm,,5000,40,4,0,83.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s5,icm,,5000,40,5,0,94.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s6,icm,,5000,40,6,0,85.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s7,icm,,5000,40,7,0,87.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s8,icm,,5000,40,8,0,88.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s9,icm,,5000,40,9,0,86.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s0_e1,icm,,5000,40,0,1,87.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s1_e1,icm,,5000,40,1,1,88.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s2_e1,icm,,5000,40,2,1,91.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s0_e2,icm,,5000,40,0,2,84.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s1_e2,icm,,5000,40,1,2,79.0,hpc,ICM
+mix-icm-5000_libero_object_tasks0-1_n40_s2_e2,icm,,5000,40,2,2,82.0,hpc,ICM
+demos_libero_object_tasks0-1_n10_s0,demos,,0,10,0,0,52.0,hpc,demos only
+demos_libero_object_tasks0-1_n10_s1,demos,,0,10,1,0,83.0,hpc,demos only
+demos_libero_object_tasks0-1_n10_s2,demos,,0,10,2,0,84.0,hpc,demos only
+demos_libero_object_tasks0-1_n10_s3,demos,,0,10,3,0,78.0,hpc,demos only
+demos_libero_object_tasks0-1_n10_s4,demos,,0,10,4,0,70.0,hpc,demos only
+demos_libero_object_tasks0-1_n10_s5,demos,,0,10,5,0,84.0,hpc,demos only
+demos_libero_object_tasks0-1_n10_s6,demos,,0,10,6,0,64.0,hpc,demos only
+demos_libero_object_tasks0-1_n10_s7,demos,,0,10,7,0,86.0,hpc,demos only
+demos_libero_object_tasks0-1_n10_s8,demos,,0,10,8,0,89.0,hpc,demos only
+demos_libero_object_tasks0-1_n10_s9,demos,,0,10,9,0,92.0,hpc,demos only
+demos_libero_object_tasks0-1_n25_s0,demos,,0,25,0,0,87.0,hpc,demos only
+demos_libero_object_tasks0-1_n25_s1,demos,,0,25,1,0,79.0,hpc,demos only
+demos_libero_object_tasks0-1_n25_s2,demos,,0,25,2,0,82.0,hpc,demos only
+demos_libero_object_tasks0-1_n25_s3,demos,,0,25,3,0,77.0,hpc,demos only
+demos_libero_object_tasks0-1_n25_s4,demos,,0,25,4,0,92.0,hpc,demos only
+demos_libero_object_tasks0-1_n25_s5,demos,,0,25,5,0,93.0,hpc,demos only
+demos_libero_object_tasks0-1_n25_s6,demos,,0,25,6,0,78.0,hpc,demos only
+demos_libero_object_tasks0-1_n25_s7,demos,,0,25,7,0,71.0,hpc,demos only
+demos_libero_object_tasks0-1_n25_s8,demos,,0,25,8,0,84.0,hpc,demos only
+demos_libero_object_tasks0-1_n25_s9,demos,,0,25,9,0,90.0,hpc,demos only
+demos_libero_object_tasks0-1_n40_s0,demos,,0,40,0,0,93.0,hpc,demos only
+demos_libero_object_tasks0-1_n40_s1,demos,,0,40,1,0,83.0,hpc,demos only
+demos_libero_object_tasks0-1_n40_s2,demos,,0,40,2,0,89.0,hpc,demos only
+demos_libero_object_tasks0-1_n40_s3,demos,,0,40,3,0,93.0,hpc,demos only
+demos_libero_object_tasks0-1_n40_s4,demos,,0,40,4,0,89.0,hpc,demos only
+demos_libero_object_tasks0-1_n40_s5,demos,,0,40,5,0,94.0,hpc,demos only
+demos_libero_object_tasks0-1_n40_s6,demos,,0,40,6,0,89.0,hpc,demos only
+demos_libero_object_tasks0-1_n40_s7,demos,,0,40,7,0,96.0,hpc,demos only
+demos_libero_object_tasks0-1_n40_s8,demos,,0,40,8,0,87.0,hpc,demos only
+demos_libero_object_tasks0-1_n40_s9,demos,,0,40,9,0,88.0,hpc,demos only
+mix-otherdemos-5_libero_object_tasks0-1_n10_s0,otherdemos,,5,10,0,0,80.0,desktop,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n10_s3,otherdemos,,5,10,3,0,77.0,hpc,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n10_s6,otherdemos,,5,10,6,0,81.0,hpc,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n10_s9,otherdemos,,5,10,9,0,93.0,desktop,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n10_s1_e1,otherdemos,,5,10,1,1,87.0,desktop,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n10_s4_e1,otherdemos,,5,10,4,1,78.0,hpc,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n10_s7_e1,otherdemos,,5,10,7,1,72.0,hpc,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n10_s2_e2,otherdemos,,5,10,2,2,86.0,hpc,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n10_s5_e2,otherdemos,,5,10,5,2,78.0,hpc,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n10_s8_e2,otherdemos,,5,10,8,2,79.0,hpc,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n25_s0,otherdemos,,5,25,0,0,87.0,hpc,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n25_s1_e1,otherdemos,,5,25,1,1,86.0,hpc,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n25_s2_e2,otherdemos,,5,25,2,2,82.0,hpc,other-task demos (positive control)
+mix-otherdemos-5_libero_object_tasks0-1_n10_s0_vexplprompt,otherdemos,explprompt,5,10,0,0,53.0,hpc,"other-task demos, labelled 'explore the scene'"
+mix-otherdemos-5_libero_object_tasks0-1_n10_s1_e1_vexplprompt,otherdemos,explprompt,5,10,1,1,77.0,hpc,"other-task demos, labelled 'explore the scene'"
+mix-otherdemos-5_libero_object_tasks0-1_n10_s2_e2_vexplprompt,otherdemos,explprompt,5,10,2,2,92.0,hpc,"other-task demos, labelled 'explore the scene'"
+mix-pnoise-5000_libero_object_tasks0-1_n10_s0,pnoise,,5000,10,0,0,56.0,desktop,perturbed demos-only policy
+mix-pnoise-5000_libero_object_tasks0-1_n10_s3,pnoise,,5000,10,3,0,62.0,hpc,perturbed demos-only policy
+mix-pnoise-5000_libero_object_tasks0-1_n10_s6,pnoise,,5000,10,6,0,56.0,hpc,perturbed demos-only policy
+mix-pnoise-5000_libero_object_tasks0-1_n10_s9,pnoise,,5000,10,9,0,56.0,desktop,perturbed demos-only policy
+mix-pnoise-5000_libero_object_tasks0-1_n10_s1_e1,pnoise,,5000,10,1,1,81.0,desktop,perturbed demos-only policy
+mix-pnoise-5000_libero_object_tasks0-1_n10_s4_e1,pnoise,,5000,10,4,1,86.0,hpc,perturbed demos-only policy
+mix-pnoise-5000_libero_object_tasks0-1_n10_s7_e1,pnoise,,5000,10,7,1,84.0,hpc,perturbed demos-only policy
+mix-pnoise-5000_libero_object_tasks0-1_n10_s2_e2,pnoise,,5000,10,2,2,77.0,hpc,perturbed demos-only policy
+mix-pnoise-5000_libero_object_tasks0-1_n10_s5_e2,pnoise,,5000,10,5,2,82.0,hpc,perturbed demos-only policy
+mix-pnoise-5000_libero_object_tasks0-1_n10_s8_e2,pnoise,,5000,10,8,2,80.0,hpc,perturbed demos-only policy
+mix-pnoise-5000_libero_object_tasks0-1_n25_s0,pnoise,,5000,25,0,0,53.0,hpc,perturbed demos-only policy
+mix-pnoise-5000_libero_object_tasks0-1_n25_s1_e1,pnoise,,5000,25,1,1,80.0,hpc,perturbed demos-only policy
+mix-pnoise-5000_libero_object_tasks0-1_n25_s2_e2,pnoise,,5000,25,2,2,74.0,hpc,perturbed demos-only policy
+mix-random-5000_libero_object_tasks0-1_n10_s0,random,,5000,10,0,0,51.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s1,random,,5000,10,1,0,74.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s2,random,,5000,10,2,0,53.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s3,random,,5000,10,3,0,84.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s4,random,,5000,10,4,0,63.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s5,random,,5000,10,5,0,89.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s6,random,,5000,10,6,0,52.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s7,random,,5000,10,7,0,76.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s8,random,,5000,10,8,0,76.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s9,random,,5000,10,9,0,68.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s0_e1,random,,5000,10,0,1,36.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s1_e1,random,,5000,10,1,1,67.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s2_e1,random,,5000,10,2,1,73.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s0_e3,random,,5000,10,0,3,41.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s1_e3,random,,5000,10,1,3,44.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s2_e3,random,,5000,10,2,3,37.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s0_e4,random,,5000,10,0,4,51.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s1_e4,random,,5000,10,1,4,39.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s0_e5,random,,5000,10,0,5,49.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s1_e5,random,,5000,10,1,5,61.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s0_e6,random,,5000,10,0,6,62.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s1_e6,random,,5000,10,1,6,60.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s0_e7,random,,5000,10,0,7,43.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s1_e7,random,,5000,10,1,7,55.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s0_e8,random,,5000,10,0,8,77.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s1_e8,random,,5000,10,1,8,68.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s0_e9,random,,5000,10,0,9,56.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s1_e9,random,,5000,10,1,9,67.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s0,random,,5000,25,0,0,71.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s1,random,,5000,25,1,0,69.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s2,random,,5000,25,2,0,57.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s3,random,,5000,25,3,0,84.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s4,random,,5000,25,4,0,58.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s5,random,,5000,25,5,0,62.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s6,random,,5000,25,6,0,59.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s7,random,,5000,25,7,0,64.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s8,random,,5000,25,8,0,54.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s9,random,,5000,25,9,0,59.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s0_e1,random,,5000,25,0,1,88.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s1_e1,random,,5000,25,1,1,72.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s2_e1,random,,5000,25,2,1,80.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s0_e3,random,,5000,25,0,3,75.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s1_e3,random,,5000,25,1,3,63.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n25_s2_e3,random,,5000,25,2,3,68.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s0,random,,5000,40,0,0,88.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s1,random,,5000,40,1,0,85.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s2,random,,5000,40,2,0,93.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s3,random,,5000,40,3,0,83.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s4,random,,5000,40,4,0,84.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s5,random,,5000,40,5,0,83.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s6,random,,5000,40,6,0,87.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s7,random,,5000,40,7,0,54.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s8,random,,5000,40,8,0,94.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s9,random,,5000,40,9,0,85.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s0_e1,random,,5000,40,0,1,88.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s1_e1,random,,5000,40,1,1,71.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s2_e1,random,,5000,40,2,1,94.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s0_e3,random,,5000,40,0,3,72.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s1_e3,random,,5000,40,1,3,67.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n40_s2_e3,random,,5000,40,2,3,89.0,hpc,random
+mix-random-5000_libero_object_tasks0-1_n10_s0_vascale,random,ascale,5000,10,0,0,65.0,hpc,"random, actions rescaled x0.25"
+mix-random-5000_libero_object_tasks0-1_n10_s1_vascale,random,ascale,5000,10,1,0,74.0,hpc,"random, actions rescaled x0.25"
+mix-random-5000_libero_object_tasks0-1_n10_s2_vascale,random,ascale,5000,10,2,0,65.0,hpc,"random, actions rescaled x0.25"
+mix-random-5000_libero_object_tasks0-1_n10_s3_vascale,random,ascale,5000,10,3,0,74.0,hpc,"random, actions rescaled x0.25"
+mix-random-5000_libero_object_tasks0-1_n10_s4_vascale,random,ascale,5000,10,4,0,80.0,hpc,"random, actions rescaled x0.25"
+mix-random-5000_libero_object_tasks0-1_n10_s5_vascale,random,ascale,5000,10,5,0,86.0,hpc,"random, actions rescaled x0.25"
+mix-random-5000_libero_object_tasks0-1_n10_s0_vnoprompt,random,noprompt,5000,10,0,0,39.0,desktop,"random, empty instruction"
+mix-random-5000_libero_object_tasks0-1_n10_s1_vnoprompt,random,noprompt,5000,10,1,0,61.0,hpc,"random, empty instruction"
+mix-random-5000_libero_object_tasks0-1_n10_s2_vnoprompt,random,noprompt,5000,10,2,0,51.0,hpc,"random, empty instruction"
+mix-random-5000_libero_object_tasks0-1_n10_s3_vnoprompt,random,noprompt,5000,10,3,0,58.0,hpc,"random, empty instruction"
+mix-random-5000_libero_object_tasks0-1_n10_s4_vnoprompt,random,noprompt,5000,10,4,0,58.0,hpc,"random, empty instruction"
+mix-random-5000_libero_object_tasks0-1_n10_s5_vnoprompt,random,noprompt,5000,10,5,0,71.0,hpc,"random, empty instruction"
+mix-random-5000_libero_object_tasks0-1_n10_s0_vtaskprompt,random,taskprompt,5000,10,0,0,0.0,desktop,"random, labelled with the task instruction"
+mix-random-5000_libero_object_tasks0-1_n10_s1_vtaskprompt,random,taskprompt,5000,10,1,0,0.0,hpc,"random, labelled with the task instruction"
+mix-random-5000_libero_object_tasks0-1_n10_s2_vtaskprompt,random,taskprompt,5000,10,2,0,0.0,hpc,"random, labelled with the task instruction"
+mix-rsmall-5000_libero_object_tasks0-1_n10_s0,rsmall,,5000,10,0,0,72.0,desktop,"random, small actions (x0.25)"
+mix-rsmall-5000_libero_object_tasks0-1_n10_s3,rsmall,,5000,10,3,0,73.0,hpc,"random, small actions (x0.25)"
+mix-rsmall-5000_libero_object_tasks0-1_n10_s6,rsmall,,5000,10,6,0,68.0,hpc,"random, small actions (x0.25)"
+mix-rsmall-5000_libero_object_tasks0-1_n10_s1_e1,rsmall,,5000,10,1,1,70.0,hpc,"random, small actions (x0.25)"
+mix-rsmall-5000_libero_object_tasks0-1_n10_s4_e1,rsmall,,5000,10,4,1,80.0,hpc,"random, small actions (x0.25)"
+mix-rsmall-5000_libero_object_tasks0-1_n10_s7_e1,rsmall,,5000,10,7,1,83.0,hpc,"random, small actions (x0.25)"
+mix-rsmall-5000_libero_object_tasks0-1_n10_s2_e2,rsmall,,5000,10,2,2,77.0,hpc,"random, small actions (x0.25)"
+mix-rsmall-5000_libero_object_tasks0-1_n10_s5_e2,rsmall,,5000,10,5,2,77.0,hpc,"random, small actions (x0.25)"
+mix-rsmall-5000_libero_object_tasks0-1_n10_s8_e2,rsmall,,5000,10,8,2,77.0,hpc,"random, small actions (x0.25)"
+mix-rsmall-5000_libero_object_tasks0-1_n25_s0,rsmall,,5000,25,0,0,82.0,hpc,"random, small actions (x0.25)"
+mix-rsmall-5000_libero_object_tasks0-1_n25_s1_e1,rsmall,,5000,25,1,1,84.0,hpc,"random, small actions (x0.25)"
+mix-rsmall-5000_libero_object_tasks0-1_n25_s2_e2,rsmall,,5000,25,2,2,94.0,hpc,"random, small actions (x0.25)"

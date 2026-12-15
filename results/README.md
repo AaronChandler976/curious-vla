@@ -10,6 +10,7 @@ top-level README for the released checkpoints and exploration datasets).
 | Path | What it is |
 |---|---|
 | `analysis_replan10/` | **Main results.** Closed-loop eval, replanning every 10 actions (`n_action_steps 10`, the `eval_nas10` re-eval). |
+| `analysis_controls/` | December controls (80 runs plus the matching 10-demo baselines), closed loop: `runs.csv`, `controls.csv` (paired differences), `collections.csv` (one row per exploration collection), `summary.md`, `controls_table.tex`, `prompt_similarity.{csv,json}`. |
 | `analysis_openloop/` | Original open-loop eval (`n_action_steps 50`), plus exploration-data statistics and training-cost profile. |
 | `results.csv` | One row per run from the open-loop eval (`hpc/summarize_results.py`). |
 | `runs/<run>/eval_nas10/eval_info.json` | Per-run, per-episode results for the replan-every-10 eval. |
@@ -17,9 +18,12 @@ top-level README for the released checkpoints and exploration datasets).
 
 Run names: `<condition>_libero_object_tasks0-1_n<demos per task>_s<seed>[_suffix]`.
 `demos` is the demos-only baseline; `mix-<explorer>-<steps>` co-trains on demos plus
-exploration data (explorer `random`, `icm` or warmed-up `icmw`, 5000 or 20000 steps);
+exploration data (explorer `random`, `icm` or warmed-up `icmw`, 5000 or 20000 steps; December controls add
+`rsmall` (random ×0.25), `pnoise` (perturbed demos-only policy) and `otherdemos` (real demos of tasks 2–9));
 `seq-<explorer>-<steps>` trains on exploration data first, then demos. Suffix `_t10000`
-is a 10k-step training variant, `_f10`/`_f25` are mixing-ratio variants.
+is a 10k-step training variant, `_f10`/`_f25` are mixing-ratio variants, `_e<k>` is
+exploration collection k, and `_v<variant>` is an instruction or label variant (`noprompt`,
+`taskprompt`, `explprompt`, `ascale`).
 Each `eval_info.json` has `per_task` (per-episode rewards and success), `per_group`
 and `overall` (`pc_success`, `n_episodes`, 95% CI). Video paths in them point to
 rollout videos that are not in the repo.
@@ -49,6 +53,7 @@ rollout videos that are not in the repo.
 | Fig. `c4_paired` (paired differences) | `analysis_replan10/paired.csv` |
 | Table "What is in each exploration dataset" | `analysis_openloop/exploration_stats.csv` |
 | Table "Training and inference cost" (training side) | `analysis_openloop/train_profile.txt` |
+| Fig. `c6_controls`, Table "Controls" | `analysis_controls/runs.csv`, `controls_table.tex` |
 | Numbers quoted in the text | `analysis_replan10/summary.md`, `comparisons.csv` |
 
 ## Regenerating
@@ -66,3 +71,11 @@ python hpc/talk_figures.py --an runs/analysis_nas10 --an-open runs/analysis --ou
 
 `talk_figures.py` only needs the analysis folders, so the report figures can also be
 rebuilt from this folder by passing `--an results/analysis_replan10 --an-open results/analysis_openloop`.
+
+December controls, from the per-run eval files:
+
+```bash
+python hpc/analyze_controls.py <eval dir> [<more eval dirs>] --out results/analysis_controls
+python hpc/controls_figures.py --an results/analysis_controls --out report/figures
+python3 hpc/fill_report_table.py results/analysis_controls/controls_table.tex controls_table
+```

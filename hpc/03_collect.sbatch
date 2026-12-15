@@ -34,6 +34,13 @@ COLLECT_STEPS="${COLLECT_STEPS:-20000}"
 SEED="${EXPLORE_SEED:-${SEED:-0}}"
 DATA_ROOT=$(dataset_root)
 ESUFFIX=""; (( SEED > 0 )) && ESUFFIX="_e${SEED}"
+# pnoise: collection seed k rolls out the demos-only 10-demo policy of training seed k, with
+# N(0, 0.05) noise on the arm actions (about a third of the demos' mean |a|), 280-step episodes
+# (LIBERO-Object's eval limit). At 0.05 that policy still succeeds in ~2/3 of episodes.
+if [[ "$EXPLORE_METHOD" == pnoise ]]; then
+  PPATH="$RUNS_DIR/demos_${LIBERO_SUITE}_tasks${LIBERO_TASK_IDS//,/-}_n10_s${SEED}/checkpoints/last/pretrained_model"
+  METHOD_ARGS=(--policy-path "$PPATH" --noise-std "${NOISE_STD:-0.05}" --episode-len 280)
+fi
 OUT="$RUNS_DIR/exploration/${EXPLORE_METHOD}_${LIBERO_SUITE}_tasks${LIBERO_TASK_IDS//,/-}${ESUFFIX}"
 
 python hpc/collect_exploration.py --method "$EXPLORE_METHOD" --suite "$LIBERO_SUITE" \

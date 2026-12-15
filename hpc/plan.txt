@@ -491,3 +491,93 @@ seq icm 20000 40 9
 mix icmw 5000 40 9
 mix icmw 20000 40 9
 seq icmw 20000 40 9
+
+# ---- Added 2026-12-13: controls requested by the report review (3 training seeds per cell) ----
+# Line format adds an optional 7th field, VARIANT: noprompt / explprompt / taskprompt relabel the
+# exploration instruction ("", "explore the scene", the scene's task); ascale scales exploration
+# actions' arm dims by 0.25. Method otherdemos (positive control): BUD real demos of each of
+# LIBERO-Object tasks 2-9 replace the exploration data; EXPLORE_SEED picks which ones.
+# All at 10 demos/task, exploration 50% of frames, original collection unless noted.
+# Runs listed in hpc/plan_desktop.txt train on the desktop GPU instead (results are copied into runs/).
+mix random 5000 10 0 0 50 noprompt
+mix random 5000 10 0 0 50 taskprompt
+mix random 5000 10 0 0 50 ascale
+mix otherdemos 5 10 0 0 50 explprompt
+mix random 5000 10 1 0 50 noprompt
+mix random 5000 10 1 0 50 taskprompt
+mix random 5000 10 1 0 50 ascale
+mix otherdemos 5 10 1 1 50 explprompt
+mix otherdemos 5 10 2 2
+mix random 5000 10 2 0 50 noprompt
+mix random 5000 10 2 0 50 taskprompt
+mix random 5000 10 2 0 50 ascale
+mix otherdemos 5 10 2 2 50 explprompt
+# Positive control: three more seeds (each other-task selection twice) and 25 demos/task.
+mix otherdemos 5 10 3 0
+mix otherdemos 5 10 4 1
+mix otherdemos 5 10 5 2
+mix otherdemos 5 25 0 0
+mix otherdemos 5 25 1 1
+mix otherdemos 5 25 2 2
+# Near-task source (pnoise: perturbed demos-only policy; collection k = policy seed k) and the
+# small-action random source (rsmall), 5000 steps each, collected on the desktop (Dec 13).
+# Collection k is paired with training seeds k and k+3.
+mix pnoise 5000 10 2 2
+mix rsmall 5000 10 0 0
+mix rsmall 5000 10 1 1
+mix rsmall 5000 10 2 2
+mix pnoise 5000 10 3 0
+mix pnoise 5000 10 4 1
+mix pnoise 5000 10 5 2
+mix rsmall 5000 10 3 0
+mix rsmall 5000 10 4 1
+mix rsmall 5000 10 5 2
+# Exploration collection as the unit of replication: six more random and ICM collections
+# (e4-e9, 5000 steps, desktop), two training seeds each, 10 demos/task, 5k budget.
+mix random 5000 10 0 4
+mix random 5000 10 1 4
+mix icm 5000 10 0 4
+mix icm 5000 10 1 4
+mix random 5000 10 0 5
+mix random 5000 10 1 5
+mix icm 5000 10 0 5
+mix icm 5000 10 1 5
+mix random 5000 10 0 6
+mix random 5000 10 1 6
+mix icm 5000 10 0 6
+mix icm 5000 10 1 6
+mix random 5000 10 0 7
+mix random 5000 10 1 7
+mix icm 5000 10 0 7
+mix icm 5000 10 1 7
+mix random 5000 10 0 8
+mix random 5000 10 1 8
+mix icm 5000 10 0 8
+mix icm 5000 10 1 8
+mix random 5000 10 0 9
+mix random 5000 10 1 9
+mix icm 5000 10 0 9
+mix icm 5000 10 1 9
+# Same sources at 25 demos/task.
+mix pnoise 5000 25 0 0
+mix rsmall 5000 25 0 0
+mix pnoise 5000 25 1 1
+mix rsmall 5000 25 1 1
+mix pnoise 5000 25 2 2
+mix rsmall 5000 25 2 2
+# Added Dec 14 morning (cluster free, deadline allows): three more seeds for the borderline controls.
+mix otherdemos 5 10 6 0
+mix pnoise 5000 10 6 0
+mix rsmall 5000 10 6 0
+mix otherdemos 5 10 7 1
+mix pnoise 5000 10 7 1
+mix rsmall 5000 10 7 1
+mix otherdemos 5 10 8 2
+mix pnoise 5000 10 8 2
+mix rsmall 5000 10 8 2
+mix random 5000 10 3 0 50 noprompt
+mix random 5000 10 3 0 50 ascale
+mix random 5000 10 4 0 50 noprompt
+mix random 5000 10 4 0 50 ascale
+mix random 5000 10 5 0 50 noprompt
+mix random 5000 10 5 0 50 ascale

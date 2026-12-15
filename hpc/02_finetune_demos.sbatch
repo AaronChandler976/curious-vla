@@ -51,9 +51,28 @@ TSUFFIX=""; [[ "$STEPS" != 20000 ]] && TSUFFIX="_t${STEPS}"
 # STEPS - PRE_STEPS steps on the demos alone, starting from the stage-1 weights (fresh optimizer and
 # LR schedule, as a separate fine-tune would have). Same total steps as every other condition.
 TRAIN_MODE="${TRAIN_MODE:-mix}"
+# VARIANT (mix only; run names get _v<variant>): noprompt / explprompt / taskprompt relabel the
+# exploration frames' instruction ("", "explore the scene", the scene's task instruction);
+# ascale scales the exploration actions' six arm dimensions by 0.25 (action-magnitude control).
+# EXPLORE_METHOD=otherdemos is the positive control: EXPLORE_STEPS real demos of each of the
+# suite's other tasks (OTHER_TASK_IDS) replace the exploration data (selection seed EXPLORE_SEED).
+VARIANT="${VARIANT:--}"
+VSUFFIX=""; [[ "$VARIANT" != - ]] && VSUFFIX="_v${VARIANT}"
+OTHER_TASK_IDS="${OTHER_TASK_IDS:-2,3,4,5,6,7,8,9}"
 PRE_STEPS="${PRE_STEPS:-10000}"
-if [[ -n "$EXPLORE_METHOD" ]]; then RUN="${TRAIN_MODE}-${EXPLORE_METHOD}-${EXPLORE_STEPS}_${SUFFIX}${ESUFFIX}${FSUFFIX}${TSUFFIX}"; else RUN="demos_${SUFFIX}${TSUFFIX}"; fi
+if [[ -n "$EXPLORE_METHOD" ]]; then RUN="${TRAIN_MODE}-${EXPLORE_METHOD}-${EXPLORE_STEPS}_${SUFFIX}${ESUFFIX}${FSUFFIX}${TSUFFIX}${VSUFFIX}"; else RUN="demos_${SUFFIX}${TSUFFIX}"; fi
 OUT="$RUNS_DIR/$RUN"
+# Hugging Face datasets caches an Arrow copy of every dataset it loads (~3.5 GB per run); 464 runs
+# left 1.6 TB in ~/.cache/huggingface/datasets and filled the home quota. Keep this run's cache
+# in its own folder and delete it at the end.
+# Since Dec 13 2026 the home quota is ~500 GB, so per-job scratch (this cache and the built
+# training dataset, ~7 GB together) goes to node-local /tmp when it has room.
+SCRATCH="$RUNS_DIR/scratch/$RUN"
+TMP_FREE_KB=$(df -Pk /tmp 2>/dev/null | awk 'NR==2{print $4}')
+if (( ${TMP_FREE_KB:-0} > 40000000 )); then SCRATCH="/tmp/cvla-$USER-${SLURM_JOB_ID:-$$}"; fi
+mkdir -p "$SCRATCH"
+echo "Scratch: $SCRATCH"
+export HF_DATASETS_CACHE="$SCRATCH/hf_datasets"
 
 DATA_ROOT=$(dataset_root)
 # smolvla_base with LIBERO's features in its config (see make_base_policy.py).
@@ -73,12 +92,26 @@ echo "Training on episodes: $EPISODES"
 # raw source rows before training starts.
 SELECTION="$RUNS_DIR/selections/$RUN.json"
 BUILD_ARGS=()
-if [[ -n "$EXPLORE_METHOD" && "$TRAIN_MODE" == mix ]]; then
+FRAC=$(awk -v p="$EXPLORE_PCT" 'BEGIN{print p/100}')
+if [[ "$EXPLORE_METHOD" == otherdemos ]]; then
+  python hpc/select_episodes.py --dataset "$DEMO_DATASET" --root "$DATA_ROOT" --suite "$LIBERO_SUITE" \
+    --task-ids "$OTHER_TASK_IDS" --n-demos "$EXPLORE_STEPS" --seed "$((1000 + EXPLORE_SEED))" \
+    --out "$RUNS_DIR/selections/$RUN.other.json" | tail -n 1
+  BUILD_ARGS=(--other-selection "$RUNS_DIR/selections/$RUN.other.json" --explore-frac "$FRAC")
+elif [[ -n "$EXPLORE_METHOD" && "$TRAIN_MODE" == mix ]]; then
   EXPLORE_ROOT="$RUNS_DIR/exploration/${EXPLORE_METHOD}_${LIBERO_SUITE}_tasks${LIBERO_TASK_IDS//,/-}${ESUFFIX}"
   [[ -f "$EXPLORE_ROOT/exploration_log.json" ]] || { echo "ERROR: no exploration data at $EXPLORE_ROOT; run 03_collect.sbatch first" >&2; exit 1; }
-  BUILD_ARGS=(--explore-root "$EXPLORE_ROOT" --budget "$EXPLORE_STEPS" --explore-frac "$(awk -v p="$EXPLORE_PCT" 'BEGIN{print p/100}')")
+  BUILD_ARGS=(--explore-root "$EXPLORE_ROOT" --budget "$EXPLORE_STEPS" --explore-frac "$FRAC")
 fi
-TRAIN_DATA="$RUNS_DIR/traindata/$RUN"
+case "$VARIANT" in
+  -) ;;
+  noprompt) BUILD_ARGS+=(--explore-task "") ;;
+  explprompt) BUILD_ARGS+=(--explore-task "explore the scene") ;;
+  taskprompt) BUILD_ARGS+=(--explore-task-from-scene) ;;
+  ascale) BUILD_ARGS+=(--explore-action-scale 0.25) ;;
+  *) echo "ERROR: unknown VARIANT $VARIANT" >&2; exit 1 ;;
+esac
+TRAIN_DATA="$SCRATCH/traindata"
 if [[ ! -f "$TRAIN_DATA/verified" ]]; then
   python hpc/build_dataset.py --demo-root "$DATA_ROOT" --selection "$SELECTION" "${BUILD_ARGS[@]}" --out "$TRAIN_DATA"
   python hpc/verify_training_data.py --root "$TRAIN_DATA" --selection "$SELECTION" --policy-dir "$BASE_DIR"
@@ -94,7 +127,7 @@ if [[ "$TRAIN_MODE" == seq ]]; then
   [[ -n "$EXPLORE_METHOD" ]] || { echo "ERROR: TRAIN_MODE=seq needs EXPLORE_METHOD" >&2; exit 1; }
   EXPLORE_ROOT="$RUNS_DIR/exploration/${EXPLORE_METHOD}_${LIBERO_SUITE}_tasks${LIBERO_TASK_IDS//,/-}${ESUFFIX}"
   [[ -f "$EXPLORE_ROOT/exploration_log.json" ]] || { echo "ERROR: no exploration data at $EXPLORE_ROOT" >&2; exit 1; }
-  PRE_DATA="$RUNS_DIR/traindata/${RUN}_stage1"
+  PRE_DATA="$SCRATCH/traindata_stage1"
   PRE_OUT="$RUNS_DIR/${RUN}_stage1"
   if [[ ! -f "$PRE_DATA/verified" ]]; then
     python hpc/build_dataset.py --demo-root "$DATA_ROOT" --selection "$SELECTION" --explore-root "$EXPLORE_ROOT" \
@@ -137,7 +170,7 @@ run_gpu "$SELF" lerobot-train \
   "${DATA_ARGS[@]}" \
   --batch_size="$BATCH_SIZE" \
   --steps="$TRAIN_STEPS" \
-  --save_freq=5000 \
+  --save_freq="${SAVE_FREQ:-5000}" \
   --env_eval_freq=0 \
   --seed="$SEED" \
   --output_dir="$OUT" \
@@ -165,9 +198,18 @@ if ! lerobot-eval "${EVAL_ARGS[@]}"; then
   lerobot-eval "${EVAL_ARGS[@]}" --eval.use_async_envs=false || { gpu_report; gpu_resubmit "$SELF"; }
 fi
 
+# The closed-loop score (n_action_steps 10) is the main metric; score it here so that new runs do
+# not wait for a separate re-eval job.
+NAS_OUT="$OUT/eval_nas10"
+if [[ ! -f "$NAS_OUT/eval_info.json" && "${EVAL_NAS10:-1}" == 1 ]]; then
+  NAS_ARGS=("${EVAL_ARGS[@]/--output_dir=*/--output_dir=$NAS_OUT}" --policy.n_action_steps=10)
+  lerobot-eval "${NAS_ARGS[@]}" || { rm -rf "$NAS_OUT"; lerobot-eval "${NAS_ARGS[@]}" --eval.use_async_envs=false || rm -rf "$NAS_OUT"; }
+  rm -rf "$NAS_OUT/videos"
+fi
+
 # /home is nearly full: keep only the final weights (and the 10k-step weights, for an
 # overfitting check), and drop optimizer states and the training dataset.
-bash hpc/cleanup_run.sh "$OUT"
+KEEP_10K="${KEEP_10K:-1}" bash hpc/cleanup_run.sh "$OUT"
 [[ "$TRAIN_MODE" == seq ]] && bash hpc/cleanup_run.sh "$PRE_OUT"
-rm -rf "$TRAIN_DATA"
+rm -rf "$SCRATCH"
 echo "Done: $OUT"

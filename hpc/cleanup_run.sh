@@ -10,7 +10,8 @@ ck="$run/checkpoints"
 last=$(readlink -f "$ck/last" 2>/dev/null || true)
 for d in "$ck"/[0-9]*; do
   [[ -d "$d" ]] || continue
-  if [[ "$(readlink -f "$d")" == "$last" || "$(basename "$d")" == "010000" ]]; then
+  # KEEP_10K=0 (runs added in December, under the smaller home quota) keeps only the final weights.
+  if [[ "$(readlink -f "$d")" == "$last" || ( "${KEEP_10K:-1}" == 1 && "$(basename "$d")" == "010000" ) ]]; then
     rm -rf "$d/training_state"
   else
     rm -rf "$d"

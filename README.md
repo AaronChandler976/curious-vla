@@ -43,22 +43,46 @@ All 464 fine-tunes are finished. Each is scored on 100 rollouts, replanning ever
 
 Task success (%), replanning every 10 actions.
 
+### December controls: what carries the harm
+
+80 more fine-tunes (71 on the HPC, 9 on an RTX 5070 Ti desktop), all at 10 demos/task with 5k exploration steps at 50% of frames (a few at 25), paired by seed with demos only. Tables: [`results/analysis_controls/summary.md`](results/analysis_controls/summary.md), made by `hpc/analyze_controls.py`; figure `c6_controls` and Table III in the report.
+
+| Data mixed in (10 demos/task) | runs | Δ vs demos only, points [95% CI] |
+|---|---:|---|
+| random, 9 independent collections | 28 | −12.8 [−19.1, −6.5] |
+| ICM, 9 independent collections | 28 | −20.6 [−28.4, −12.8] |
+| random, small actions (×0.25) | 9 | −1.4 [−9.8, +6.9] |
+| perturbed demos-only policy (World-Env-style, noise 0.05) | 10 | −6.2 [−15.9, +3.5] |
+| real demos of the other 8 LIBERO-Object tasks (positive control) | 10 | +2.9 [−6.0, +11.8] |
+| random, empty instruction | 6 | −18.8 [−27.3, −10.3] |
+| random, labels rescaled ×0.25 | 6 | −1.2 [−13.8, +11.5] |
+| random, labelled with the task instruction | 3 | −73.0 (0% success) |
+
+- **The harm is real at the collection level.** One paired difference per collection: random −13.0 [−21.3, −4.8] (8 of 9 collections below demos only), ICM −19.9 [−24.6, −15.3] (9 of 9).
+- **The source effect is still unresolved.** ICM − random over 9 vs 9 collections is −6.9 [−15.8, +2.0] (p = 0.12); equivalence within ±5 points is not shown. Seed SD is about 12 points and collection SD 3–6, so resolving it would take roughly 300–400 more fine-tunes; more seeds alone do not help.
+- **Action magnitude carries most of the harm.** Shrinking random actions to demo scale, at collection or by rescaling labels, removes nearly all of it. On-task perturbed-policy data roughly halves it (+7.7 vs random over collections, p = 0.29).
+- **The mixing channel itself does not destroy value, but adds little.** Real other-task demos are neutral (+2.9).
+- **The instruction routes the harm.** An empty label is worse than "explore the scene", and the task label collapses success to 0%. The frozen SmolVLM2 puts "explore the scene" and the empty prompt equally far from the task prompts (`hpc/prompt_similarity.py`), so text-embedding distance does not predict interference.
+
 ## Repository structure
 
 | Path | Contents |
 |---|---|
 | `hpc/` | The whole experiment pipeline for the SJSU CoE HPC (Slurm, offline nodes); see [`hpc/README.md`](hpc/README.md) |
 | `hpc/plan.txt` | Every run in the study, one per line; `hpc/autopilot.sh` keeps it running |
-| `hpc/collect_exploration.py` | Random, ICM and warmed-up ICM explorers, recording in the demo dataset's exact format |
+| `hpc/collect_exploration.py` | Random, small-action random, ICM, warmed-up ICM and perturbed-policy explorers, recording in the demo dataset's exact format |
 | `hpc/build_dataset.py`, `hpc/verify_training_data.py` | Build each training set from raw rows (demos only, mix, or exploration only) and verify every sampled frame |
 | `hpc/02_finetune_demos.sbatch` | One fine-tune (co-training, two-stage, or demos only) followed by the LIBERO evaluation |
 | `hpc/analyze_results.py` | Per-cell means, hierarchical-bootstrap CIs, paired comparisons, vector figures |
+| `hpc/analyze_controls.py`, `hpc/controls_figures.py`, `hpc/fill_report_table.py` | December controls: paired and per-collection analysis, figure `c6_controls`, and the report's controls table |
+| `hpc/prompt_similarity.py` | Where the exploration instruction sits among LIBERO instructions in the frozen SmolVLM2 embedding |
+| `hpc/desktop_runner.sh`, `hpc/plan_desktop.txt` | Runs part of the plan on a local GPU with the same job script |
 | `hpc/exploration_stats.py`, `hpc/train_profile.py`, `hpc/profile_inference.py` | Exploration-data diagnostics, training cost, inference latency and memory |
 | `docs/research-review.md` | Novelty and state-of-the-art check, the proposal feedback, falsification plan |
 | `literature-survey.md`, `ai-novelty-feasibility-audit.md` | Proposal-stage survey and AI novelty audit |
 | `slides/` | Talk (Beamer); `hpc/talk_figures.py` makes its figures |
 | `report/` | Final report (LaTeX, IEEE conference format) |
-| `results/` | Experiment logs: per-run eval results for all 464 runs, the analysis tables behind every report figure, training-cost and exploration statistics; see [`results/README.md`](results/README.md) |
+| `results/` | Experiment logs: per-run eval results for all 544 runs, the analysis tables behind every report figure, training-cost and exploration statistics; see [`results/README.md`](results/README.md) |
 | `runs/` | Checkpoints and raw training logs; git-ignored, created on the cluster |
 
 ## Environment setup
