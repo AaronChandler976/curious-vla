@@ -1,5 +1,7 @@
 # AI Novelty & Feasibility Audit
 
+> **Status (Dec 2026):** this is the proposal-stage audit, kept for the record. After the proposal feedback the project dropped the VLM-guided condition and became a random-vs-ICM comparison; the novelty claim below about the VLM-guided intersection no longer applies. The current novelty check is [`docs/research-review.md`](docs/research-review.md).
+
 *Prepared by Claude (Anthropic) as the AI Critique Summary required for this deliverable. v1 (2026-09-08 morning) was abstract-level search. v2 checked the two closest papers' full text and code availability directly. v3 attempted to resolve TAP's code status and got it wrong (concluded "likely absent"). v4 corrected that after the user found the repo directly. v5 (this version) is a full verification pass on every remaining literature-survey entry, done at the user's explicit request to be thorough and to apply that standard retroactively — it found a real misattribution (FoMoRL's origin) and, more importantly, found that World-Env is substantially closer prior work than any earlier version of this audit credited it as, which meaningfully narrows this project's novelty claim (see below). This is not a cosmetic update — it changes what the project should claim to contribute.
 
 ## Novelty
