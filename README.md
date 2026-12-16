@@ -1,4 +1,4 @@
-# Does the Source of Exploration Data Matter for Fine-Tuning a Small VLA?
+# It's the Actions, Not the Explorer: Task-Free Exploration Data Hurts Behavior-Cloning Fine-Tuning of a Small VLA
 
 **Team:** Aaron Chandler (CMPE 249 Intelligent Autonomous Systems, SJSU, Fall 2026)
 **Track:** Research (VLA / robotics)
